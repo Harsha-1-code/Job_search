@@ -9,12 +9,14 @@ import re
 import json
 import uuid
 import base64
+import tempfile
 from datetime import datetime, timezone
 # pyrefly: ignore [missing-import]
 import pymupdf as fitz  # PyMuPDF
 
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-RESUMES_DIR = os.path.join(BASE_DIR, "data", "resumes")
+IS_VERCEL = bool(os.getenv("VERCEL") or os.getenv("VERCEL_ENV"))
+RESUMES_DIR = os.path.join(tempfile.gettempdir(), "teak_resumes") if IS_VERCEL else os.path.join(BASE_DIR, "data", "resumes")
 TAILORED_DIR = os.path.join(RESUMES_DIR, "tailored")
 os.makedirs(TAILORED_DIR, exist_ok=True)
 
@@ -441,15 +443,36 @@ def save_uploaded_resume(file_bytes: bytes, original_filename: str) -> dict:
     }
 
 
-def load_resume_meta(resume_id: str) -> tuple[str, dict]:
+def load_resume_meta(resume_id: str, fallback_pdf_bytes: bytes | None = None, filename: str = "resume.pdf") -> tuple[str, dict]:
     rid = _safe_id(resume_id)
     pdf_path = os.path.join(RESUMES_DIR, f"{rid}.pdf")
     meta_path = os.path.join(RESUMES_DIR, f"{rid}.json")
-    if not rid or not os.path.exists(pdf_path) or not os.path.exists(meta_path):
-        raise FileNotFoundError("Uploaded resume not found. Please upload your PDF again.")
-    with open(meta_path, "r", encoding="utf-8") as f:
-        meta = json.load(f)
-    return pdf_path, meta
+    if rid and os.path.exists(pdf_path) and os.path.exists(meta_path):
+        with open(meta_path, "r", encoding="utf-8") as f:
+            meta = json.load(f)
+        return pdf_path, meta
+
+    # Stateless serverless fallback (Vercel cold start): recreate from base64 PDF sent by client
+    if fallback_pdf_bytes and fallback_pdf_bytes.startswith(b"%PDF"):
+        os.makedirs(RESUMES_DIR, exist_ok=True)
+        rid = rid or uuid.uuid4().hex[:12]
+        pdf_path = os.path.join(RESUMES_DIR, f"{rid}.pdf")
+        with open(pdf_path, "wb") as f:
+            f.write(fallback_pdf_bytes)
+        full_text, items, page_count = extract_resume_structure(pdf_path)
+        meta = {
+            "resumeId": rid,
+            "filename": os.path.basename(filename or "resume.pdf"),
+            "pageCount": page_count,
+            "uploadedAt": datetime.now(timezone.utc).isoformat(),
+            "extractedText": full_text,
+            "items": items,
+            "editableCount": sum(1 for it in items if it["editable"]),
+            "sectionsFound": sorted(set(it["section"] for it in items if it["section"] != "header")),
+        }
+        return pdf_path, meta
+
+    raise FileNotFoundError("Uploaded resume not found. Please upload your PDF again.")
 
 
 def _keyword_present(keyword: str, text_lower: str) -> bool:

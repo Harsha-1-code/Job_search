@@ -2,8 +2,11 @@
  * Teak Job Search & AI Resume Tailor Console - Client Application Logic
  */
 
-// Python AI backend URL — change this if deploying remotely
-const AI_SERVER_URL = 'http://localhost:5000';
+// Auto-detect backend URL: same-origin `/api/*` on Vercel, localhost:5000 when running locally via browser-sync
+const _isLocalHost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+const AI_SERVER_URL = (typeof window.TEAK_AI_SERVER_URL === 'string')
+  ? window.TEAK_AI_SERVER_URL
+  : (_isLocalHost && window.location.port !== '5000' ? 'http://localhost:5000' : '');
 
 function escapeHTML(str) {
   if (str === null || str === undefined) return '';
@@ -314,7 +317,8 @@ let isChatSending = false;
 let latestAIHealth = null;
 let kanbanListenersBound = false;
 let uploadedResume = null; // { resumeId, filename, pageCount, extractedText, editableBlocks, previews }
-let latestTailoredPdf = null; // { fileId, downloadUrl, downloadName, changes, editableBlocks, originalPreviews, editedPreviews }
+let uploadedResumePdfBase64 = localStorage.getItem('teak_resume_pdf_b64') || '';
+let latestTailoredPdf = null; // { fileId, downloadUrl, downloadName, pdfBase64, changes, editableBlocks, originalPreviews, editedPreviews }
 let latestCoverLetterText = "";
 
 // Drag and drop tracking for Swipe cards
@@ -1294,6 +1298,17 @@ async function handleResumePdfUpload(file) {
   const formData = new FormData();
   formData.append('file', file);
 
+  // Cache raw PDF bytes as base64 for stateless Vercel serverless editing
+  let pdfB64Promise = null;
+  if (file.size <= 2_500_000) {
+    pdfB64Promise = new Promise(resolve => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(typeof reader.result === 'string' ? reader.result : '');
+      reader.onerror = () => resolve('');
+      reader.readAsDataURL(file);
+    });
+  }
+
   try {
     const resp = await fetch(`${AI_SERVER_URL}/api/resume/upload`, {
       method: 'POST',
@@ -1309,6 +1324,15 @@ async function handleResumePdfUpload(file) {
     BASE_RESUME = data.extractedText || BASE_RESUME;
     localStorage.setItem('teak_resume_id', data.resumeId);
     localStorage.setItem('teak_base_resume', BASE_RESUME);
+
+    if (pdfB64Promise) {
+      uploadedResumePdfBase64 = await pdfB64Promise;
+      try {
+        if (uploadedResumePdfBase64) localStorage.setItem('teak_resume_pdf_b64', uploadedResumePdfBase64);
+      } catch {
+        // Ignore storage quota errors; kept in memory for this session
+      }
+    }
 
     const profTextarea = document.getElementById('prof-resume');
     if (profTextarea) profTextarea.value = BASE_RESUME;
@@ -1348,8 +1372,10 @@ async function restoreUploadedResume() {
 
 function clearUploadedResume() {
   uploadedResume = null;
+  uploadedResumePdfBase64 = '';
   latestTailoredPdf = null;
   localStorage.removeItem('teak_resume_id');
+  localStorage.removeItem('teak_resume_pdf_b64');
   updateUploadedResumeUI();
   renderPdfImages('tab-optimized-content', [], 'Click "Optimize PDF (Keep Formatting)" to preview your edited PDF.');
   renderDiffChanges([]);
@@ -1467,7 +1493,9 @@ async function refreshAIHealth() {
   latestAIHealth = health;
 
   if (!health) {
-    const offlineMsg = 'AI server offline — run: python server/ai_server.py';
+    const offlineMsg = _isLocalHost
+      ? 'AI server offline — run: python server/ai_server.py'
+      : 'API route unavailable — deploy latest commit with /api/index.py to Vercel';
     if (chatDot) { chatDot.className = 'status-dot offline'; }
     if (chatText) { chatText.innerText = offlineMsg; }
     if (profDot) { profDot.className = 'status-dot offline'; }
@@ -1764,10 +1792,13 @@ async function sendChatMessage(rawText) {
       fallbackUsed: result.fallbackUsed,
     });
   } catch (err) {
+    const tips = _isLocalHost
+      ? `Tips:\n• Start the Python backend: python server/ai_server.py\n• For local Ollama: run \`ollama serve\` and \`ollama pull mistral\`\n• For Mistral via Hugging Face or Mistral API: add your token in Profile & Keys or .env/secrets.env`
+      : `Tips for Vercel:\n• Deploy the latest commit containing \`api/index.py\` and \`vercel.json\`\n• Add \`MISTRAL_API_KEY\` (from console.mistral.ai) or a funded \`HF_API_TOKEN\` in Vercel Project → Settings → Environment Variables, then redeploy\n• You can also paste a Mistral API key in Profile & Keys (stored only in your browser)`;
     chatHistory.push({
       role: 'assistant',
       isError: true,
-      content: `Could not reach Mistral/Ollama LLM: ${err.message}\n\nTips:\n• Start the Python backend: python server/ai_server.py\n• For local Ollama: run \`ollama serve\` and \`ollama pull mistral\`\n• For Mistral via Hugging Face or Mistral API: add your token in Profile & Keys or .env/secrets.env`,
+      content: `Could not reach Mistral/Ollama LLM: ${err.message}\n\n${tips}`,
     });
   } finally {
     typingRow.remove();
@@ -1858,6 +1889,8 @@ async function startResumeTailoring(manualEdits = null) {
   try {
     const result = await callAIBackend('/api/resume/tailor-pdf', {
       resumeId: uploadedResume.resumeId,
+      resumePdfBase64: uploadedResumePdfBase64 || undefined,
+      resumeFilename: uploadedResume.filename,
       job: {
         title: job.title,
         company: job.company,
@@ -1918,12 +1951,36 @@ async function downloadOptimizedResume() {
     return;
   }
 
-  if (!latestTailoredPdf || !latestTailoredPdf.downloadUrl) {
+  if (!latestTailoredPdf) {
     showNotification('Click "Optimize PDF (Keep Formatting)" first to create your edited PDF.');
     return;
   }
 
-  const downloadHref = `${AI_SERVER_URL}${latestTailoredPdf.downloadUrl}?name=${encodeURIComponent(latestTailoredPdf.downloadName || 'tailored-resume.pdf')}`;
+  const filename = latestTailoredPdf.downloadName || 'tailored-resume.pdf';
+
+  // Prefer base64 payload so downloads always succeed on stateless Vercel instances
+  if (latestTailoredPdf.pdfBase64) {
+    try {
+      const bin = atob(latestTailoredPdf.pdfBase64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const blob = new Blob([bytes], { type: 'application/pdf' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showNotification(`Downloaded ${filename}!`);
+      return;
+    } catch {
+      // Fall through to URL download
+    }
+  }
+
+  const downloadHref = `${AI_SERVER_URL}${latestTailoredPdf.downloadUrl}?name=${encodeURIComponent(filename)}`;
   try {
     const resp = await fetch(downloadHref);
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);

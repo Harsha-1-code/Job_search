@@ -11,8 +11,11 @@ Scrapers:
 
 import os
 import re
+import sys
 import json
 import html
+import base64
+import tempfile
 from datetime import datetime, timezone, timedelta
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from html.parser import HTMLParser
@@ -24,9 +27,14 @@ from flask_cors import CORS
 # pyrefly: ignore [missing-import]
 from dotenv import load_dotenv
 
+_THIS_DIR = os.path.dirname(os.path.abspath(__file__))
+if _THIS_DIR not in sys.path:
+    sys.path.insert(0, _THIS_DIR)
+
 import resume_pdf
 
-BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+IS_VERCEL = bool(os.getenv("VERCEL") or os.getenv("VERCEL_ENV"))
+BASE_DIR = os.path.abspath(os.path.join(_THIS_DIR, ".."))
 # Load .env first, then secrets.env without overriding already-set variables
 load_dotenv(os.path.join(BASE_DIR, ".env"), override=False)
 load_dotenv(os.path.join(BASE_DIR, "secrets.env"), override=False)
@@ -56,6 +64,7 @@ OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "mistral").strip()
 
 COMPANIES_FILE = os.path.join(BASE_DIR, "companies.json")
 CACHED_JOBS_FILE = os.path.join(BASE_DIR, "data", "greenhouse_jobs.json")
+RUNTIME_CACHED_JOBS_FILE = os.path.join(tempfile.gettempdir(), "greenhouse_jobs.json") if IS_VERCEL else CACHED_JOBS_FILE
 
 USER_AGENT = "TeakJobBoard/1.0 (+https://github.com)"
 DEFAULT_SYSTEM_PROMPT = (
@@ -793,14 +802,23 @@ def scrape_lever_company(
 
 
 def save_cached_jobs(jobs: list[dict], meta: dict) -> None:
-    os.makedirs(os.path.dirname(CACHED_JOBS_FILE), exist_ok=True)
+    target = RUNTIME_CACHED_JOBS_FILE
+    os.makedirs(os.path.dirname(target), exist_ok=True)
     payload = {
         "updated_at": datetime.now(timezone.utc).isoformat(),
         "meta": meta,
         "jobs": jobs,
     }
-    with open(CACHED_JOBS_FILE, "w", encoding="utf-8") as f:
+    with open(target, "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2, ensure_ascii=False)
+
+
+def _resolve_cached_jobs_file() -> str | None:
+    if os.path.exists(RUNTIME_CACHED_JOBS_FILE):
+        return RUNTIME_CACHED_JOBS_FILE
+    if os.path.exists(CACHED_JOBS_FILE):
+        return CACHED_JOBS_FILE
+    return None
 
 
 # ===================================================================
@@ -811,12 +829,16 @@ def save_cached_jobs(jobs: list[dict], meta: dict) -> None:
 @app.route("/api/health", methods=["GET"])
 def health_check():
     """Health check — reports provider status, models, and cached Greenhouse jobs."""
-    ollama_models = get_ollama_models()
+    # Skip localhost Ollama probe on Vercel unless OLLAMA_BASE_URL is explicitly pointed at a remote tunnel
+    is_local_ollama = "localhost" in OLLAMA_BASE_URL or "127.0.0.1" in OLLAMA_BASE_URL
+    ollama_models = [] if (IS_VERCEL and is_local_ollama) else get_ollama_models()
+
     cached_count = 0
     cached_updated = None
-    if os.path.exists(CACHED_JOBS_FILE):
+    cached_path = _resolve_cached_jobs_file()
+    if cached_path:
         try:
-            with open(CACHED_JOBS_FILE, "r", encoding="utf-8") as f:
+            with open(cached_path, "r", encoding="utf-8") as f:
                 cached = json.load(f)
                 cached_count = len(cached.get("jobs", []))
                 cached_updated = cached.get("updated_at")
@@ -825,6 +847,7 @@ def health_check():
 
     return jsonify({
         "status": "ok",
+        "environment": "vercel" if IS_VERCEL else "local",
         "providers": {
             "mistral": bool(MISTRAL_API_KEY),
             "huggingface": True,
@@ -990,11 +1013,12 @@ def scrape_jobs():
 
 @app.route("/api/jobs/cached", methods=["GET"])
 def get_cached_jobs():
-    """Return previously scraped Greenhouse/Lever jobs from data/greenhouse_jobs.json."""
-    if not os.path.exists(CACHED_JOBS_FILE):
+    """Return previously scraped Greenhouse/Lever jobs from /tmp (Vercel) or data/greenhouse_jobs.json."""
+    cached_path = _resolve_cached_jobs_file()
+    if not cached_path:
         return jsonify({"success": True, "jobs": [], "updated_at": None, "meta": {}})
     try:
-        with open(CACHED_JOBS_FILE, "r", encoding="utf-8") as f:
+        with open(cached_path, "r", encoding="utf-8") as f:
             payload = json.load(f)
         return jsonify({"success": True, **payload})
     except Exception as e:
@@ -1080,25 +1104,35 @@ def analyze_resume_ats():
 def tailor_resume_pdf():
     """
     Edit the uploaded PDF resume in-place while keeping its exact visual template,
-    colors, lines, images, and typography. Supports both AI rewriting (Mistral/Ollama)
-    and direct user block edits (`manualEdits`).
+    colors, lines, images, and typography. Works statelessly on Vercel via
+    optional `resumePdfBase64` input and `pdfBase64` output.
     """
     import uuid
     data = request.get_json(force=True) or {}
     resume_id = data.get("resumeId", "")
+    resume_pdf_b64 = data.get("resumePdfBase64") or ""
+    resume_filename = data.get("resumeFilename") or "resume.pdf"
     job = data.get("job") or {}
     manual_edits = data.get("manualEdits")
     provider = data.get("provider")
     model = data.get("model")
     api_keys = data.get("apiKeys") if isinstance(data.get("apiKeys"), dict) else {}
 
-    if not resume_id:
+    if not resume_id and not resume_pdf_b64:
         return jsonify({"success": False, "error": "Please upload a PDF resume first."}), 400
     if not job.get("title"):
         return jsonify({"success": False, "error": "Missing target job details."}), 400
 
+    fallback_bytes = None
+    if resume_pdf_b64:
+        try:
+            raw_b64 = resume_pdf_b64.split(",", 1)[-1]
+            fallback_bytes = base64.b64decode(raw_b64)
+        except Exception:
+            fallback_bytes = None
+
     try:
-        src_pdf_path, meta = resume_pdf.load_resume_meta(resume_id)
+        src_pdf_path, meta = resume_pdf.load_resume_meta(resume_id, fallback_pdf_bytes=fallback_bytes, filename=resume_filename)
     except FileNotFoundError as e:
         return jsonify({"success": False, "error": str(e)}), 404
 
@@ -1166,11 +1200,21 @@ def tailor_resume_pdf():
         for it in editable_items
     ]
 
+    # Include base64 PDF so downloads work reliably on stateless Vercel serverless instances
+    pdf_b64 = None
+    try:
+        if os.path.getsize(dst_pdf_path) <= 2_500_000:
+            with open(dst_pdf_path, "rb") as f:
+                pdf_b64 = base64.b64encode(f.read()).decode("ascii")
+    except Exception:
+        pdf_b64 = None
+
     return jsonify({
         "success": True,
         "fileId": file_id,
         "downloadUrl": f"/api/resume/download/{file_id}",
         "downloadName": download_name,
+        "pdfBase64": pdf_b64,
         "provider": used_provider,
         "model": used_model,
         "llmWarning": llm_warning,
