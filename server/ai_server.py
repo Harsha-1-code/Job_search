@@ -45,6 +45,14 @@ CORS(app)
 # ---------------------------------------------------------------------------
 # Configuration — loaded from environment variables
 # ---------------------------------------------------------------------------
+GROQ_API_KEY = os.getenv("GROQ_API_KEY", "").strip()
+GROQ_DEFAULT_MODELS = [
+    "llama-3.3-70b-versatile",
+    "llama-3.1-8b-instant",
+    "mixtral-8x7b-32768",
+]
+GROQ_MODEL = os.getenv("GROQ_MODEL", GROQ_DEFAULT_MODELS[0]).strip() or GROQ_DEFAULT_MODELS[0]
+
 MISTRAL_API_KEY = os.getenv("MISTRAL_API_KEY", "").strip()
 MISTRAL_MODEL = os.getenv("MISTRAL_MODEL", "mistral-small-latest").strip()
 
@@ -313,17 +321,58 @@ def chat_with_ollama(
     return text, chosen_model
 
 
+def chat_with_groq(
+    messages: list[dict],
+    model: str | None = None,
+    api_key: str | None = None,
+    temperature: float = 0.7,
+    max_tokens: int = 1500,
+) -> tuple[str, str]:
+    """Call Groq OpenAI-compatible Chat Completions API (generous free tier)."""
+    key = (api_key or GROQ_API_KEY).strip()
+    if not key:
+        raise RuntimeError("GROQ_API_KEY not configured (get a free key at https://console.groq.com/keys)")
+
+    chosen_model = (model or GROQ_MODEL or GROQ_DEFAULT_MODELS[0]).strip()
+    # Guard against HF/Ollama model IDs being passed into Groq
+    if "/" in chosen_model or chosen_model in ("mistral", "llama3"):
+        chosen_model = GROQ_MODEL or GROQ_DEFAULT_MODELS[0]
+
+    url = "https://api.groq.com/openai/v1/chat/completions"
+    headers = {
+        "Content-Type": "application/json",
+        "Authorization": f"Bearer {key}",
+    }
+    payload = {
+        "model": chosen_model,
+        "messages": messages,
+        "temperature": temperature,
+        "max_tokens": max_tokens,
+    }
+    resp = requests.post(url, json=payload, headers=headers, timeout=60)
+    if not resp.ok:
+        raise RuntimeError(f"Groq API {resp.status_code}: {resp.text[:300]}")
+
+    data = resp.json()
+    choices = data.get("choices") or []
+    text = choices[0].get("message", {}).get("content", "") if choices else ""
+    if not text:
+        raise RuntimeError("Groq API returned an empty response")
+    return text, chosen_model
+
+
 # ===================================================================
 #  Unified Chat Cascade
 # ===================================================================
 
 PROVIDER_MAP = {
+    "groq": chat_with_groq,
     "mistral": chat_with_mistral,
     "huggingface": chat_with_huggingface,
     "ollama": chat_with_ollama,
 }
 
-DEFAULT_ORDER = ["mistral", "huggingface", "ollama"]
+DEFAULT_ORDER = ["groq", "mistral", "huggingface", "ollama"]
 
 
 def chat_complete(
@@ -353,7 +402,10 @@ def chat_complete(
         req_model = model if (idx == 0 or not preferred_provider) else None
         req_key = api_keys.get(name) or None
 
-        # Skip Mistral official API quickly if no key is available unless explicitly selected
+        # Skip API providers quickly if no key is available unless explicitly selected
+        if name == "groq" and not (req_key or GROQ_API_KEY):
+            errors[name] = "GROQ_API_KEY not configured"
+            continue
         if name == "mistral" and not (req_key or MISTRAL_API_KEY):
             errors[name] = "MISTRAL_API_KEY not configured"
             continue
@@ -877,12 +929,15 @@ def health_check():
         "status": "ok",
         "environment": "vercel" if IS_VERCEL else "local",
         "providers": {
+            "groq": bool(GROQ_API_KEY),
             "mistral": bool(MISTRAL_API_KEY),
             "huggingface": True,
             "hf_authenticated": bool(HF_API_TOKEN),
             "ollama": len(ollama_models) > 0,
         },
         "models": {
+            "groq": GROQ_MODEL,
+            "groq_presets": GROQ_DEFAULT_MODELS,
             "mistral": MISTRAL_MODEL,
             "huggingface": HF_MODEL,
             "huggingface_presets": HF_DEFAULT_MISTRAL_MODELS,

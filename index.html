@@ -250,16 +250,17 @@
                 <span>Job &amp; Resume Context</span>
               </label>
               <select id="chat-provider-select" class="chat-select" title="Choose LLM provider">
-                <option value="auto">Auto (Mistral → Ollama)</option>
-                <option value="huggingface">Mistral (Hugging Face)</option>
+                <option value="auto">Auto (Groq → Mistral → Ollama)</option>
+                <option value="groq">Groq (Free Cloud LLM)</option>
                 <option value="mistral">Mistral API</option>
+                <option value="huggingface">Mistral (Hugging Face)</option>
                 <option value="ollama">Ollama (Local)</option>
               </select>
               <select id="chat-model-select" class="chat-select" title="Choose model">
+                <option value="llama-3.3-70b-versatile">Groq: llama-3.3-70b-versatile</option>
+                <option value="llama-3.1-8b-instant">Groq: llama-3.1-8b-instant</option>
+                <option value="mixtral-8x7b-32768">Groq: mixtral-8x7b-32768</option>
                 <option value="mistralai/NemoChonk-Nano-95B-A7B-Preview">NemoChonk-Nano-95B (Mistral HF)</option>
-                <option value="mistralai/NemoChonk-Flash-422B-A24B-Preview">NemoChonk-Flash-422B (Mistral HF)</option>
-                <option value="mistralai/Mistral-Large-4-1T-A52B">Mistral-Large-4 (Mistral HF)</option>
-                <option value="dphn/Dolphin-Mistral-24B-Venice-Edition">Dolphin-Mistral-24B (HF)</option>
                 <option value="mistral">Ollama: mistral</option>
               </select>
               <button class="btn-utility" id="chat-clear-btn" title="Clear conversation">New Chat</button>
@@ -463,8 +464,8 @@
           </div>
           
           <div class="profile-card" style="align-self: start;">
-            <h3 style="font-family: var(--font-title); font-size: 16px; font-weight: 600; padding-bottom: 12px; border-bottom: 1px solid var(--border-color);">Mistral / Ollama AI Engine</h3>
-            <p style="font-size: 12px; color: var(--text-secondary); line-height: 1.5;">Teak routes AI Copilot chat, resume tailoring, outreach, and email replies through your Python server using Mistral (official API or Hugging Face Router) and local Ollama models.</p>
+            <h3 style="font-family: var(--font-title); font-size: 16px; font-weight: 600; padding-bottom: 12px; border-bottom: 1px solid var(--border-color);">AI Engine (Groq / Mistral / Ollama)</h3>
+            <p style="font-size: 12px; color: var(--text-secondary); line-height: 1.5;">Teak routes AI Copilot chat, resume tailoring, outreach, and email replies through your Python server using Groq (free tier), Mistral (official API or Hugging Face Router), and local Ollama models.</p>
 
             <div class="ai-health-box" id="profile-health-box">
               <div class="chat-status-row">
@@ -473,8 +474,13 @@
               </div>
               <button class="btn-utility" id="btn-check-ai-health" style="padding: 5px 10px; font-size: 11.5px; margin-top: 8px;">Refresh Status</button>
             </div>
-            
+
             <div class="profile-settings-group" style="margin-top: 8px;">
+              <label for="groq-key-input">Groq API Key (Recommended — Free Tier)</label>
+              <input type="password" id="groq-key-input" placeholder="gsk_... (from console.groq.com/keys)">
+            </div>
+            
+            <div class="profile-settings-group">
               <label for="mistral-key-input">Mistral API Key (optional)</label>
               <input type="password" id="mistral-key-input" placeholder="From console.mistral.ai">
             </div>

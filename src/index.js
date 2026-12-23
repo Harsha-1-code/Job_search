@@ -357,6 +357,8 @@ PROJECTS:
 // Application Initialisation
 document.addEventListener("DOMContentLoaded", () => {
   // Set values from localStorage
+  const groqInput = document.getElementById("groq-key-input");
+  if (groqInput) groqInput.value = localStorage.getItem('teak_groq_key') || '';
   document.getElementById("mistral-key-input").value = localStorage.getItem('teak_mistral_key') || '';
   document.getElementById("hf-key-input").value = localStorage.getItem('teak_hf_key') || '';
   document.getElementById("prof-resume").value = BASE_RESUME;
@@ -1440,8 +1442,10 @@ function closeAIPanel() {
 
 function getSavedApiKeys() {
   const keys = {};
+  const groqKey = (localStorage.getItem('teak_groq_key') || '').trim();
   const mistralKey = (localStorage.getItem('teak_mistral_key') || '').trim();
   const hfKey = (localStorage.getItem('teak_hf_key') || '').trim();
+  if (groqKey) keys.groq = groqKey;
   if (mistralKey) keys.mistral = mistralKey;
   if (hfKey) keys.huggingface = hfKey;
   return keys;
@@ -1507,6 +1511,7 @@ async function refreshAIHealth() {
   const p = health.providers || {};
   const m = health.models || {};
   const parts = [];
+  if (p.groq) parts.push(`Groq (${m.groq})`);
   if (p.mistral) parts.push(`Mistral API (${m.mistral})`);
   if (p.huggingface) parts.push(`HF Mistral${p.hf_authenticated ? '' : ' (anon)'}`);
   if (p.ollama) parts.push(`Ollama (${(m.ollama_installed || []).length} models)`);
@@ -1529,7 +1534,10 @@ function populateModelOptions(health) {
   const models = health.models || {};
   const options = [];
 
-  if (provider === 'ollama') {
+  if (provider === 'groq') {
+    const list = models.groq_presets || ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant', 'mixtral-8x7b-32768'];
+    list.forEach(name => options.push({ value: name, label: `Groq: ${name}` }));
+  } else if (provider === 'ollama') {
     const installed = models.ollama_installed || [];
     if (installed.length > 0) {
       installed.forEach(name => options.push({ value: name, label: `Ollama: ${name}` }));
@@ -1544,7 +1552,10 @@ function populateModelOptions(health) {
     const list = new Set([...(models.huggingface_presets || []), models.huggingface].filter(Boolean));
     list.forEach(name => options.push({ value: name, label: name.split('/').pop() }));
   } else {
-    // Auto mode: surface Mistral + Ollama choices
+    // Auto mode: surface Groq + Mistral + Ollama choices
+    (models.groq_presets || ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant', 'mixtral-8x7b-32768']).forEach(name => {
+      options.push({ value: name, label: `Groq: ${name}` });
+    });
     (models.huggingface_presets || ['mistralai/NemoChonk-Nano-95B-A7B-Preview']).forEach(name => {
       options.push({ value: name, label: `Mistral HF: ${name.split('/').pop()}` });
     });
@@ -2153,20 +2164,27 @@ function setupEventListeners() {
     showNotification("Profile database cached! 🌱");
   });
 
-  // API settings (Mistral & Hugging Face)
+  // API settings (Groq, Mistral & Hugging Face)
   document.getElementById("btn-save-api-key").addEventListener("click", () => {
+    const groqInput = document.getElementById("groq-key-input");
+    const groqKey = groqInput ? groqInput.value.trim() : '';
     const mistralKey = document.getElementById("mistral-key-input").value.trim();
     const hfKey = document.getElementById("hf-key-input").value.trim();
+    if (groqKey) localStorage.setItem('teak_groq_key', groqKey);
+    else localStorage.removeItem('teak_groq_key');
     if (mistralKey) localStorage.setItem('teak_mistral_key', mistralKey);
     else localStorage.removeItem('teak_mistral_key');
     if (hfKey) localStorage.setItem('teak_hf_key', hfKey);
     else localStorage.removeItem('teak_hf_key');
-    showNotification("Mistral / Hugging Face keys saved locally!");
+    showNotification("AI API keys saved locally!");
   });
 
   document.getElementById("btn-clear-api-key").addEventListener("click", () => {
+    localStorage.removeItem('teak_groq_key');
     localStorage.removeItem('teak_mistral_key');
     localStorage.removeItem('teak_hf_key');
+    const groqInput = document.getElementById("groq-key-input");
+    if (groqInput) groqInput.value = "";
     document.getElementById("mistral-key-input").value = "";
     document.getElementById("hf-key-input").value = "";
     showNotification("API keys cleared.");
