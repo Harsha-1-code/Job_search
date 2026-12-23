@@ -1,0 +1,2456 @@
+{
+  "updated_at": "2026-12-23T06:03:26.293Z",
+  "meta": {
+    "ats": "greenhouse",
+    "location": "default",
+    "days": 30,
+    "scanned": 31,
+    "succeeded": 14,
+    "failed": 17,
+    "totalMatched": 83
+  },
+  "jobs": [
+    {
+      "id": "gh-coinbase-8206668",
+      "externalId": 8206668,
+      "title": "Senior Data Scientist, Product",
+      "company": "Coinbase",
+      "slug": "coinbase",
+      "location": "Remote - UK",
+      "department": "Data Science",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 82,
+      "qualifications": [
+        "Conduct analysis and deep dives on ambiguous problems for our business. Your work will result in insights and recommendations that guide the team’s decision making.",
+        "Act as owner for a broad scope of data and metrics, from core logging to presentation of data visualizations.",
+        "Guide code reviews, provide SQL and Python expertise, and create well-maintained ETL jobs.",
+        "Maintain a high bar for statistical rigor on your team. Ensure that we’re conducting experimentation and causal analyses that build confidence with your stakeholders.",
+        "A BA/BS in a quantitative field (ex Math, Stats, Physics, or Computer Science) with ≥5+ years of relevant experience or a PhD in a quantitative field with with ≥3+ years of relevant experience"
+      ],
+      "desired": [
+        "Application Limit: Candidates may submit a maximum of 3 applications within a 6-month period.",
+        "US Applicants: View Employee Rights , Know Your Rights , and E-Verify Notice of Participation.",
+        "Data Privacy & Arbitration: By submitting your application, you agree to our Candidate Privacy Notice . US applicants: By submitting your application, you agree to Arbitration of Disputes ."
+      ],
+      "summary": "Ready to do the most impactful work of your career? Coinbase is building the future of finance for people, institutions and their agents, with one place to trade crypto, equities, derivatives and prediction markets, use stablecoins, and connect AI agents with clear controls. The bar is high and the pace is intense, and we like it that way. This isn’t a place",
+      "url": "https://www.coinbase.com/careers/positions/8206668?gh_jid=8206668",
+      "careersUrl": "https://www.coinbase.com/careers",
+      "posted_at": "2026-12-23T02:47:08.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-databricks-8927380002",
+      "externalId": 8927380002,
+      "title": "Sr. Specialist Solutions Architect - AI Natives",
+      "company": "Databricks",
+      "slug": "databricks",
+      "location": "Remote - California; San Francisco, California; West Coast - United States",
+      "department": "Field Engineering - FE Direct Enterprise",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 70,
+      "qualifications": [
+        "Own the end-to-end technical strategy for high-velocity accounts, guiding customers from rapid prototyping through hyper-scale production deployment and consumption growth",
+        "Lead complex architecture discussions — designing low-latency, production-grade solutions spanning cloud-native data engineering, streaming, and real-time analytics",
+        "Serve as a trusted technical advisor to customer staff engineers, founding architects, and engineering leaders",
+        "Drive technical wins in competitive, developer-led environments by demonstrating Databricks’ differentiation through custom-built prototypes and architectural benchmarks",
+        "Develop and declare an emerging technical specialization (archetype) — becoming a go-to resource for your team in that domain"
+      ],
+      "desired": [
+        "Databricks certifications (Data Engineer, ML, Platform)",
+        "Experience with competitive platforms and cloud-native ecosystems (Snowflake, AWS native services, Azure Synapse, or open table formats like Apache Iceberg™) — understanding the technical landscape you'll position against",
+        "Background in a data/AI company or cloud provider",
+        "Engineering or architectural background at a high-growth tech company, SaaS platform, AI-first startup, or cloud provider",
+        "Experience advising or building within fast-scaling, digital-native engineering organizations"
+      ],
+      "summary": "As a Data Engineering Specialist Solutions Architect (SSA), you will lead the advanced technical strategy for high-growth AI-native software and companies — partnering directly with staff engineers, architects, and technical founders to solve hyper-scale data and AI challenges. Combining hands-on builder credibility with strategic architectural vision, you w",
+      "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8927380002",
+      "careersUrl": "https://www.databricks.com/company/careers",
+      "posted_at": "2026-12-23T01:22:21.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-twilio-8476928",
+      "externalId": 8476928,
+      "title": "Software Engineer (L3)",
+      "company": "Twilio",
+      "slug": "twilio",
+      "location": "Remote - US",
+      "department": "Engineering",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 58,
+      "qualifications": [
+        "Design and deliver robust, high-scale routing experiences for Data Pipelines for Twilio Profiles.",
+        "Operate always-available, complex distributed systems in cloud environments.",
+        "Collaborate cross-functionally with design, product, and other engineers to define solutions that balance usability, performance, and long-term architecture.",
+        "Communicate technical decisions clearly - articulating trade-offs, customer impact, and team alignment.",
+        "Mentor junior engineers and contribute to a culture of technical excellence and continuous learning.",
+        "Bachelor’s or Master’s degree in Computer Science, Engineering, or related field."
+      ],
+      "desired": [
+        "Have hands-on experience with container orchestration frameworks (e.g. Kubernetes, EKS, ECS)",
+        "Technical depth in distributed systems, high-scale ingestion, and cloud-native architecture.",
+        "Proficiency with datastores, distributed caching, and container technologies (Docker/Kubernetes).",
+        "Experience with modern CI/CD pipelines and observability tools (Datadog, Grafana, Prometheus).",
+        "Familiarity with AI/ML technologies."
+      ],
+      "summary": "At Twilio, we’re shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and empower millions of developers worldwide to craft personalized customer experiences. Our dedication to remote-first work , and strong culture of connection and global inclusion means that no matt",
+      "url": "https://job-boards.greenhouse.io/twilio/jobs/8476928",
+      "careersUrl": "https://www.twilio.com/company/jobs",
+      "posted_at": "2026-12-23T00:58:03.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-databricks-8979905002",
+      "externalId": 8979905002,
+      "title": "Lakebase Associate Director, Public Sector",
+      "company": "Databricks",
+      "slug": "databricks",
+      "location": "Remote - Washington D.C.",
+      "department": "HQ Management",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 58,
+      "qualifications": [
+        "Drive new Lakebase revenue by identifying, qualifying, and driving Lakebase activations and consumption within a defined territory, in partnership with regional Account Executives and the broader account team.",
+        "Lead with outcomes for key Lakebase personas — including platform teams and developers, data teams, and central IT — articulating how Lakebase helps them ship features faster, simplify operational data architectures, and improve governance and cost efficiency.",
+        "Sell the value of fully-managed Postgres for intelligent applications, positioning Lakebase as the optimal choice for operational workloads that power real-time, AI-driven experiences.",
+        "Run complex, multi-threaded sales cycles from discovery and value hypothesis through commercial negotiation and close, navigating executive, technical, and line-of-business stakeholders.",
+        "Orchestrate proof-of-value and POCs that validate Lakebase’s benefits for OLTP-style workloads, reverse ETL, and AI/ML-driven applications, in partnership with solution architects and specialists"
+      ],
+      "desired": [
+        "Experience selling Postgres, operational databases, OLTP workloads, or transactional cloud database services, ideally within large or strategic accounts.",
+        "Familiarity with data platforms, Lakehouse architectures, and cloud ecosystems (AWS, Azure, GCP), including how operational databases fit within broader data and AI strategies.",
+        "Understanding of reverse ETL, real-time decisioning, and operational analytics use cases, and how they drive value for customer-facing and internal applications.",
+        "Exposure to AI-native and agent-driven applications that depend on low-latency, highly scalable operational data services.",
+        "Prior experience in a high-growth, category-creating environment, helping shape new plays, messaging, and customer narratives."
+      ],
+      "summary": "While candidates in the listed location(s) are encouraged for this role, candidates in other locations will be considered. Databricks is seeking a Lakebase Associate Director to help customers modernize their operational data foundation with Databricks Lakebase, our fully-managed Postgres offering for intelligent applications. This high-impact role sits with",
+      "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8979905002",
+      "careersUrl": "https://www.databricks.com/company/careers",
+      "posted_at": "2026-12-23T00:55:01.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-databricks-8958602002",
+      "externalId": 8958602002,
+      "title": "Strategic Enterprise Account Executive, TSA",
+      "company": "Databricks",
+      "slug": "databricks",
+      "location": "Remote - Washington D.C.",
+      "department": "Public Sector Sales",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 62,
+      "qualifications": [
+        "Build relationships with CIOs, IT executives, LOB executives, Program Managers, and other important partners.",
+        "Drive value-based growth within the account.",
+        "Expand the Databricks footprint into new business units and use cases.",
+        "Exceed activity, pipeline, and revenue targets.",
+        "Track all customer details including use case, purchase time frames, next steps, and forecasting in Salesforce."
+      ],
+      "desired": [
+        "See full posting for preferred qualifications and bonus skills."
+      ],
+      "summary": "While candidates in the listed location(s) are encouraged for this role, candidates in other locations will be considered. As a Strategic Enterprise Account Executive at Databricks, you are a sales professional experienced in leading go-to-market campaigns within a segment of DHS, TSA. You know how to sell innovation and change through customer vision expans",
+      "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8958602002",
+      "careersUrl": "https://www.databricks.com/company/careers",
+      "posted_at": "2026-12-23T00:51:43.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-databricks-8951023002",
+      "externalId": 8951023002,
+      "title": "Sr. Staff Forward Deployed Engineer",
+      "company": "Databricks",
+      "slug": "databricks",
+      "location": "Remote - Washington D.C.; Washington, D.C.",
+      "department": "Professional Services Operations",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 76,
+      "qualifications": [
+        "Deliver Technical Excellence: Orchestrate multi-team, multi-quarter technical engagements. Align Databricks technical teams, Architects, and Customer engineering leadership to ensure flawless delivery of mission-critical software components.",
+        "Product Engineering Influence: Partner heavily with Databricks Core Engineering and Product leadership. Translate complex, edge-case developer challenges from the field into actionable product roadmap initiatives, APIs, and platform enhancements.",
+        "Customer Immersion & Navigation: Embed with customer engineering teams, navigating highly complex organizational structures to deeply understand entrenched software challenges and deliver code-level, systemic impact.",
+        "10+ years of experience in software engineering, backend development, or distributed systems engineering, with a proven track record of architectural leadership.",
+        "Bachelor’s degree in Computer Science, Data Science, Information Systems, Applied Science, Mathematics, Engineering, or equivalent relevant years of experience in an Engineering function.",
+        "Expert-level proficiency writing scalable production code in Python, Scala, Java, Go, or JavaScript/TypeScript, and architecting solutions using modern application frameworks."
+      ],
+      "desired": [
+        "12+ years of experience in software engineering, backend development, and building mission-critical, enterprise-level distributed systems.",
+        "Recognized industry thought leadership (e.g., published papers, tech blog posts, open-source maintainer status, or conference speaking experience).",
+        "Experience serving on an enterprise architecture board or steering committee.",
+        "Certification in a Databricks-specific domain."
+      ],
+      "summary": "PLEASE NOTE: Due to federal contract requirements and client site access obligations, U.S. citizenship and eligibility for a U.S. government secret clearance are required to access classified information. Candidates with an active Secret or higher clearance are strongly encouraged to apply. About Databricks: At Databricks, we are passionate about enabling da",
+      "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8951023002",
+      "careersUrl": "https://www.databricks.com/company/careers",
+      "posted_at": "2026-12-23T00:50:56.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-databricks-8938652002",
+      "externalId": 8938652002,
+      "title": "Solutions Architect - Digital Native Business (DNB)",
+      "company": "Databricks",
+      "slug": "databricks",
+      "location": "Remote - California; San Francisco, California",
+      "department": "Field Engineering - FE Direct Enterprise",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 65,
+      "qualifications": [
+        "Own the end-to-end technical strategy for your accounts, from initial discovery through production deployment and consumption growth",
+        "Lead complex architecture discussions — designing scalable, production-grade solutions spanning data engineering, ML/AI, and real-time analytics",
+        "Serve as a trusted technical advisor to customer architects, engineering leads, and Directors",
+        "Drive technical wins in competitive scenarios by demonstrating Databricks’ differentiation through custom-built solutions",
+        "Develop and declare an emerging technical specialization (archetype) — becoming a go-to resource for your team in that domain"
+      ],
+      "desired": [
+        "Databricks certifications (Data Engineer, ML, Platform)",
+        "Experience with competitive platforms (Snowflake, AWS native services, Azure Synapse) — understanding the landscape you'll position against",
+        "Background in a data/AI company or cloud provider",
+        "Industry domain expertise (Financial Services, Healthcare, Retail, Media, etc.)"
+      ],
+      "summary": "As a Solutions Architect, you will lead the technical strategy for your customers — owning architecture discussions, driving platform adoption, and serving as a trusted advisor to customer technical leads and architects. You combine deep technical expertise with strategic thinking to position Databricks as the foundation of your customers’ data and AI strate",
+      "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8938652002",
+      "careersUrl": "https://www.databricks.com/company/careers",
+      "posted_at": "2026-12-23T00:49:36.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-databricks-8933257002",
+      "externalId": 8933257002,
+      "title": "Named Core Account Executive, Gaming",
+      "company": "Databricks",
+      "slug": "databricks",
+      "location": "Los Angeles, California; Remote - California; San Francisco, California",
+      "department": "Enterprise Sales",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 62,
+      "qualifications": [
+        "Present a territory plan within first 90 days",
+        "Meet with CIOs, IT executives, LOB executives, Program Managers, and other important partners",
+        "Close both new accounts and existing accounts",
+        "Identify and close quick, small wins while managing longer, complex sales cycles",
+        "Exceed activity, pipeline, and revenue targets"
+      ],
+      "desired": [
+        "See full posting for preferred qualifications and bonus skills."
+      ],
+      "summary": "As a Named Account Executive in Databricks' Gaming vertical, you are an enterprise sales professional experienced in selling to Enterprise accounts. You know how to sell innovation and change through customer vision expansion and can guide deals forward to compress decision cycles. You love understanding a product in depth and are passionate about communicat",
+      "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8933257002",
+      "careersUrl": "https://www.databricks.com/company/careers",
+      "posted_at": "2026-12-23T00:49:03.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-databricks-8932854002",
+      "externalId": 8932854002,
+      "title": "Enterprise Account Executive - Financial Services",
+      "company": "Databricks",
+      "slug": "databricks",
+      "location": "Remote - New York",
+      "department": "Enterprise Sales",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 62,
+      "qualifications": [
+        "Meet with CIOs, IT executives, LOB executives, Program Managers, and other important partners",
+        "Close both new accounts and existing accounts",
+        "Identify and close quick, small wins while managing longer, complex sales cycles",
+        "Exceed activity, pipeline, and revenue targets",
+        "Track all customer details including use case, purchase time frames, next steps, and forecasting in Salesforce"
+      ],
+      "desired": [
+        "See full posting for preferred qualifications and bonus skills."
+      ],
+      "summary": "As an Enterprise Account Executive at Databricks, you are a seasoned sales professional with experience selling to Financial Services accounts. You know how to sell innovation and change through customer vision expansion and can guide deals forward to compress decision cycles. You love understanding a product in depth and are passionate about communicating i",
+      "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8932854002",
+      "careersUrl": "https://www.databricks.com/company/careers",
+      "posted_at": "2026-12-23T00:49:00.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-databricks-8931264002",
+      "externalId": 8931264002,
+      "title": "Strategic Core Account Executive - Telco",
+      "company": "Databricks",
+      "slug": "databricks",
+      "location": "Remote - Washington",
+      "department": "Enterprise Sales",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 62,
+      "qualifications": [
+        "Remote - Washington (Seattle is ideal)",
+        "Build relationships with CIOs, IT executives, LOB executives, Program Managers, and other important partners.",
+        "Drive value-based growth within the account.",
+        "Expand the Databricks footprint into new business units and use cases.",
+        "Exceed activity, pipeline, and revenue targets."
+      ],
+      "desired": [
+        "See full posting for preferred qualifications and bonus skills."
+      ],
+      "summary": "While candidates in the listed location(s) are encouraged for this role, candidates in other locations may be considered. Candidates in the listed location(s) are encouraged for this role As a Strategic Enterprise Account Executive at Databricks, you are a sales professional experienced in leading go-to-market campaigns in Fortune 500 accounts, specifically ",
+      "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8931264002",
+      "careersUrl": "https://www.databricks.com/company/careers",
+      "posted_at": "2026-12-23T00:48:10.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-twilio-8131089",
+      "externalId": 8131089,
+      "title": "Software Engineer, (P2)",
+      "company": "Twilio",
+      "slug": "twilio",
+      "location": "Remote - US",
+      "department": "Engineering",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 70,
+      "qualifications": [
+        "Build backend product capabilities for Stytch’s identity platform on Twilio—shipping new API surfaces and core authentication flows, including agentic and non-human identity use cases.",
+        "Partner with Product and Engineering leadership to set direction, translate customer needs into product capabilities, and deliver high-impact roadmap features.",
+        "Collaborate across Twilio and Stytch teams to align on architecture, integrate platform capabilities, and unblock cross-team initiatives.",
+        "Operate with deep technical ownership: author design docs, drive key technical decisions, review code, and stay close to the systems you ship.",
+        "Build in ambiguity—break down complex problems, make pragmatic tradeoffs, and design developer experiences that delight our customers.",
+        "3+ years experience in designing, building and operating high-scale, mission critical cloud based production systems."
+      ],
+      "desired": [
+        "Familiarity with Go, TypeScript, and DynamoDB",
+        "Experience building developer tools or SDKs",
+        "Experience building and owning products consumed by paying customers",
+        "Builder at heart. Through a hobby or your profession, you are passionate about being hands on and seeing your work come to life."
+      ],
+      "summary": "At Twilio, we’re shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and empower millions of developers worldwide to craft personalized customer experiences. Our dedication to remote-first work , and strong culture of connection and global inclusion means that no matt",
+      "url": "https://job-boards.greenhouse.io/twilio/jobs/8131089",
+      "careersUrl": "https://www.twilio.com/company/jobs",
+      "posted_at": "2026-12-23T00:16:57.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-stripe-8506653",
+      "externalId": 8506653,
+      "title": "Forward-Deployed AI Accelerator (FDA)",
+      "company": "Stripe",
+      "slug": "stripe",
+      "location": "Seattle, San Francisco, Remote",
+      "department": "1520 Sales Operations (SS&O)",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 82,
+      "qualifications": [
+        "Sit with SSO analysts, business partners, program managers, and team managers, learn how they do their work, and find the tasks that take the most time and add the most value.",
+        "Understand the core fundamentals of the role and predict how it will change with AI",
+        "Decide which problems are worth solving and how: a shared prompt or skill, an agent, a small internal tool, or a request to a platform team.",
+        "Build tools yourself with AI coding tools, and own them after launch: fix them when they break and upgrade them as the work changes.",
+        "Where a tool needs production engineering: write the spec and work with an engineer to build it, acting as the PM.",
+        "6+ years in a role that combines business and technical work, such as product management, engineering, analytics, business systems, solutions engineering, or strategy and operations."
+      ],
+      "desired": [
+        "Experience in sales, revenue or GTM operations, or familiarity with CRM data and sales planning.",
+        "Hands-on experience with agentic coding tools (Claude Code, Cursor or similar), LLM APIs, and MCP or similar tool integrations.",
+        "Python or TypeScript beyond scripting.",
+        "Product management experience: writing specs, prioritizing a backlog and working with engineers.",
+        "Experience rolling out a new tool or process across a team, including training and documentation."
+      ],
+      "summary": "Stripe is a financial infrastructure platform for businesses. Millions of companies, from the world's largest enterprises to the most ambitious startups, use Stripe to accept payments, grow their revenue, and accelerate new business opportunities. Our mission is to increase the GDP of the internet, and we have a staggering amount of work ahead. That means yo",
+      "url": "https://stripe.com/jobs/search?gh_jid=8506653",
+      "careersUrl": "https://stripe.com/jobs",
+      "posted_at": "2026-12-22T22:46:23.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-rubrik-8310713",
+      "externalId": 8310713,
+      "title": "Account Executive, NAS Product Specialist",
+      "company": "Rubrik",
+      "slug": "rubrik",
+      "location": "Remote Central US",
+      "department": "Sales",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 62,
+      "qualifications": [
+        "Own the NCD product line number: partner with core Account Executives to identify, qualify, and close NCD data protection and security opportunities across net-new and existing accounts.",
+        "Lead with technical credibility: articulate Rubrik’s NCD architecture, security posture, and the gaps in storage native shared snapshot protection in a way that resonates with both technical and business buyers.",
+        "Drive technical discovery and validation: run or co-lead discovery calls, demos, and proof-of-concept engagements for NCD.",
+        "Win competitive deals: build and defend positioning against competition or \"do-nothing\", translating technical differentiation into business value.",
+        "Build territory and account plans: develop a coverage strategy in partnership with core sales, SE, and channel teams to maximize NCD attach and expansion within the install base."
+      ],
+      "desired": [
+        "Hands-on familiarity with enterprise NAS platforms, data management or tiering tools, and backup and recovery workflows for large unstructured data sets.",
+        "Experience selling a data security or resiliency platform that spans on-premises, cloud, and SaaS workloads.",
+        "Existing relationships with storage, infrastructure, security, or compliance buyers in target accounts."
+      ],
+      "summary": "Rubrik's Product Line Sales organization drives focused growth across Rubrik's specialized workloads, including our Unstructured data protection and security portfolio. This team partners closely with core Account Executives, Sales Engineers, and Customer Success to bring deep product and technical expertise into every Unstructured opportunity — from first c",
+      "url": "https://www.rubrik.com/company/careers/departments/job.8310713?gh_jid=8310713",
+      "careersUrl": "https://www.rubrik.com/company/careers",
+      "posted_at": "2026-12-22T22:16:41.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-gitlab-8981301002",
+      "externalId": 8981301002,
+      "title": "Counsel, Senior Compliance Specialist",
+      "company": "GitLab",
+      "slug": "gitlab",
+      "location": "Remote, Netherlands; Remote, United Kingdom",
+      "department": "Legal",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 70,
+      "qualifications": [
+        "Support the VP and Assistant General Counsel, and Director, Employment Legal on European employment law matters, such as performance management, leave, and team member relations.",
+        "Advise GitLab teams on local employment law requirements and help them plan for notification, consultation, or joint decision-making before rolling out changes.",
+        "Draft and review employment policies, templates, and other documents for use across EMEA jurisdictions.",
+        "Support engagement with GitLab's works councils in Germany, the Netherlands, and France. Discuss proposed workplace changes with council representatives and negotiate agreements where required.",
+        "Prepare materials for council submissions, coordinate responses to council questions, and track multiple matters through consultation or approval.",
+        "A Juris Doctor (JD), Bachelor of Laws (LLB), or local equivalent, with admission to an applicable governing body in an EMEA jurisdiction."
+      ],
+      "desired": [
+        "See full posting for preferred qualifications and bonus skills."
+      ],
+      "summary": "GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce security and compliance risk, and accelerate digital transformation. More than 50 million registered users and more than 50% of the Fortune 100* trust GitLab to ship better, more secure softwa",
+      "url": "https://job-boards.greenhouse.io/gitlab/jobs/8981301002",
+      "careersUrl": "https://about.gitlab.com/jobs",
+      "posted_at": "2026-12-22T21:52:04.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-rubrik-8382781",
+      "externalId": 8382781,
+      "title": "Channel Sales Manager - NJ/PA",
+      "company": "Rubrik",
+      "slug": "rubrik",
+      "location": "Remote - New Jersey / Philadelphia, PA",
+      "department": "Sales",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 58,
+      "qualifications": [
+        "A Team That Wins Together: You are joining a high-performing, fiercely supportive regional organization recognized for top-tier execution. We celebrate wins, protect our team, and operate with high trust and transparency.",
+        "Cutting-Edge Enablement & Tooling: We don’t believe in busywork. You’ll have access to modern, AI-enabled channel intelligence and account-mapping workflows that take the guesswork out of partner alignment and help you spend more time selling.",
+        "A Massive, Untapped Territory: NJ and Philadelphia represent a powerhouse enterprise and commercial corridor with established strategic partners ready for deeper activation and new logos waiting to be captured.",
+        "Drive Partner-Initiated Growth: Increase mindshare, revenue, and the volume of Partner-Initiated Deals across Rubrik’s portfolio.",
+        "Expand Ecosystem Coverage: Manage and scale both regional and national channel partnerships to deepen market and vertical coverage across NJ and Philly.",
+        "Driven & Team-Oriented: Self-motivated, relentlessly accountable, and excited to contribute to a collaborative, high-energy team culture."
+      ],
+      "desired": [
+        "See full posting for preferred qualifications and bonus skills."
+      ],
+      "summary": "Rubrik’s Northeast & Canadian Channels team is growing, not to backfill, but because we are winning . Our team is consistently exceeding quota, outperforming pipeline metrics, and setting the pace for North America. We are looking for a high-impact Channel Development Manager (CDM) to capitalize on this momentum across the New Jersey and Philadelphia territo",
+      "url": "https://www.rubrik.com/company/careers/departments/job.8382781?gh_jid=8382781",
+      "careersUrl": "https://www.rubrik.com/company/careers",
+      "posted_at": "2026-12-22T20:22:28.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-coinbase-8496999",
+      "externalId": 8496999,
+      "title": "Staff Network Engineer - IT Ops Engineering",
+      "company": "Coinbase",
+      "slug": "coinbase",
+      "location": "Remote - USA",
+      "department": "IT",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 74,
+      "qualifications": [
+        "Lead networking initiatives, including setting standards for deployments and vendors, building scaling efficiency, and improving observability.",
+        "Design and implement automation to streamline deployment and support workflows.",
+        "Improve the engineering maturity in the networking space by revising and updating policies, procedures, and documentation.",
+        "Participate in on-call to support production networks, firewalls, and VPN gateways.",
+        "Own the network's performance in an operational environment with strict SLAs, and incident response and disaster recovery strategies."
+      ],
+      "desired": [
+        "Application Limit: Candidates may submit a maximum of 3 applications within a 6-month period.",
+        "US Applicants: View Employee Rights , Know Your Rights , and E-Verify Notice of Participation.",
+        "Data Privacy & Arbitration: By submitting your application, you agree to our Candidate Privacy Notice . US applicants: By submitting your application, you agree to Arbitration of Disputes ."
+      ],
+      "summary": "Ready to do the most impactful work of your career? Coinbase is building the future of finance for people, institutions and their agents, with one place to trade crypto, equities, derivatives and prediction markets, use stablecoins, and connect AI agents with clear controls. The bar is high and the pace is intense, and we like it that way. This isn’t a place",
+      "url": "https://www.coinbase.com/careers/positions/8496999?gh_jid=8496999",
+      "careersUrl": "https://www.coinbase.com/careers",
+      "posted_at": "2026-12-22T20:17:28.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-gitlab-8995165002",
+      "externalId": 8995165002,
+      "title": "Regional Sales Director, Federal Civilian",
+      "company": "GitLab",
+      "slug": "gitlab",
+      "location": "Remote, United States",
+      "department": "PubSec - FED",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 62,
+      "qualifications": [
+        "Benefits to support your health, finances, and well-being",
+        "Flexible Paid Time Off",
+        "Team Member Resource Groups",
+        "Equity Compensation & Employee Stock Purchase Plan",
+        "Growth and Development Fund"
+      ],
+      "desired": [
+        "See full posting for preferred qualifications and bonus skills."
+      ],
+      "summary": "GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce security and compliance risk, and accelerate digital transformation. More than 50 million registered users and more than 50% of the Fortune 100* trust GitLab to ship better, more secure softwa",
+      "url": "https://job-boards.greenhouse.io/gitlab/jobs/8995165002",
+      "careersUrl": "https://about.gitlab.com/jobs",
+      "posted_at": "2026-12-22T20:01:25.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-instacart-8509125",
+      "externalId": 8509125,
+      "title": "Senior Product Manager - Agentic Commerce",
+      "company": "Instacart",
+      "slug": "instacart",
+      "location": "Canada - Remote (ON, AB, BC, or NS Only)",
+      "department": "Product Management",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 58,
+      "qualifications": [
+        "Craft the strategy and roadmap for novel agentic shopping experiences, from first-party AI products to third-party agent integrations.",
+        "Deeply understand customer needs and behavior, with the help of data science and UX research.",
+        "Partner with engineers, designers, merchants, data scientists, and marketers on system design and tradeoffs, experiments, experience optimization, and go-to-market moments.",
+        "Drive adoption and retention, monitor the success of your products, and actively make investment recommendations that increase our odds of success.",
+        "Work with business development and partner teams to shape how Instacart shows up in the consumer agents where our customers already spend their time.",
+        "You have 6+ years experience in product or product-adjacent roles."
+      ],
+      "desired": [
+        "You especially enjoy consumer and retail products.",
+        "You’re known as the one who’s always on the leading edge, aware of the latest tech and quick to try the new thing.",
+        "You’re an idea factory, with the discipline to pressure-test your ideas and filter them down to the ones worth pursuing.",
+        "You’re a metrics geek: you watch yours closely and enjoy digging into the “why” behind them."
+      ],
+      "summary": "At Instacart, we invite the world to share love through food because we believe everyone should have access to the food they love and more time to enjoy it together. Where others see a simple need for grocery delivery, we see exciting complexity and endless opportunity to serve the varied needs of our community. We work to deliver an essential service that c",
+      "url": "https://instacart.careers/job/?gh_jid=8509125",
+      "careersUrl": "https://instacart.careers",
+      "posted_at": "2026-12-22T19:20:49.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-instacart-8509099",
+      "externalId": 8509099,
+      "title": "Senior Product Manager - Agentic Commerce",
+      "company": "Instacart",
+      "slug": "instacart",
+      "location": "United States - Remote",
+      "department": "Product Management",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 58,
+      "qualifications": [
+        "Craft the strategy and roadmap for novel agentic shopping experiences, from first-party AI products to third-party agent integrations.",
+        "Deeply understand customer needs and behavior, with the help of data science and UX research.",
+        "Partner with engineers, designers, merchants, data scientists, and marketers on system design and tradeoffs, experiments, experience optimization, and go-to-market moments.",
+        "Drive adoption and retention, monitor the success of your products, and actively make investment recommendations that increase our odds of success.",
+        "Work with business development and partner teams to shape how Instacart shows up in the consumer agents where our customers already spend their time.",
+        "You have 6+ years experience in product or product-adjacent roles."
+      ],
+      "desired": [
+        "You especially enjoy consumer and retail products.",
+        "You’re known as the one who’s always on the leading edge, aware of the latest tech and quick to try the new thing.",
+        "You’re an idea factory, with the discipline to pressure-test your ideas and filter them down to the ones worth pursuing.",
+        "You’re a metrics geek: you watch yours closely and enjoy digging into the “why” behind them."
+      ],
+      "summary": "At Instacart, we invite the world to share love through food because we believe everyone should have access to the food they love and more time to enjoy it together. Where others see a simple need for grocery delivery, we see exciting complexity and endless opportunity to serve the varied needs of our community. We work to deliver an essential service that c",
+      "url": "https://instacart.careers/job/?gh_jid=8509099",
+      "careersUrl": "https://instacart.careers",
+      "posted_at": "2026-12-22T19:20:47.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-coinbase-8031207",
+      "externalId": 8031207,
+      "title": "Staff Product Manager, Social Support",
+      "company": "Coinbase",
+      "slug": "coinbase",
+      "location": "Remote - USA",
+      "department": "Enterprise Applications",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 62,
+      "qualifications": [
+        "Own the social support strategy and roadmap across major social platforms, partnering with CX Operations, Engineering, and Analytics.",
+        "Own the buy/build decisions for social support and manage third-party vendor relationships across evaluation, contracting, service levels, and renewals.",
+        "Design how social mentions are detected, prioritized, escalated, and routed. Build a system that continuously checks its performance against that design and improves daily.",
+        "Make coverage measurable: detect high-impact conversations and reach customers before a public post becomes an escalation.",
+        "Lead phased rollouts with clear monitoring and named owners for post-launch support."
+      ],
+      "desired": [
+        "Application Limit: Candidates may submit a maximum of 3 applications within a 6-month period.",
+        "US Applicants: View Employee Rights , Know Your Rights , and E-Verify Notice of Participation.",
+        "Data Privacy & Arbitration: By submitting your application, you agree to our Candidate Privacy Notice . US applicants: By submitting your application, you agree to Arbitration of Disputes ."
+      ],
+      "summary": "Ready to do the most impactful work of your career? Coinbase is building the future of finance for people, institutions and their agents, with one place to trade crypto, equities, derivatives and prediction markets, use stablecoins, and connect AI agents with clear controls. The bar is high and the pace is intense, and we like it that way. This isn’t a place",
+      "url": "https://www.coinbase.com/careers/positions/8031207?gh_jid=8031207",
+      "careersUrl": "https://www.coinbase.com/careers",
+      "posted_at": "2026-12-22T18:48:56.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-twilio-8495226",
+      "externalId": 8495226,
+      "title": "AV & Event Engineer",
+      "company": "Twilio",
+      "slug": "twilio",
+      "location": "Remote - US",
+      "department": "IT",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 74,
+      "qualifications": [
+        "Design, configure, and deploy AV systems and equipment, including audio and video conferencing systems, displays, microphones, and control systems.",
+        "Manage AV infrastructure, troubleshoot technical issues, and provide timely resolutions to ensure uninterrupted AV services.",
+        "Support remote, executive and in-person events, including setup, testing, and operation of AV equipment, ensuring seamless audio and visual experiences.",
+        "Collaborate with internal stakeholders, event planners, and vendors to determine AV requirements and provide expert guidance on technical capabilities and limitations.",
+        "Assist executives and presenters with AV setup and troubleshooting during industry conferences and high-profile events.",
+        "Bachelor's degree in a relevant field, such as Audiovisual Technology, Information Technology, or a related discipline, or equivalent work experience."
+      ],
+      "desired": [
+        "Familiarity with ServiceNow as a ticketing system",
+        "Apple Certified Support Professional (ACSP) or Microsoft Equivalent",
+        "Advanced certification in specific AV technologies (as applicable)"
+      ],
+      "summary": "At Twilio, we’re shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and empower millions of developers worldwide to craft personalized customer experiences. Our dedication to remote-first work , and strong culture of connection and global inclusion means that no matt",
+      "url": "https://job-boards.greenhouse.io/twilio/jobs/8495226",
+      "careersUrl": "https://www.twilio.com/company/jobs",
+      "posted_at": "2026-12-22T18:16:07.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-gitlab-8974523002",
+      "externalId": 8974523002,
+      "title": "Senior Automation Engineer, IT",
+      "company": "GitLab",
+      "slug": "gitlab",
+      "location": "Remote, United States",
+      "department": "Corporate IT",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 94,
+      "qualifications": [
+        "The GitLab Team Member Handbook",
+        "Serve as the technical owner of GitLab's ITSM platform, including service catalog design, workflow, request/incident/change processes, integrations, and platform upgrades.",
+        "Increase AI deflection rates for all stakeholders of the ITSM system by deploying and tuning virtual agents, AI search, and agentic resolution, and by measuring what actually resolves requests without human intervention.",
+        "Design and build AI-powered automations for ITSM and IT operations using LLMs such as Claude and GPT, including agents, tool and connector integrations, and prompt and evaluation practices that keep results accurate and safe.",
+        "Identify repetitive, manual workflows across IT and its partner teams and replace them with automation built in our ITSM and Serval.",
+        "Breadth as an automation engineer. You have automated work across a wide range of platforms end to end, and you pick up unfamiliar ones fast enough to own them outright."
+      ],
+      "desired": [
+        "See full posting for preferred qualifications and bonus skills."
+      ],
+      "summary": "GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce security and compliance risk, and accelerate digital transformation. More than 50 million registered users and more than 50% of the Fortune 100* trust GitLab to ship better, more secure softwa",
+      "url": "https://job-boards.greenhouse.io/gitlab/jobs/8974523002",
+      "careersUrl": "https://about.gitlab.com/jobs",
+      "posted_at": "2026-12-22T18:13:00.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-stripe-8335758",
+      "externalId": 8335758,
+      "title": "Commercial Counsel, Bridge",
+      "company": "Stripe",
+      "slug": "stripe",
+      "location": "US-Remote",
+      "department": "6320 Commercial Legal",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 58,
+      "qualifications": [
+        "Support Bridge’s commercial team, leading negotiations for complex and strategic user and partner agreements.",
+        "Advise on commercial and legal issues arising from stablecoin products, new product launches, and international expansion.",
+        "Work closely with Product Legal and Bridge’s product and engineering teams to bring new products and features to market.",
+        "Partner with teams across Bridge and Stripe globally, including commercial, operations, product, engineering, tax, compliance, and risk.",
+        "Help the team provide practical, scalable legal support while working collaboratively across a global Commercial Legal team.",
+        "Intellectually curious and a creative problem solver - Bridge’s products and the stablecoin industry are complex and fast evolving - you should relish learning new products and finding practical solutions to challenging problems."
+      ],
+      "desired": [
+        "E xperience working in payments, fintech, crypto, or stablecoin businesses and knowledge of associated regulatory issues.",
+        "In-house experience advising high-growth companies.",
+        "Working knowledge of LLM tools.",
+        "Experience in improving legal processes with AI technology.",
+        "A working knowledge of data protection laws such as CCPA, GDPR, and HIPAA."
+      ],
+      "summary": "Stripe is a financial infrastructure platform for businesses. Millions of companies - from the world’s largest enterprises to the most ambitious startups - use Stripe to accept payments, grow their revenue, and accelerate new business opportunities. Our mission is to increase the GDP of the internet, and we have a staggering amount of work ahead. That means ",
+      "url": "https://stripe.com/jobs/search?gh_jid=8335758",
+      "careersUrl": "https://stripe.com/jobs",
+      "posted_at": "2026-12-22T18:12:10.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-gitlab-8988380002",
+      "externalId": 8988380002,
+      "title": "Senior People Operations Specialist",
+      "company": "GitLab",
+      "slug": "gitlab",
+      "location": "Bangalore, India",
+      "department": "People Operations",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 62,
+      "qualifications": [
+        "Monitor the People Operations ticket queue, prioritize requests by urgency and impact, and respond within agreed timeframes.",
+        "Resolve questions from team members and managers. Decide which issues you can handle independently, escalate when needed, and document answers to help resolve repeat requests faster.",
+        "Coordinate preboarding and day-one tasks, track completion, and work with Information Technology, Payroll, Finance, and Recruiting so each team knows what it needs to do and when.",
+        "Support role and manager changes, promotions, compensation changes, relocations, and offboarding in line with local requirements and internal approvals.",
+        "Process hires, transfers, departures, and changes to team member records in Workday. Handle contract amendments and employment verification requests while keeping records accurate, confidential, and ready for audit.",
+        "Experience in People Operations, human resources operations, or shared services across the team member lifecycle."
+      ],
+      "desired": [
+        "See full posting for preferred qualifications and bonus skills."
+      ],
+      "summary": "GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce security and compliance risk, and accelerate digital transformation. More than 50 million registered users and more than 50% of the Fortune 100* trust GitLab to ship better, more secure softwa",
+      "url": "https://job-boards.greenhouse.io/gitlab/jobs/8988380002",
+      "careersUrl": "https://about.gitlab.com/jobs",
+      "posted_at": "2026-12-22T17:53:57.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-gitlab-8994161002",
+      "externalId": 8994161002,
+      "title": "New Business Account Executive - West",
+      "company": "GitLab",
+      "slug": "gitlab",
+      "location": "Remote, United States",
+      "department": "New Business - AMER",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 58,
+      "qualifications": [
+        "Own the full new logo acquisition cycle",
+        "Build and maintain a 3-4x pipeline coverage through high-volume prospecting activities, dedicating the majority of your time to pipeline generation",
+        "Execute a disciplined daily prospecting cadence, including cold calling, strategic email sequences, social selling, and creative outbound strategies to identify and create new opportunities",
+        "Run high-quality discovery meetings, uncovering business pain points and articulating compelling value propositions that resonate at executive levels",
+        "Navigate complex, multi-stakeholder sales processes with C-level executives, IT leaders, and cross-functional buying committees",
+        "Strong B2B SaaS sales experience with an emphasis on new business development and net-new logo acquisition"
+      ],
+      "desired": [
+        "See full posting for preferred qualifications and bonus skills."
+      ],
+      "summary": "GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce security and compliance risk, and accelerate digital transformation. More than 50 million registered users and more than 50% of the Fortune 100* trust GitLab to ship better, more secure softwa",
+      "url": "https://job-boards.greenhouse.io/gitlab/jobs/8994161002",
+      "careersUrl": "https://about.gitlab.com/jobs",
+      "posted_at": "2026-12-22T16:50:13.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-gitlab-8994171002",
+      "externalId": 8994171002,
+      "title": "New Business Account Executive - East",
+      "company": "GitLab",
+      "slug": "gitlab",
+      "location": "Remote, United States",
+      "department": "New Business - AMER",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 58,
+      "qualifications": [
+        "Own the full new logo acquisition cycle",
+        "Build and maintain a 3-4x pipeline coverage through high-volume prospecting activities, dedicating the majority of your time to pipeline generation",
+        "Execute a disciplined daily prospecting cadence, including cold calling, strategic email sequences, social selling, and creative outbound strategies to identify and create new opportunities",
+        "Run high-quality discovery meetings, uncovering business pain points and articulating compelling value propositions that resonate at executive levels",
+        "Navigate complex, multi-stakeholder sales processes with C-level executives, IT leaders, and cross-functional buying committees",
+        "Strong B2B SaaS sales experience with an emphasis on new business development and net-new logo acquisition"
+      ],
+      "desired": [
+        "See full posting for preferred qualifications and bonus skills."
+      ],
+      "summary": "GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce security and compliance risk, and accelerate digital transformation. More than 50 million registered users and more than 50% of the Fortune 100* trust GitLab to ship better, more secure softwa",
+      "url": "https://job-boards.greenhouse.io/gitlab/jobs/8994171002",
+      "careersUrl": "https://about.gitlab.com/jobs",
+      "posted_at": "2026-12-22T16:50:05.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-gitlab-8995056002",
+      "externalId": 8995056002,
+      "title": "Strategic Pursuits  Account Executive, UKI",
+      "company": "GitLab",
+      "slug": "gitlab",
+      "location": "Remote, United Kingdom",
+      "department": "EMEA - Enterprise",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 94,
+      "qualifications": [
+        "Own a focused portfolio of target accounts and win their first GitLab orders.",
+        "Build an account plan for each prospect based on its business priorities, existing tools, buying process, budget cycle, and decision-makers.",
+        "Build relationships across engineering, security, platform, finance, and procurement, and earn executive sponsorship with an evidence-based case for replacing incumbent tools.",
+        "Bring together Solutions Architects, Sales Development, Marketing, Professional Services, partners, and GitLab executives around one plan for each account.",
+        "Lead proofs of value and guide prospects through security review, procurement, and legal review to a signed agreement.",
+        "A track record of consistently exceeding quota and winning new Forbes 2000 customers, including working with C-level buyers to close first orders worth at least $100,000 in annual contract value."
+      ],
+      "desired": [
+        "See full posting for preferred qualifications and bonus skills."
+      ],
+      "summary": "GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce security and compliance risk, and accelerate digital transformation. More than 50 million registered users and more than 50% of the Fortune 100* trust GitLab to ship better, more secure softwa",
+      "url": "https://job-boards.greenhouse.io/gitlab/jobs/8995056002",
+      "careersUrl": "https://about.gitlab.com/jobs",
+      "posted_at": "2026-12-22T16:47:05.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-gitlab-8995507002",
+      "externalId": 8995507002,
+      "title": "Staff Product Designer, AI Models",
+      "company": "GitLab",
+      "slug": "gitlab",
+      "location": "Remote, Israel; Remote, Poland; Remote, United Kingdom",
+      "department": "Product Design",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 70,
+      "qualifications": [
+        "Own the end-to-end design of model selection, routing, and instance-level defaults, from early exploration through shipped experiences",
+        "Design how customers understand model cost, quality, and suitability for different jobs, so they can make informed tradeoffs without being ML experts",
+        "Define how the right model reaches the right action across GitLab, and how administrators, teams, and developers set and override those choices",
+        "Work through technical constraints with Engineering and Product Management, and turn complex system behavior into clear, trustworthy interfaces",
+        "Bring customer evidence and a strong point of view to roadmap discussions before direction is set, and help define the team's goals for the year ahead",
+        "Recent, hands-on experience designing AI products, where AI was central to the work and not a feature add-on"
+      ],
+      "desired": [
+        "See full posting for preferred qualifications and bonus skills."
+      ],
+      "summary": "GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce security and compliance risk, and accelerate digital transformation. More than 50 million registered users and more than 50% of the Fortune 100* trust GitLab to ship better, more secure softwa",
+      "url": "https://job-boards.greenhouse.io/gitlab/jobs/8995507002",
+      "careersUrl": "https://about.gitlab.com/jobs",
+      "posted_at": "2026-12-22T16:47:05.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-twilio-8508409",
+      "externalId": 8508409,
+      "title": "Director, New Business Sales North",
+      "company": "Twilio",
+      "slug": "twilio",
+      "location": "Remote - United Kingdom",
+      "department": "Sales",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 76,
+      "qualifications": [
+        "Build and manage a high performing team of account executives that pursue new prospects in the EMEA North regions.",
+        "Coach and lead a team to identify a focused strategy around new-client pursuit selling solutions across the entire portfolio of Twilio Products.",
+        "Enable and coach your team around how to engage across every customer segment but with a focus on enterprise hunting.",
+        "Work closely with our Professional Services & Partner teams to help new customers achieve success as they onboard onto the platform.",
+        "Forecast your team overachieving on their goals, and deftly present your guidance to your management.",
+        "5+ years of managerial experience within a high performing CPaaS, Communications or API based company."
+      ],
+      "desired": [
+        "Proficiency in additional languages would be beneficial."
+      ],
+      "summary": "At Twilio, we’re shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and empower millions of developers worldwide to craft personalized customer experiences. Our dedication to remote-first work , and strong culture of connection and global inclusion means that no matt",
+      "url": "https://job-boards.greenhouse.io/twilio/jobs/8508409",
+      "careersUrl": "https://www.twilio.com/company/jobs",
+      "posted_at": "2026-12-22T16:13:43.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-coinbase-8509053",
+      "externalId": 8509053,
+      "title": "Senior Software Engineer, Native Mobile",
+      "company": "Coinbase",
+      "slug": "coinbase",
+      "location": "Remote - Brazil",
+      "department": "Engineering - Frontend",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 94,
+      "qualifications": [
+        "Accelerate every other Frontend engineer at Coinbase by defining architectural patterns, improving build speeds, and defining optimal development workflows.",
+        "Own the development of core app surfaces in Swift and Kotlin, translating existing React Native flows into performant native implementations that meet strict performance budgets, and setting the project-level quality bar through code and design reviews.",
+        "Build within the AI-assisted code generation loop, orchestrating AI as a force multiplier by leveraging LLM-driven translation while applying native mobile expertise to validate architecture, catch edge cases, and ensure production-quality outputs.",
+        "Partner with product teams during onboarding to review native PRs, challenge suboptimal patterns, and attack slow paths the team has accepted, such as flaky tests, painful deploys, or ambiguous handoffs between native and React Native codebases.",
+        "Drive performance optimization across device tiers, architecting robust solutions through trade-off analysis to eliminate loading indicators, scroll jank, and stall counts, with particular attention to low-end Android devices.",
+        "5+ years of iOS or Android mobile software engineering experience (Swift/iOS or Kotlin/Android)."
+      ],
+      "desired": [
+        "Application Limit: Candidates may submit a maximum of 3 applications within a 6-month period.",
+        "US Applicants: View Employee Rights , Know Your Rights , and E-Verify Notice of Participation.",
+        "Data Privacy & Arbitration: By submitting your application, you agree to our Candidate Privacy Notice . US applicants: By submitting your application, you agree to Arbitration of Disputes ."
+      ],
+      "summary": "Ready to do the most impactful work of your career? Coinbase is building the future of finance for people, institutions and their agents, with one place to trade crypto, equities, derivatives and prediction markets, use stablecoins, and connect AI agents with clear controls. The bar is high and the pace is intense, and we like it that way. This isn’t a place",
+      "url": "https://www.coinbase.com/careers/positions/8509053?gh_jid=8509053",
+      "careersUrl": "https://www.coinbase.com/careers",
+      "posted_at": "2026-12-22T16:06:45.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-twilio-8028473",
+      "externalId": 8028473,
+      "title": "Technical Support Engineer 2",
+      "company": "Twilio",
+      "slug": "twilio",
+      "location": "Remote - India",
+      "department": "Customer Support",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 74,
+      "qualifications": [
+        "Work on support cases submitted by Wholesale providers.",
+        "Resolve complex customer requests",
+        "Assist customers with troubleshooting message deliverability issues and manage escalations with our Carrier partners.",
+        "Contribute to existing documentation including to correct errors, the elaboration of details, updates to current standards.",
+        "Speak with a customer on the phone in order to troubleshoot support issues or address questions.",
+        "Bachelor’s degree or equivalent work experience"
+      ],
+      "desired": [
+        "Previous exposure or knowledge of Twilio products.",
+        "Coding experience in any language. (reading and debugging)",
+        "Previous experience with JIRA or a similar ticketing system."
+      ],
+      "summary": "At Twilio, we’re shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and empower millions of developers worldwide to craft personalized customer experiences. Our dedication to remote-first work , and strong culture of connection and global inclusion means that no matt",
+      "url": "https://job-boards.greenhouse.io/twilio/jobs/8028473",
+      "careersUrl": "https://www.twilio.com/company/jobs",
+      "posted_at": "2026-12-22T15:28:05.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-twilio-7865849",
+      "externalId": 7865849,
+      "title": "Strategic Account Executive (German Speaking)",
+      "company": "Twilio",
+      "slug": "twilio",
+      "location": "Remote - Spain",
+      "department": "Sales",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 58,
+      "qualifications": [
+        "Servicing the fastest growing customers in the region.",
+        "Growing our revenue and share of wallet within your key account list.",
+        "Opening doors to the purchase of Twilio’s products and services - including voice, messaging, email, contact centre, account security software.",
+        "Maintaining the highest levels of customer satisfaction.",
+        "Create pricing proposals, negotiating terms and managing the contract process.",
+        "6+ years of Account Management/Sales experience covering selling and closing complex technical solutions to a large customer base."
+      ],
+      "desired": [
+        "Ideally, you also have experience selling both to a business and technical audience.",
+        "Experience and understanding of working in the communications market is preferable. Have sold or worked with Messaging, Voice Calling, Email, Account Security Verification. Or have prior experience in a traditional telecommunications environment/business.",
+        "Curious networker",
+        "Strong emotional intelligence"
+      ],
+      "summary": "At Twilio, we’re shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and empower millions of developers worldwide to craft personalized customer experiences. Our dedication to remote-first work , and strong culture of connection and global inclusion means that no matt",
+      "url": "https://job-boards.greenhouse.io/twilio/jobs/7865849",
+      "careersUrl": "https://www.twilio.com/company/jobs",
+      "posted_at": "2026-12-22T15:28:00.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-twilio-8125581",
+      "externalId": 8125581,
+      "title": "New Business Account Executive",
+      "company": "Twilio",
+      "slug": "twilio",
+      "location": "Remote - Japan",
+      "department": "Sales Development",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 58,
+      "qualifications": [
+        "Develop and implement a comprehensive territory plan, winning strategy for target accounts, execute and adjust plan and priorities to maximize results of winning new customers and its business.",
+        "Collaborate with internal stakeholders, align shared goals and strategy and obtain support from them",
+        "Forecast the business, including sales funnel management, systematic follow up and discipline by utilizing SFDC and its supplement tools as source of truth for business and its pipelines.",
+        "Be an active spokesperson for Twilio Mission, Vision and Value, Corporate Story to our customers, potential customers, and any external partners who collaborate.",
+        "5+ years of combined experience in high-touch sales experience.",
+        "Comfortable working with business and highly technical leaders, while influencing their understanding and building supportive partnerships."
+      ],
+      "desired": [
+        "Deep experience working with telecom companies, including SMS aggregators, carriers, or global communications platforms",
+        "Software, SaaS, CPaaS or CCaaS experience",
+        "Cloud Technology Sales - IaaS/PaaS, virtualization, security",
+        "Experience working with/at System Integrators, Resell and Value-Added resellers to drive large and broad customer coverage with external partner organizations"
+      ],
+      "summary": "At Twilio, we’re shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and empower millions of developers worldwide to craft personalized customer experiences. Our dedication to remote-first work , and strong culture of connection and global inclusion means that no matt",
+      "url": "https://job-boards.greenhouse.io/twilio/jobs/8125581",
+      "careersUrl": "https://www.twilio.com/company/jobs",
+      "posted_at": "2026-12-22T15:27:43.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-twilio-8064090",
+      "externalId": 8064090,
+      "title": "Presales Engineer",
+      "company": "Twilio",
+      "slug": "twilio",
+      "location": "Remote - United Kingdom",
+      "department": "Sales",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 76,
+      "qualifications": [
+        "Work alongside Twilio New business Account Executives, other Twilio Solutions Engineers, Professional Services and Twilio Partners as needed through the pre-sales process, to strategise and plan for deal success.",
+        "Build a successful business partnership with Twilio Account Executives focussing on great business discovery within prospects and communicating the business value of Twilio solutions.",
+        "Take part alongside Account Executives in qualification, discovery, demonstrations, Proof-of-Concept, RFP response, design documentation, technical presentations and enablement sessions during the sales cycle.",
+        "Develop subject matter expertise on the customer needs and requirements, and Twilio’s best in class communications technology.",
+        "Lead technical discovery sessions with our customers to uncover their needs and challenges to articulate Twilio’s ability to enable their success and solve their challenges.",
+        "At least 3 years in a technical pre-sales role in CPaaS, SaaS or Telecom space"
+      ],
+      "desired": [
+        "Hands on experience with with backend development (Java, C#, Node.js, Python, PHP, etc)",
+        "Familiarity with Mobile development, especially for iOS and Android.",
+        "Previous experience in Telecommunications, SIP, WebRTC, or Contact Centre in a technical role",
+        "Experience with automation, cloud-native development and skills with a major cloud platform.",
+        "Experience with sales methodologies"
+      ],
+      "summary": "At Twilio, we’re shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and empower millions of developers worldwide to craft personalized customer experiences. Our dedication to remote-first work , and strong culture of connection and global inclusion means that no matt",
+      "url": "https://job-boards.greenhouse.io/twilio/jobs/8064090",
+      "careersUrl": "https://www.twilio.com/company/jobs",
+      "posted_at": "2026-12-22T15:27:40.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-coinbase-8507335",
+      "externalId": 8507335,
+      "title": "Engineering Manager, TRUST & Travel Rule",
+      "company": "Coinbase",
+      "slug": "coinbase",
+      "location": "Remote - USA",
+      "department": "Engineering",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 76,
+      "qualifications": [
+        "Lead, hire, and develop engineers; create a high-ownership culture with clear priorities, regular feedback, and opportunities to grow.",
+        "Own delivery across TRUST and Coinbase's Travel Rule systems, from ambiguous requirements and technical design through launch, operations, and continuous improvement.",
+        "Partner with Product, Compliance, Legal, Security, and engineering teams to turn evolving obligations into practical designs and dependable customer experiences.",
+        "Guide the architecture of distributed backend services, APIs, and secure data exchange, accounting for retries, partial failures, interoperability, and sensitive information.",
+        "Improve reliability through meaningful service objectives, end-to-end testing, monitoring, incident response, and durable remediation."
+      ],
+      "desired": [
+        "Application Limit: Candidates may submit a maximum of 3 applications within a 6-month period.",
+        "US Applicants: View Employee Rights , Know Your Rights , and E-Verify Notice of Participation.",
+        "Data Privacy & Arbitration: By submitting your application, you agree to our Candidate Privacy Notice . US applicants: By submitting your application, you agree to Arbitration of Disputes ."
+      ],
+      "summary": "Ready to do the most impactful work of your career? Coinbase is building the future of finance for people, institutions and their agents, with one place to trade crypto, equities, derivatives and prediction markets, use stablecoins, and connect AI agents with clear controls. The bar is high and the pace is intense, and we like it that way. This isn’t a place",
+      "url": "https://www.coinbase.com/careers/positions/8507335?gh_jid=8507335",
+      "careersUrl": "https://www.coinbase.com/careers",
+      "posted_at": "2026-12-22T15:14:32.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-coinbase-8507347",
+      "externalId": 8507347,
+      "title": "Senior Engineering Manager, Coinbase Business",
+      "company": "Coinbase",
+      "slug": "coinbase",
+      "location": "Remote - USA",
+      "department": "Engineering",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 74,
+      "qualifications": [
+        "Lead and develop engineers across multiple workstreams spanning business onboarding, customer experiences, and payments; build strong technical leadership, clear ownership, and room for people to grow.",
+        "Own an engineering roadmap with Product and Design, balancing customer impact, delivery speed, reliability, and the long-term health of shared systems.",
+        "Drive projects from ambiguous problem through technical design, launch, and iteration; stay close to architecture, code reviews, and production operations.",
+        "Partner with teams across identity, onboarding, payments, risk, and compliance to deliver cohesive business journeys and resolve cross-team dependencies.",
+        "Build a strong operating culture through thoughtful hiring, coaching, feedback, measurable outcomes, and clear communication."
+      ],
+      "desired": [
+        "Application Limit: Candidates may submit a maximum of 3 applications within a 6-month period.",
+        "US Applicants: View Employee Rights , Know Your Rights , and E-Verify Notice of Participation.",
+        "Data Privacy & Arbitration: By submitting your application, you agree to our Candidate Privacy Notice . US applicants: By submitting your application, you agree to Arbitration of Disputes ."
+      ],
+      "summary": "Ready to do the most impactful work of your career? Coinbase is building the future of finance for people, institutions and their agents, with one place to trade crypto, equities, derivatives and prediction markets, use stablecoins, and connect AI agents with clear controls. The bar is high and the pace is intense, and we like it that way. This isn’t a place",
+      "url": "https://www.coinbase.com/careers/positions/8507347?gh_jid=8507347",
+      "careersUrl": "https://www.coinbase.com/careers",
+      "posted_at": "2026-12-22T14:58:24.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-rubrik-8382779",
+      "externalId": 8382779,
+      "title": "Channel Sales Manager - Nashville, TN / Alabama",
+      "company": "Rubrik",
+      "slug": "rubrik",
+      "location": "Remote - Nashville, TN",
+      "department": "Sales",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 62,
+      "qualifications": [
+        "CDM’s will grow the channel business in their regions through strategic partner planning, enablement, and driving sales acceleration and pipeline generation activities.",
+        "Where you can make an impact:",
+        "· Driving Rubrik focus around technologies/products and increases revenues and number of Partner Initiated Deals.",
+        "· Managing existing and the growth of regional Channel partners that will allow better market and vertical sales/support coverage."
+      ],
+      "desired": [
+        "See full posting for preferred qualifications and bonus skills."
+      ],
+      "summary": "As a Channel Development Manager (CDM) you will build & manage relationships between Rubrik and key regional and national channel partners across the Nashville, TN area and Alabama . In this role, you will work with cross-functional teams from Rubrik’s Field Sales, Systems Engineering, Channel Marketing, Field Marketing, Alliances and Sales Operations functi",
+      "url": "https://www.rubrik.com/company/careers/departments/job.8382779?gh_jid=8382779",
+      "careersUrl": "https://www.rubrik.com/company/careers",
+      "posted_at": "2026-12-22T14:47:21.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-mongodb-8234586",
+      "externalId": 8234586,
+      "title": "Lead, Technical Services Engineer - Partners",
+      "company": "MongoDB",
+      "slug": "mongodb",
+      "location": "Bengaluru",
+      "department": "Technical Support Partners & Migrations",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 90,
+      "qualifications": [
+        "2+ years of experience leading teams, directly or indirectly",
+        "Patience, empathy, and a genuine desire to help others",
+        "~7 years of experience building, managing, and maintaining complex, mission-critical, large-scale production database systems (RDBMS, NoSQL, or both).",
+        "Coding/scripting ability in one or more languages: Java, Python, Ruby, C, C++, C#, JavaScript, Node.js, Go, etc.",
+        "Solid hands-on systems engineering experience, including Linux performance, memory management, I/O tuning, configuration, security, networking, clusters, and troubleshooting"
+      ],
+      "desired": [
+        "Experience using or managing MongoDB",
+        "Experience developing applications in one or more programming languages using a NoSQL or SQL database",
+        "Strong understanding of authentication systems such as LDAP, Kerberos, and AD",
+        "Experience with distributed version control systems, in particular git",
+        "Experience with Kubernetes or other orchestration systems using vendor-specific Enterprise operators"
+      ],
+      "summary": "MongoDB's Technical Services Engineering team uses exceptional problem-solving and customer service skills, along with deep technical experience, to advise customers and solve their complex MongoDB problems: consulting on application and schema design, optimizing performance and scalability, resolving production outages, designing and reviewing operational p",
+      "url": "https://www.mongodb.com/careers/job/?gh_jid=8234586",
+      "careersUrl": "https://www.mongodb.com/company/careers",
+      "posted_at": "2026-12-22T14:28:14.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-mongodb-7870623",
+      "externalId": 7870623,
+      "title": "Account Executive, Acquisition — Digital Native Accounts (India)",
+      "company": "MongoDB",
+      "slug": "mongodb",
+      "location": "Bengaluru",
+      "department": "Sales APAC (India)",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 82,
+      "qualifications": [
+        "Proactively prospect, identify, qualify, and develop new-logo opportunities across an assigned portfolio of enterprise digital-native accounts in India; build and execute territory and account plans",
+        "Create pipeline through targeted outbound, executive engagement, partner collaboration, referrals, and effective follow-up on inbound interest",
+        "Close business to meet and exceed monthly, quarterly, and annual bookings objectives, maintaining disciplined qualification, forecasting, and opportunity management",
+        "Build strong, effective relationships and champions across founders, executives, engineering, product, architecture, data, security, procurement, and finance developing durable customer relationships that create growth opportunities",
+        "Lead complex, multi-stakeholder sales processes; articulate the business value of enterprise technology and connect technical outcomes to customer priorities and a compelling case for change"
+      ],
+      "desired": [
+        "See full posting for preferred qualifications and bonus skills."
+      ],
+      "summary": "As an Account Executive on the Enterprise Acquisition team, you will drive new-customer growth across a portfolio of India’s digital-native businesses. You’ll engage founders and senior business and technology leaders, uncover strategic initiatives, and help organizations modernize how they build and operate applications with MongoDB. This is a full-cycle, q",
+      "url": "https://www.mongodb.com/careers/job/?gh_jid=7870623",
+      "careersUrl": "https://www.mongodb.com/company/careers",
+      "posted_at": "2026-12-22T14:28:14.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-mongodb-8327106",
+      "externalId": 8327106,
+      "title": "Business Systems Analyst 3",
+      "company": "MongoDB",
+      "slug": "mongodb",
+      "location": "Bengaluru; Gurugram",
+      "department": "FIN Tech",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 82,
+      "qualifications": [
+        "Partner with Procurement, Accounts Payable, Finance, and business stakeholders to gather, analyze, and document business requirements",
+        "Translate business requirements into functional specifications, user stories, process flows, and solution designs",
+        "Analyze and optimize end-to-end finance processes, including general ledger, record-to-report, accounts payable, accounts receivable, Order-to-Cash (OTC), Source-to-Pay (S2P), Procure-to-Pay (P2P), billing, collections, reconciliations, and financial close",
+        "Conduct fit-gap analysis and recommend scalable solutions aligned with business and compliance requirements",
+        "Facilitate stakeholder workshops, requirement reviews, and solution walkthroughs",
+        "6+ years of experience in business systems analysis, enterprise applications, or finance systems"
+      ],
+      "desired": [
+        "Experience with finance systems integrations involving ERP, CRM, billing, HR, banking, procurement, and other business platforms",
+        "Familiarity with SQL, data analysis, API testing tools such as Postman, and integration monitoring",
+        "Experience supporting multi-entity, multi-subsidiary, or global finance environments",
+        "Knowledge of SOX controls, audit requirements, approval governance, and financial reconciliations",
+        "Experience with Agile delivery, Jira, ServiceNow, and ITIL-based support processes"
+      ],
+      "summary": "We are seeking an experienced, techno-functional Business Systems Analyst (BSA) with broad experience across enterprise finance systems and processes, including accounting, Order-to-Cash (OTC), Source-to-Pay (S2P), and Procure-to-Pay (P2P). The ideal candidate will bridge business stakeholders and technical teams to deliver system enhancements, integrations,",
+      "url": "https://www.mongodb.com/careers/job/?gh_jid=8327106",
+      "careersUrl": "https://www.mongodb.com/company/careers",
+      "posted_at": "2026-12-22T14:28:14.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-mongodb-8491171",
+      "externalId": 8491171,
+      "title": "Senior Engagement Manager",
+      "company": "MongoDB",
+      "slug": "mongodb",
+      "location": "Bengaluru",
+      "department": "Engagement Managers APJ",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 82,
+      "qualifications": [
+        "https://www.mongodb.com/blog/post/engagement-management-mongodb-meet-lalitesh-pal",
+        "https://www.mongodb.com/blog/post/how-engagement-managers-help-customers-succeed",
+        "Understand customers’ overall portfolio of applications and datasets, IT and business priorities and success measures to adapt, develop and design specific digital transformation approaches involving MongoDB technologies",
+        "Help transform companies by translating their use-cases, pains, and needs into scoped projects and statements of work",
+        "Partner with a best-in-class sales organization and work effectively as a part of a larger team to develop account strategies and plans for the successful adoption, growth, and utilization of MongoDB"
+      ],
+      "desired": [
+        "See full posting for preferred qualifications and bonus skills."
+      ],
+      "summary": "MongoDB Engagement Managers are quota-carrying Professional Services Sales roles. Engagement managers utilize customer-facing sales, technical, consulting, and commercial experience to scope, negotiate and close Professional Services opportunities to accelerate and de-risk the adoption of MongoDB by our customers. As an Senior Engagement Manager, you will be",
+      "url": "https://www.mongodb.com/careers/job/?gh_jid=8491171",
+      "careersUrl": "https://www.mongodb.com/company/careers",
+      "posted_at": "2026-12-22T14:28:14.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-mongodb-8484559",
+      "externalId": 8484559,
+      "title": "Senior Solutions Architect",
+      "company": "MongoDB",
+      "slug": "mongodb",
+      "location": "Bengaluru",
+      "department": "Solutions Architecture, APAC",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 82,
+      "qualifications": [
+        "Ideally 8+ years of related experience in a customer facing role, with 5+ years of experience in pre-sales with enterprise software",
+        "Minimum of 3 years experience with modern scripting languages (e.g. Python, Node.js, SQL) and/or popular programming languages (e.g. C/C++, Java, C#) in a professional capacity",
+        "Experience designing with scalable and highly available distributed systems in the cloud and on-prem",
+        "Demonstrated ability to work with customers to review complex architecture of existing applications, providing guidance on how to improve by leveraging technology",
+        "Excellent presentation, communication, and interpersonal skills, with the ability to convey complex technical and business concepts in a clear and compelling manner to technology and business leadership",
+        "Effective Communication: Master presentations, demonstrations, and whiteboarding"
+      ],
+      "desired": [
+        "See full posting for preferred qualifications and bonus skills."
+      ],
+      "summary": "We are looking for passionate technologists to join our Pre-Sales organization to ensure that our growth is grounded and guided by strong technical alignment with our platform and the needs of our customers. MongoDB Pre-Sales Solution Architects are responsible for guiding our customers and users to design and build reliable, scalable systems using our data ",
+      "url": "https://www.mongodb.com/careers/job/?gh_jid=8484559",
+      "careersUrl": "https://www.mongodb.com/company/careers",
+      "posted_at": "2026-12-22T14:28:14.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-mongodb-8432658",
+      "externalId": 8432658,
+      "title": "Solutions Architect",
+      "company": "MongoDB",
+      "slug": "mongodb",
+      "location": "Bengaluru",
+      "department": "Scaled Solutions Architecture",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 82,
+      "qualifications": [
+        "6 to 10 years of related industry experience, ideally 5-7 years of experience in a customer facing role",
+        "Minimum of 3 years experience with modern scripting languages (e.g. Python, Node.js, SQL) and/or popular programming languages (e.g. C/C++, Java, C#) in a professional capacity",
+        "Experience implementing scalable and highly available distributed systems in the cloud and on-prem",
+        "Demonstrated ability to work with customers to review complex architecture of existing applications, providing guidance on how to improve by leveraging technology",
+        "Excellent presentation, communication, and interpersonal skills, with the ability to convey complex technical and business concepts in a clear and compelling manner to technology and business leadership",
+        "Effective Communication: Master presentations, demonstrations, and whiteboarding"
+      ],
+      "desired": [
+        "See full posting for preferred qualifications and bonus skills."
+      ],
+      "summary": "We are looking for passionate technologists to join our Pre-Sales organization to ensure that our growth is grounded and guided by strong technical alignment with our platform and the needs of our customers. MongoDB Pre-Sales Solution Architects are responsible for guiding our customers and users to design and build reliable, scalable systems using our data ",
+      "url": "https://www.mongodb.com/careers/job/?gh_jid=8432658",
+      "careersUrl": "https://www.mongodb.com/company/careers",
+      "posted_at": "2026-12-22T14:28:14.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-mongodb-8484523",
+      "externalId": 8484523,
+      "title": "Solutions Architect",
+      "company": "MongoDB",
+      "slug": "mongodb",
+      "location": "Bengaluru",
+      "department": "Scaled Solutions Architecture",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 82,
+      "qualifications": [
+        "6 to 10 years of related industry experience, ideally 4-6 years of experience in a customer facing role",
+        "Minimum of 3 years experience with modern scripting languages (e.g. Python, Node.js, SQL) and/or popular programming languages (e.g. C/C++, Java, C#) in a professional capacity",
+        "Experience implementing scalable and highly available distributed systems in the cloud and on-prem",
+        "Demonstrated ability to work with customers to review complex architecture of existing applications, providing guidance on how to improve by leveraging technology",
+        "Excellent presentation, communication, and interpersonal skills, with the ability to convey complex technical and business concepts in a clear and compelling manner to technology and business leadership",
+        "Effective Communication: Master presentations, demonstrations, and whiteboarding"
+      ],
+      "desired": [
+        "See full posting for preferred qualifications and bonus skills."
+      ],
+      "summary": "We are looking for passionate technologists to join our Pre-Sales organization to ensure that our growth is grounded and guided by strong technical alignment with our platform and the needs of our customers. MongoDB Pre-Sales Solution Architects are responsible for guiding our customers and users to design and build reliable, scalable systems using our data ",
+      "url": "https://www.mongodb.com/careers/job/?gh_jid=8484523",
+      "careersUrl": "https://www.mongodb.com/company/careers",
+      "posted_at": "2026-12-22T14:28:14.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-mongodb-8431899",
+      "externalId": 8431899,
+      "title": "Technical Services Engineer",
+      "company": "MongoDB",
+      "slug": "mongodb",
+      "location": "Bengaluru; Gurugram",
+      "department": "Technical Support Premium Services",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 82,
+      "qualifications": [
+        "Be a part of the company that’s reinventing the database, focused on innovation and speed",
+        "Enjoy a fun, inspiring culture that is engineering focused",
+        "Work with exceptionally talented people around the globe",
+        "Learn, contribute, and make an impact on the product and community",
+        "Help establish a new team in the Americas, influence the direction of the region and the future of MongoDB"
+      ],
+      "desired": [
+        "Experience managing large scale databases (e.g. RDBMS, NoSQL)",
+        "Experience with authentication systems such as LDAP, Kerberos, AD",
+        "Experience using or managing MongoDB",
+        "In 3 months, you’ll have gained a deep understanding of MongoDB and its ecosystem. You will complete New Hire Training.",
+        "In 6 months, you will be comfortable working frontline with our customers. You will also complete the MongoDB Certified DBA Associate exam."
+      ],
+      "summary": "MongoDB Technical Services Engineers for Named Accounts will, as part of the Premium Services team within Technical Services, use their exceptional problem solving and customer service skills, along with their deep technical experience to advise customers and solve their complex MongoDB problems. They are experts in one or more components of the MongoDB ecos",
+      "url": "https://www.mongodb.com/careers/job/?gh_jid=8431899",
+      "careersUrl": "https://www.mongodb.com/company/careers",
+      "posted_at": "2026-12-22T14:28:14.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-rubrik-8223472",
+      "externalId": 8223472,
+      "title": "Regional Director/Sales Leader, West (India)",
+      "company": "Rubrik",
+      "slug": "rubrik",
+      "location": "Mumbai, India",
+      "department": "Sales",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 58,
+      "qualifications": [
+        "Lead and grow a team of Account Executives across West India, setting the vision, targets and operating rhythm that turn a growing market into consistent, predictable revenue",
+        "Own the regional plan and forecast, partnering with APJ leadership to drive new logo acquisition and expansion across financial services, government, telco and enterprise",
+        "Build and run a territory strategy that gets Rubrik in front of the right buyers in markets",
+        "Develop strategic relationships with CISOs, CIOs and senior executives, positioning Rubrik as a trusted partner in cyber resilience and data security",
+        "Grow the regional partner ecosystem (GSIs, resellers, distributors and cloud providers) to extend Rubrik’s reach and help customers move faster"
+      ],
+      "desired": [
+        "Experience scaling a business or team through a high-growth phase at a security or infrastructure vendor",
+        "Existing relationships with GSIs, regional partners and public sector or regulated- industry customers",
+        "Exposure to selling data security, identity or cloud-based platforms",
+        "Fluency in a second regional language",
+        "Fluency in MEDDPICC and Command of the Message"
+      ],
+      "summary": "Regional Director/Sales Leader, West (India) Rubrik’s APJ sales team helps banks, governments, telcos and critical infrastructure operators across West India keep operating through cyberattacks and data loss. Our customers rely on us to protect their data across enterprise, cloud and SaaS environments, and to recover quickly and cleanly when an incident happ",
+      "url": "https://www.rubrik.com/company/careers/departments/job.8223472?gh_jid=8223472",
+      "careersUrl": "https://www.rubrik.com/company/careers",
+      "posted_at": "2026-12-22T10:53:31.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-rubrik-8345590",
+      "externalId": 8345590,
+      "title": "Sales Specialist Unstructured Data, India",
+      "company": "Rubrik",
+      "slug": "rubrik",
+      "location": "India",
+      "department": "Sales",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 58,
+      "qualifications": [
+        "Own bookings growth for NAS Cloud Direct across new and existing accounts, building and executing a territory plan that meets and exceeds quota",
+        "Drive daily pipeline generation to land net new logos, opening doors with customers who need to protect massive volumes of unstructured data without adding more on-prem backup infrastructure",
+        "Qualify, build and close strategic opportunities in mid-enterprise accounts, and expand within the existing Rubrik base alongside Core AEs",
+        "Present NAS Cloud Direct within complex data center and cloud design conversations, helping customers see how they get faster, simpler recovery from ransomware and other disruption",
+        "Co-sell with Core AEs, Sales Engineers, distributors, resellers and VARs to build repeatable partner-led momentum"
+      ],
+      "desired": [
+        "Exposure to unstructured data challenges and enterprise NAS platforms",
+        "Experience selling complex, multi-stakeholder solutions into mid-enterprise accounts",
+        "Background in product-specialist or overlay sales models",
+        "Familiarity with the competitive landscape in data protection and cloud storage",
+        "Understanding of MEDDPICC for sales qualification & COtM sales methodology"
+      ],
+      "summary": "Rubrik's sales organization helps hospitals, banks, schools and government agencies stay resilient against cyberattacks, malicious insiders and operational disruption, and you'll do it for one of the fastest-growing corners of the data estate: unstructured data on NAS. As the Sales Specialist for NAS Cloud Direct, you own the number for this product in your ",
+      "url": "https://www.rubrik.com/company/careers/departments/job.8345590?gh_jid=8345590",
+      "careersUrl": "https://www.rubrik.com/company/careers",
+      "posted_at": "2026-12-22T09:40:49.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-rubrik-8336677",
+      "externalId": 8336677,
+      "title": "Sales Specialist SaaS, India",
+      "company": "Rubrik",
+      "slug": "rubrik",
+      "location": "India",
+      "department": "Sales",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 58,
+      "qualifications": [
+        "Own the SaaS product line number: partner with core Account Executives to identify, qualify, and close SaaS data protection and security opportunities across net-new and existing accounts.",
+        "Lead with technical credibility: articulate Rubrik’s SaaS architecture, security posture, and the gaps in Microsoft’s and Google’s native shared responsibility model in a way that resonates with both technical and business buyers.",
+        "Build territory and account plans: develop a coverage strategy in partnership with core sales, SE, and channel teams to maximize SaaS attach and expansion within the install base.",
+        "Engage multiple stakeholders: present to IT administrators, security and compliance teams, and executive economic buyers, tailoring the message to each audience.",
+        "Forecast with discipline: maintain accurate pipeline and forecast data in Salesforce and participate in regular business reviews.",
+        "SaaS sales experience: 3+ years of quota-carrying sales experience selling SaaS data protection, security, or governance solutions for Microsoft 365, Google Workspace, or Salesforce environments."
+      ],
+      "desired": [
+        "Hands-on familiarity with Microsoft 365 administration, Entra ID/Azure AD, or Salesforce administration.",
+        "Experience selling a data security or resiliency platform that spans SaaS, cloud, and on-premises workloads.",
+        "Existing relationships with IT, security, or compliance buyers in target accounts"
+      ],
+      "summary": "Rubrik's Product Line Sales organization drives focused growth across Rubrik's specialized workloads, including our SaaS data protection and security portfolio (Microsoft 365, Google Workspace, Salesforce, and other critical SaaS applications). This team partners closely with core Account Executives, Sales Engineers, and Customer Success to bring deep produc",
+      "url": "https://www.rubrik.com/company/careers/departments/job.8336677?gh_jid=8336677",
+      "careersUrl": "https://www.rubrik.com/company/careers",
+      "posted_at": "2026-12-22T09:39:12.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-stripe-8209633",
+      "externalId": 8209633,
+      "title": "Program Manager, Deal Operations",
+      "company": "Stripe",
+      "slug": "stripe",
+      "location": "US-Remote",
+      "department": "1510 Global Business Services",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 58,
+      "qualifications": [
+        "Be accountable for building and driving large-scale deal lifecycle transformation program changes end-to-end, and be directly responsible for marshaling the cross-functional support and resources needed to accomplish your goals",
+        "Own Business Practices’ CPQ governance across the deal lifecycle by coordinating UAT for new features, ensuring all GA products are available in the CPQ, and establishing scalable best practices for evaluating and prioritizing new CPQ requests.",
+        "Manage directly (or coordinate) the ‘full-stack’ of change management activities across stakeholder engagement and creating champions, messaging/communication planning, support and enablement",
+        "Develop strong collaborative relationships with key stakeholders across Stripe across levels and functions",
+        "Work cross-functionally to proactively identify deal lifecycle improvement opportunities for the GTM teams spanning strategy, people, policy, process, and/or technology",
+        "A strong track record of delivering global, complex enterprise deal lifecycle/commercial transformation programs with multiple constituents in a changing, ambiguous environment end-to-end"
+      ],
+      "desired": [
+        "Comfort operating with incomplete data and adapting / re-prioritizing activities as business needs change",
+        "Deep problem solving and analysis experience (solving business problems - commercial, operational, financial) in a sales-oriented environment",
+        "A growth mindset and innate curiosity where every interaction is an opportunity to learn and improve (yourself, and those around you)",
+        "You demonstrate leadership qualities throughout your work – taking ownership of challenges, selflessly supporting your colleagues, and setting the standard for quality in your deliverables",
+        "Prior experience with payments and/or SaaS"
+      ],
+      "summary": "Stripe is a financial infrastructure platform for businesses. Millions of companies - from the world’s largest enterprises to the most ambitious startups - use Stripe to accept payments, grow their revenue, and accelerate new business opportunities. Our mission is to increase the GDP of the internet, and we have a staggering amount of work ahead. That means ",
+      "url": "https://stripe.com/jobs/search?gh_jid=8209633",
+      "careersUrl": "https://stripe.com/jobs",
+      "posted_at": "2026-12-22T02:01:17.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-rubrik-8242376",
+      "externalId": 8242376,
+      "title": "Senior Business Analyst",
+      "company": "Rubrik",
+      "slug": "rubrik",
+      "location": "Bangalore",
+      "department": "Support",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 62,
+      "qualifications": [
+        "Perform weekly, monthly and quarterly opportunity pipeline analysis, data validation and identify gaps and actions required",
+        "Identify process automation and improvement opportunities and work with cross-functional teams to drive these initiatives",
+        "Communicate regularly on business/team performance, making recommendations based on analysis of key performance areas",
+        "Act on behalf of the leadership (e.g. drive global churn forecasting, identify direct and channel renewal improvements, forecasting mechanics evolution to incorporate customer health insights)",
+        "Support the development and presentation of the business outcomes to stakeholders with a view to assisting them to drive performance in their areas (e.g. churn/upsell attribution etc)",
+        "Provide critical business insights to Customer Success and Sales leadership based on business acumen and data analysis, be able to identify issues, recommend action plans and execute."
+      ],
+      "desired": [
+        "See full posting for preferred qualifications and bonus skills."
+      ],
+      "summary": "You are an aspiring Business Intelligence, Data & Analytics Professional with 6+ years of experience in supporting the business in delivering high quality strategic and tactical analysis. You will have experience in analyzing complex business problems using data and provide actionable insights to our customer facing teams. You will have experience in identif",
+      "url": "https://www.rubrik.com/company/careers/departments/job.8242376?gh_jid=8242376",
+      "careersUrl": "https://www.rubrik.com/company/careers",
+      "posted_at": "2026-12-22T01:59:20.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-coinbase-8508296",
+      "externalId": 8508296,
+      "title": "Senior Threat Intelligence Platform Engineer",
+      "company": "Coinbase",
+      "slug": "coinbase",
+      "location": "Remote - USA",
+      "department": "Engineering - Security",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 94,
+      "qualifications": [
+        "Own the production Vertex Synapse instance, including platform health, backend operations, cron monitoring, and data hygiene",
+        "Build and maintain intelligence feed integrations, enrichments, and tagging so new sources land modeled and usable by stakeholders",
+        "Ship intelligence into downstream controls and data pipelines, including detections, blocklists, data warehouses, and agent workflows",
+        "Partner across Security and Product to translate intelligence requirements into production capabilities",
+        "Rapidly prototype and implement features, fixes, and tooling as required by the team's Intelligence Analysts and stakeholders",
+        "5+ years building and operating threat intelligence platforms or security data pipelines in production environments"
+      ],
+      "desired": [
+        "Application Limit: Candidates may submit a maximum of 3 applications within a 6-month period.",
+        "US Applicants: View Employee Rights , Know Your Rights , and E-Verify Notice of Participation.",
+        "Data Privacy & Arbitration: By submitting your application, you agree to our Candidate Privacy Notice . US applicants: By submitting your application, you agree to Arbitration of Disputes ."
+      ],
+      "summary": "Ready to do the most impactful work of your career? Coinbase is building the future of finance for people, institutions and their agents, with one place to trade crypto, equities, derivatives and prediction markets, use stablecoins, and connect AI agents with clear controls. The bar is high and the pace is intense, and we like it that way. This isn’t a place",
+      "url": "https://www.coinbase.com/careers/positions/8508296?gh_jid=8508296",
+      "careersUrl": "https://www.coinbase.com/careers",
+      "posted_at": "2026-12-22T00:02:38.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-stripe-8279867",
+      "externalId": 8279867,
+      "title": "Program Manager, Commercial Solutions (Product Integration)",
+      "company": "Stripe",
+      "slug": "stripe",
+      "location": "SF, NYC, Seattle, Chicago, Remote",
+      "department": "1510 Global Business Services",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 58,
+      "qualifications": [
+        "Independently lead large scale, cross-functional commercial or GBS launch readiness programs that have Stripe-wide impact, often first-of-their-kind programs and initiatives",
+        "Manage and lead a highly complex program/s which require considerable resources and high levels of complex functional and technical integration and knowledge",
+        "Support the commercial program deal motion, partnering with Deal Pricing and/or Deal Strategy Strategists, sellers, and internal stakeholders to create custom commercial approaches",
+        "Identify, surface, and action systemic, broad issues and gaps, proposing holistic solutions to address root causes",
+        "Navigate, and propose creative solutions, through complex programmatic problems at scale across Go-To-Market and Stripe",
+        "BA/BS degree in Business, Technology, Finance, or Economics"
+      ],
+      "desired": [
+        "Direct commercial construct launch oversight and experience",
+        "Payments industry experience",
+        "MBA degree in Business, Technology, Finance, or Economics",
+        "Possess PgMP or PMP certification"
+      ],
+      "summary": "Stripe is a financial infrastructure platform for businesses. Millions of companies - from the world’s largest enterprises to the most ambitious startups - use Stripe to accept payments, grow their revenue, and accelerate new business opportunities. Our mission is to increase the GDP of the internet, and we have a staggering amount of work ahead. That means ",
+      "url": "https://stripe.com/jobs/search?gh_jid=8279867",
+      "careersUrl": "https://stripe.com/jobs",
+      "posted_at": "2026-12-21T22:26:34.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-stripe-8431965",
+      "externalId": 8431965,
+      "title": "Account Executive, Enterprise Marketplaces (Grower)",
+      "company": "Stripe",
+      "slug": "stripe",
+      "location": "Remote",
+      "department": "1175 Enterprise - Account Executives (NA)",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 58,
+      "qualifications": [
+        "Work with existing Stripe customers to develop and execute long-term sales strategies that expand Stripe’s revenue.",
+        "Own the full sales cycle, from building the business case to structuring, negotiating, and closing deals.",
+        "Develop account plans and identify cross-sell opportunities across your strategic accounts, driving growth through expansion and new revenue streams.",
+        "Lead deal strategy and commercial negotiations for large, complex renewals.",
+        "Build relationships with executive stakeholders across your accounts, understand the problems they’re solving, and help them find solutions.",
+        "7+ years of sales experience, preferably selling a technical product, with a track record of strong performance."
+      ],
+      "desired": [
+        "Experience selling to marketplace businesses, including growing existing marketplace accounts.",
+        "Experience selling payments or financial technology products.",
+        "Experience at a growth-stage internet or software company, or at a startup."
+      ],
+      "summary": "Stripe is a financial infrastructure platform for businesses. Millions of companies, from the world's largest enterprises to the most ambitious startups, use Stripe to accept payments, grow their revenue, and accelerate new business opportunities. Our mission is to increase the GDP of the internet, and we have a staggering amount of work ahead. That means yo",
+      "url": "https://stripe.com/jobs/search?gh_jid=8431965",
+      "careersUrl": "https://stripe.com/jobs",
+      "posted_at": "2026-12-21T21:26:58.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-rubrik-8506566",
+      "externalId": 8506566,
+      "title": "Analyst Relations Manager",
+      "company": "Rubrik",
+      "slug": "rubrik",
+      "location": "United States, Remote",
+      "department": "Marketing",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 76,
+      "qualifications": [
+        "Own analyst engagement for the Identity portfolio and earn the trust of the analysts who shape the market, including Magic Quadrant, Forrester Wave, IDC MarketScape and other analyst evaluations",
+        "Bring your existing analyst relationships with you, and keep growing them by learning what each analyst is researching and where their views are heading",
+        "Build and apply AI-powered workflows and agentic solutions, such as agents that prep briefings, track analyst research and coverage, synthesize feedback, and draft responses, so a small team can do more",
+        "Partner with the AR leader and Business Unit leadership on plans and priorities for analyst outreach",
+        "Partner with cross-functional teams on outreach plans and prepare spokespeople for analyst briefings and inquiries"
+      ],
+      "desired": [
+        "See full posting for preferred qualifications and bonus skills."
+      ],
+      "summary": "Analyst Relations Manager, Identity & Agentic Our focus is on people who produce extraordinary results. We need individuals who are comfortable in ambiguity and energized by a challenge. If you have limitless drive and like to win, we want to talk to you. We're looking for an Analyst Relations Manager to lead industry analyst engagement for our Identity secu",
+      "url": "https://www.rubrik.com/company/careers/departments/job.8506566?gh_jid=8506566",
+      "careersUrl": "https://www.rubrik.com/company/careers",
+      "posted_at": "2026-12-21T20:40:10.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-stripe-8438352",
+      "externalId": 8438352,
+      "title": "People Operations Specialist, Offboarding",
+      "company": "Stripe",
+      "slug": "stripe",
+      "location": "Remote California, USA",
+      "department": "6510 People Operations",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 62,
+      "qualifications": [
+        "Offboarding case management: Manage voluntary and involuntary departure cases from intake through closure. Validate case details and effective dates, track required steps, and make sure employees, managers, and partners know what happens next.",
+        "Process optimization and data-driven improvement: Use case trends, service metrics, and feedback to identify recurring delays, errors, or unclear handoffs. Recommend and implement changes that improve turnaround times, accuracy, and the employee experience.",
+        "Operational controls and quality: Follow required approvals, documentation, and privacy practices. Identify incomplete or inconsistent information early, resolve discrepancies, and maintain accurate records for quality reviews and audits.",
+        "HRIS management and integrity: Process departure transactions in Workday, verify effective dates and worker records, and resolve discrepancies or route them to the appropriate team.",
+        "SOP development and documentation: Create and update end-to-end procedures that document system steps, team responsibilities, country-specific variations, and escalation paths.",
+        "Bachelor’s degree in Human Resources, Business, Operations, or a related field."
+      ],
+      "desired": [
+        "Experience supporting both voluntary and involuntary departures, including cases across multiple countries or jurisdictions.",
+        "Data fluency, including the ability to interpret case trends and service metrics, prioritize improvements, and measure their impact.",
+        "AI fluency, including the ability to use AI tools effectively, assess output quality, protect sensitive information, and recognize when human review or escalation is required.",
+        "Experience supporting HR operational controls, quality reviews, or audits.",
+        "Experience building or improving offboarding infrastructure, such as SOPs, case tracking, or cross-functional handoff processes."
+      ],
+      "summary": "Stripe is a financial infrastructure platform for businesses. Millions of companies - from the world’s largest enterprises to the most ambitious startups - use Stripe to accept payments, grow their revenue, and accelerate new business opportunities. Our mission is to increase the GDP of the internet, and we have a staggering amount of work ahead. That means ",
+      "url": "https://stripe.com/jobs/search?gh_jid=8438352",
+      "careersUrl": "https://stripe.com/jobs",
+      "posted_at": "2026-12-21T20:12:35.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-coinbase-8501912",
+      "externalId": 8501912,
+      "title": "People Operations Associate Generalist",
+      "company": "Coinbase",
+      "slug": "coinbase",
+      "location": "Remote - USA",
+      "department": "HR & Recruiting",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 62,
+      "qualifications": [
+        "Managing and triaging employee requests using Jira and Guide (interview scheduling).",
+        "Executing tier 1 People Operations processes, such as new hire onboarding, benefits administration, talent acquisition, talent management, and employee experience.",
+        "Handling tier 2 processes and escalations that require troubleshooting and critical thinking.",
+        "Collaborating with HR Centers of Excellence to implement and deliver new processes and HR services.",
+        "Partnering with People Operations Process Specialists to identify process inefficiencies, suggest updates, and create automations.",
+        "Minimum of 3 years of experience in HR Operations, HR Generalist, or HR Coordinator roles."
+      ],
+      "desired": [
+        "Application Limit: Candidates may submit a maximum of 3 applications within a 6-month period.",
+        "US Applicants: View Employee Rights , Know Your Rights , and E-Verify Notice of Participation.",
+        "Data Privacy & Arbitration: By submitting your application, you agree to our Candidate Privacy Notice . US applicants: By submitting your application, you agree to Arbitration of Disputes ."
+      ],
+      "summary": "Ready to do the most impactful work of your career? Coinbase is building the future of finance for people, institutions and their agents, with one place to trade crypto, equities, derivatives and prediction markets, use stablecoins, and connect AI agents with clear controls. The bar is high and the pace is intense, and we like it that way. This isn’t a place",
+      "url": "https://www.coinbase.com/careers/positions/8501912?gh_jid=8501912",
+      "careersUrl": "https://www.coinbase.com/careers",
+      "posted_at": "2026-12-21T19:56:18.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-instacart-8506347",
+      "externalId": 8506347,
+      "title": "Senior/Principal Product Manager - Consumer",
+      "company": "Instacart",
+      "slug": "instacart",
+      "location": "Canada - Remote (ON, AB, BC, or NS Only)",
+      "department": "Product Management",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 62,
+      "qualifications": [
+        "Own the end-to-end product strategy and roadmap for a key area of the consumer experience, setting a clear long-term vision and balancing near-term impact with foundational investments.",
+        "Identify and solve meaningful customer problems, building intuitive product experiences that make shopping on Instacart easier, more personalized, and more valuable.",
+        "Drive GTV growth, conversion, engagement, and retention while unlocking new use cases and reaching new customer audiences.",
+        "Lead the development of new products and experiences from concept through launch, experimentation, and scaled iteration, while continually improving existing experiences.",
+        "Identify opportunities to leverage AI, machine learning, and personalization to meaningfully improve the shopping experience.",
+        "6+ years of product management experience building consumer-facing products (8+ years for the Principal level)."
+      ],
+      "desired": [
+        "Experience building consumer products in e-commerce, marketplaces, or other large-scale consumer technology businesses.",
+        "Experience owning core shopping experiences, including product discovery, search, merchandising, personalization, or recommendations.",
+        "Experience developing AI-powered products or partnering closely with machine learning teams on ranking and recommendation systems.",
+        "Experience building zero-to-one products in fast-paced, entrepreneurial environments.",
+        "Experience building scalable product platforms or capabilities that serve multiple teams and experiences."
+      ],
+      "summary": "At Instacart, we invite the world to share love through food because we believe everyone should have access to the food they love and more time to enjoy it together. Where others see a simple need for grocery delivery, we see exciting complexity and endless opportunity to serve the varied needs of our community. We work to deliver an essential service that c",
+      "url": "https://instacart.careers/job/?gh_jid=8506347",
+      "careersUrl": "https://instacart.careers",
+      "posted_at": "2026-12-21T19:07:26.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-instacart-8506345",
+      "externalId": 8506345,
+      "title": "Senior/Principal Product Manager - Consumer",
+      "company": "Instacart",
+      "slug": "instacart",
+      "location": "United States - Remote",
+      "department": "Product Management",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 62,
+      "qualifications": [
+        "Own the end-to-end product strategy and roadmap for a key area of the consumer experience, setting a clear long-term vision and balancing near-term impact with foundational investments.",
+        "Identify and solve meaningful customer problems, building intuitive product experiences that make shopping on Instacart easier, more personalized, and more valuable.",
+        "Drive GTV growth, conversion, engagement, and retention while unlocking new use cases and reaching new customer audiences.",
+        "Lead the development of new products and experiences from concept through launch, experimentation, and scaled iteration, while continually improving existing experiences.",
+        "Identify opportunities to leverage AI, machine learning, and personalization to meaningfully improve the shopping experience.",
+        "6+ years of product management experience building consumer-facing products (8+ years for the Principal level)."
+      ],
+      "desired": [
+        "Experience building consumer products in e-commerce, marketplaces, or other large-scale consumer technology businesses.",
+        "Experience owning core shopping experiences, including product discovery, search, merchandising, personalization, or recommendations.",
+        "Experience developing AI-powered products or partnering closely with machine learning teams on ranking and recommendation systems.",
+        "Experience building zero-to-one products in fast-paced, entrepreneurial environments.",
+        "Experience building scalable product platforms or capabilities that serve multiple teams and experiences."
+      ],
+      "summary": "At Instacart, we invite the world to share love through food because we believe everyone should have access to the food they love and more time to enjoy it together. Where others see a simple need for grocery delivery, we see exciting complexity and endless opportunity to serve the varied needs of our community. We work to deliver an essential service that c",
+      "url": "https://instacart.careers/job/?gh_jid=8506345",
+      "careersUrl": "https://instacart.careers",
+      "posted_at": "2026-12-21T19:07:24.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-instacart-8234595",
+      "externalId": 8234595,
+      "title": "Privacy Counsel",
+      "company": "Instacart",
+      "slug": "instacart",
+      "location": "United States - Remote",
+      "department": "Legal",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 76,
+      "qualifications": [
+        "Global privacy and data protection developments are actively monitored, with enforcement trends translated into clear, actionable guidance that business stakeholders can act on.",
+        "New products and business initiatives across e-commerce, advertising, health, and AI-driven product lines are reviewed and counseled through privacy requirements, with compliant design embedded from the start.",
+        "Instacart's advertising business operates with clear frameworks for data use, audience targeting, measurement, and consent, including well-governed restrictions on sensitive data in advertising contexts.",
+        "Data sharing arrangements with retail partners, advertisers, vendors, and subsidiaries are assessed and governed, with DPA, BAA, and cross-border transfer mechanisms (SCCs, DPF) in place.",
+        "J.D. from a top-tier law school; membership in at least one U.S. state bar (California required or ability to register as in-house counsel)",
+        "6+ years of experience focused on privacy and data protection, at a leading law firm, in-house, or both"
+      ],
+      "desired": [
+        "Experience with AI governance and privacy-by-design in ML/AI product development",
+        "Experience in AdTech"
+      ],
+      "summary": "At Instacart, we invite the world to share love through food because we believe everyone should have access to the food they love and more time to enjoy it together. Where others see a simple need for grocery delivery, we see exciting complexity and endless opportunity to serve the varied needs of our community. We work to deliver an essential service that c",
+      "url": "https://instacart.careers/job/?gh_jid=8234595",
+      "careersUrl": "https://instacart.careers",
+      "posted_at": "2026-12-21T18:58:23.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-stripe-8397983",
+      "externalId": 8397983,
+      "title": "Deal Pricing Lead",
+      "company": "Stripe",
+      "slug": "stripe",
+      "location": "Chicago, Remote",
+      "department": "1510 Global Business Services",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 76,
+      "qualifications": [
+        "Serve as a key financial and strategic thought partner to specific AMER Go-to-Market sales teams and their leadership in both pricing deals at scale and pricing strategic deals",
+        "Be responsible for defining and implementing our pricing and margin guidance and identifying levers for financial uplift",
+        "Develop and refine new frameworks to evaluate a deal’s attractiveness to Stripe, ensuring alignment between these frameworks, the company’s long range plan and mutually agreeable outcomes with cross-functional business partners",
+        "Maintain up to date pricing benchmarks and contribute to team analytical design and production efforts, using this data to enhance our pricing philosophy",
+        "Minimum 8+ years of experience in finance or deal pricing at a company, or experience within investment banking or, management consulting",
+        "A proven ability to build collaborative working relationships with business partners through a combination of influencing and awareness"
+      ],
+      "desired": [
+        "Experience in the payments or technology sector",
+        "Experience presenting findings and recommendations to senior leadership, preferably to sales of go-to-market business partners",
+        "Experience with SQL and Tableau or a willingness to learn is a must"
+      ],
+      "summary": "Stripe is a financial infrastructure platform for businesses. Millions of companies—from the world’s largest enterprises to the most ambitious startups—use Stripe to accept payments, grow their revenue, and accelerate new business opportunities. Our mission is to increase the GDP of the internet, and we have a staggering amount of work ahead. That means you ",
+      "url": "https://stripe.com/jobs/search?gh_jid=8397983",
+      "careersUrl": "https://stripe.com/jobs",
+      "posted_at": "2026-12-21T18:37:55.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-stripe-7214197",
+      "externalId": 7214197,
+      "title": "Program Manager, Risk Ops Enablement",
+      "company": "Stripe",
+      "slug": "stripe",
+      "location": "US-Remote",
+      "department": "4892 Risk Operations Enablement",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 94,
+      "qualifications": [
+        "Lead complex global programs, from initial scoping to design and execution and work on high-impact strategic initiatives",
+        "Collaborate with multiple stakeholders across Risk Operations, Risk Product, Risk Eng, and other stakeholder teams (e.g., Policy, Data Science) to prioritize and maximize the impact of your projects",
+        "Design and launch programs that lead to step-change improvements in our operational processes and business outcomes",
+        "Serve as the Risk Operations expert and partner closely with our cross-functional stakeholders to scope and execute large projects to create operational efficiencies and ensure operational readiness",
+        "Embody our Operating Principles and foster our values and culture",
+        "6+ years of experience in risk program management, strategy, management consulting, business operations, or operations program management"
+      ],
+      "desired": [
+        "2+ years in consulting",
+        "Experience with SQL or willingness to learn",
+        "MBA or other graduate degree",
+        "Prior experience partnering with Product, Eng, and Operations teams preferred"
+      ],
+      "summary": "Stripe is a financial infrastructure platform for businesses. Millions of companies—from the world's largest enterprises to the most ambitious startups—use Stripe to accept payments, grow their revenue, and accelerate new business opportunities. Our mission is to increase the GDP of the internet, and we have a staggering amount of work ahead. That means you ",
+      "url": "https://stripe.com/jobs/search?gh_jid=7214197",
+      "careersUrl": "https://stripe.com/jobs",
+      "posted_at": "2026-12-21T17:41:52.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-vercel-5788954004",
+      "externalId": 5788954004,
+      "title": "Software Engineer, Trust & Safety",
+      "company": "Vercel",
+      "slug": "vercel",
+      "location": "Remote - United States",
+      "department": "Security R&D",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 58,
+      "qualifications": [
+        "Analyze threat actor behavior and evolving abuse patterns across large, heterogeneous datasets to inform detection logic, policy decisions, and scalable mitigations.",
+        "Research, prototype, and implement state-of-the-art LLM-driven techniques for abuse detection, classification, and prevention.",
+        "Design and develop production-ready systems that detect and disrupt abusive behavior across the Vercel platform.",
+        "Build, maintain, and fine-tune internal tools, datasets, and evaluation pipelines for trust and safety workflows.",
+        "Collaborate closely with security, product, and infrastructure teams to bring research ideas into stable, scalable production systems."
+      ],
+      "desired": [
+        "See full posting for preferred qualifications and bonus skills."
+      ],
+      "summary": "Vercel is the agentic infrastructure company, freeing people and agents to ship what's next. For more than a decade we've helped builders move from idea to production with speed, security, and exceptional developer experience. Now we're scaling our products for both agents and people to ship and run software, built in the open and trusted by OpenAI, PayPal, ",
+      "url": "https://job-boards.greenhouse.io/vercel/jobs/5788954004",
+      "careersUrl": "https://vercel.com/careers",
+      "posted_at": "2026-12-17T22:05:38.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-instacart-8465037",
+      "externalId": 8465037,
+      "title": "Ads Counsel",
+      "company": "Instacart",
+      "slug": "instacart",
+      "location": "United States - Remote",
+      "department": "Legal",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 76,
+      "qualifications": [
+        "Commercial agreements with partners, advertisers, publishers, agencies, and vendors are drafted, negotiated, and implemented from inception to execution, with form agreements and templates that reflect best practices and reduce friction for business teams",
+        "Ads product launches, campaigns, and digital media strategy move forward with pre-launch legal review and proactive, pragmatic advice on advertising compliance, consumer protection, IP, and privacy",
+        "Product, Compliance, Data Privacy, Brand, and Engineering have legal considerations embedded in their planning stages, and internal stakeholders are trained on legal policies, risk mitigation strategies, and regulatory requirements",
+        "Scalable legal solutions, operational efficiencies, and process improvements are in place, including proactive risk identification around emerging technologies such as AI in advertising and contract management systems",
+        "J.D. from a top-tier law school and active membership in at least one state bar (California preferred)",
+        "5+ years of relevant legal experience, with a strong emphasis in advertising and marketing law"
+      ],
+      "desired": [
+        "Experience with legal issues in the e-commerce or Internet sectors, including data security (GDPR, CCPA/CPRA), payments law, healthcare or pharmaceutical marketing, and alcohol and age-restricted marketing laws",
+        "Familiarity with ad tech, media buying, and measurement practices",
+        "Strong preference for experience advising in e-commerce, CPG, and/or ad tech sectors"
+      ],
+      "summary": "At Instacart, we invite the world to share love through food because we believe everyone should have access to the food they love and more time to enjoy it together. Where others see a simple need for grocery delivery, we see exciting complexity and endless opportunity to serve the varied needs of our community. We work to deliver an essential service that c",
+      "url": "https://instacart.careers/job/?gh_jid=8465037",
+      "careersUrl": "https://instacart.careers",
+      "posted_at": "2026-12-17T22:02:51.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-instacart-8499296",
+      "externalId": 8499296,
+      "title": "Senior Product Manager - Order Quality",
+      "company": "Instacart",
+      "slug": "instacart",
+      "location": "Canada - Remote (ON, AB, BC, or NS Only)",
+      "department": "Product Management",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 58,
+      "qualifications": [
+        "Define and own the product vision and roadmap for Order Quality, identifying the highest-leverage opportunities to improve accuracy, reliability, and customer satisfaction across Instacart's fulfillment ecosystem.",
+        "Partner closely with data science and engineering teams to build and refine models, tooling, and systems that detect, prevent, and resolve order quality issues at scale — balancing speed with precision in a fast-moving operational environment.",
+        "Drive alignment across a broad set of cross-functional stakeholders including shopper experience, retail partnerships, customer support, and operations, ensuring that quality improvements create wins across the entire value chain.",
+        "Dig deep into qualitative and quantitative signals — from customer feedback and shopper behavior to fulfillment data and defect rates — to surface root causes and translate insights into clear, actionable product solutions.",
+        "Operate with a high degree of ownership in a fast-paced, constantly evolving environment, where priorities shift and ambiguity is the norm; you'll need to make confident decisions with incomplete information and course-correct quickly as you learn.",
+        "6+ years of product management experience, with a track record of shipping impactful products in a fast-paced, data-driven environment."
+      ],
+      "desired": [
+        "Experience working on marketplace, logistics, fulfillment, or e-commerce products where shopper or supply-side behavior directly impacts customer outcomes.",
+        "Familiarity with machine learning or algorithmic systems as product inputs — you don't need to build the models, but you know how to partner effectively with data scientists to shape them.",
+        "Experience navigating multi-sided marketplace dynamics, where changes to one side of the platform (e.g., shoppers) have downstream effects on another (e.g., customers or retailers).",
+        "Demonstrated ability to operate independently in ambiguous, high-growth environments where the roadmap isn't handed to you — you build it."
+      ],
+      "summary": "At Instacart, we invite the world to share love through food because we believe everyone should have access to the food they love and more time to enjoy it together. Where others see a simple need for grocery delivery, we see exciting complexity and endless opportunity to serve the varied needs of our community. We work to deliver an essential service that c",
+      "url": "https://instacart.careers/job/?gh_jid=8499296",
+      "careersUrl": "https://instacart.careers",
+      "posted_at": "2026-12-17T20:21:45.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-instacart-8499294",
+      "externalId": 8499294,
+      "title": "Senior Product Manager - Order Quality",
+      "company": "Instacart",
+      "slug": "instacart",
+      "location": "United States - Remote",
+      "department": "Product Management",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 58,
+      "qualifications": [
+        "Define and own the product vision and roadmap for Order Quality, identifying the highest-leverage opportunities to improve accuracy, reliability, and customer satisfaction across Instacart's fulfillment ecosystem.",
+        "Partner closely with data science and engineering teams to build and refine models, tooling, and systems that detect, prevent, and resolve order quality issues at scale — balancing speed with precision in a fast-moving operational environment.",
+        "Drive alignment across a broad set of cross-functional stakeholders including shopper experience, retail partnerships, customer support, and operations, ensuring that quality improvements create wins across the entire value chain.",
+        "Dig deep into qualitative and quantitative signals — from customer feedback and shopper behavior to fulfillment data and defect rates — to surface root causes and translate insights into clear, actionable product solutions.",
+        "Operate with a high degree of ownership in a fast-paced, constantly evolving environment, where priorities shift and ambiguity is the norm; you'll need to make confident decisions with incomplete information and course-correct quickly as you learn.",
+        "6+ years of product management experience, with a track record of shipping impactful products in a fast-paced, data-driven environment."
+      ],
+      "desired": [
+        "Experience working on marketplace, logistics, fulfillment, or e-commerce products where shopper or supply-side behavior directly impacts customer outcomes.",
+        "Familiarity with machine learning or algorithmic systems as product inputs — you don't need to build the models, but you know how to partner effectively with data scientists to shape them.",
+        "Experience navigating multi-sided marketplace dynamics, where changes to one side of the platform (e.g., shoppers) have downstream effects on another (e.g., customers or retailers).",
+        "Demonstrated ability to operate independently in ambiguous, high-growth environments where the roadmap isn't handed to you — you build it."
+      ],
+      "summary": "At Instacart, we invite the world to share love through food because we believe everyone should have access to the food they love and more time to enjoy it together. Where others see a simple need for grocery delivery, we see exciting complexity and endless opportunity to serve the varied needs of our community. We work to deliver an essential service that c",
+      "url": "https://instacart.careers/job/?gh_jid=8499294",
+      "careersUrl": "https://instacart.careers",
+      "posted_at": "2026-12-17T20:17:58.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-vercel-5848322004",
+      "externalId": 5848322004,
+      "title": "Majors Account Executive, DACH",
+      "company": "Vercel",
+      "slug": "vercel",
+      "location": "Remote - Germany",
+      "department": "Account Executive",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 58,
+      "qualifications": [
+        "Build and execute multi-year account plans across a curated set of named Major Accounts in DACH, with cloud, SI, and agency partners embedded in the strategy from day one",
+        "Develop and activate partner relationships to source pipeline, co-sell into accounts, and accelerate deal cycles",
+        "Drive net-new revenue through outbound ownership, deep discovery, executive alignment, and multi-threaded deal execution spanning engineering, product, procurement, legal, and the C-suite",
+        "Translate Vercel's platform into board-level narratives around developer productivity, infrastructure consolidation, and AI transformation as operational levers",
+        "Own complex commercial negotiations and position Vercel as a long-term strategic infrastructure partner embedded in your accounts' roadmaps for web and AI transformation"
+      ],
+      "desired": [
+        "Have a background in web development, developer tooling, web infrastructure, cloud, or AI/ML platforms",
+        "Come equipped with existing relationships with AWS, or other major SI/ISV players active in DACH",
+        "Have experience navigating ELAs, global framework agreements, or regulated industry procurement in the DACH market"
+      ],
+      "summary": "Vercel is the agentic infrastructure company, freeing people and agents to ship what's next. For more than a decade we've helped builders move from idea to production with speed, security, and exceptional developer experience. Now we're scaling our products for both agents and people to ship and run software, built in the open and trusted by OpenAI, PayPal, ",
+      "url": "https://job-boards.greenhouse.io/vercel/jobs/5848322004",
+      "careersUrl": "https://vercel.com/careers",
+      "posted_at": "2026-12-17T19:07:15.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-groww-5080412101",
+      "externalId": 5080412101,
+      "title": "Senior Associate - Internal Audit",
+      "company": "Groww",
+      "slug": "groww",
+      "location": "Bengaluru, India",
+      "department": "Internal Controls",
+      "ats": "greenhouse",
+      "type": "intern",
+      "matchScore": 74,
+      "qualifications": [
+        "Radical customer centricity",
+        "Ownership-driven culture",
+        "Keeping everything simple",
+        "Long-term thinking",
+        "Complete transparency"
+      ],
+      "desired": [
+        "See full posting for preferred qualifications and bonus skills."
+      ],
+      "summary": "We are a passionate group of people focused on making financial services accessible to every Indian through a multi-product platform. Each day, we help millions of customers take charge of their financial journey. Customer obsession is in our DNA. Every product, every design, every algorithm down to the tiniest detail is executed keeping the customers’ needs",
+      "url": "https://job-boards.eu.greenhouse.io/groww/jobs/5080412101",
+      "careersUrl": "https://groww.in/careers",
+      "posted_at": "2026-12-17T12:09:08.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-figma-6223879004",
+      "externalId": 6223879004,
+      "title": "Product Support Specialist (Bengaluru, India)",
+      "company": "Figma",
+      "slug": "figma",
+      "location": "Bengaluru, India",
+      "department": "Customer Operations and Support",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 62,
+      "qualifications": [
+        "Monday to Friday, 9.30pm - 6.30am IST",
+        "Monday to Friday, 12.30pm - 9.30pm IST",
+        "Resolve customer tickets in Zendesk, mostly by email, such as helping a designer get back into a locked account or sorting out who can view and edit a shared file",
+        "Troubleshoot technical issues across the Figma product suite, such as figuring out why a prototype isn’t behaving as expected or why a customer’s AI tool won’t connect to Figma",
+        "Review AI-generated output and credit usage to make fair, consistent calls, such as deciding whether a customer’s AI credit usage matches what they were charged and explaining the outcome clearly",
+        "2+ years in a Product Support / Customer Support Role, working on a technical product at a fast paced SaaS company"
+      ],
+      "desired": [
+        "Professional UX or product design experience",
+        "Experience with AI design or code-generation tools",
+        "Experience with Zendesk",
+        "Experience supporting both self-serve and enterprise customers",
+        "Holding interviews in an accessible location"
+      ],
+      "summary": "Figma is growing our team of passionate creatives and builders on a mission to make design accessible to all. Figma’s platform helps teams bring ideas to life—whether you're brainstorming, creating a prototype, translating designs into code, or iterating with AI. From idea to product, Figma empowers teams to streamline workflows, move faster, and work togeth",
+      "url": "https://boards.greenhouse.io/figma/jobs/6223879004?gh_jid=6223879004",
+      "careersUrl": "https://www.figma.com/careers",
+      "posted_at": "2026-12-17T07:22:12.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-groww-5000706101",
+      "externalId": 5000706101,
+      "title": "Finance Content Creator",
+      "company": "Groww",
+      "slug": "groww",
+      "location": "Bengaluru, India",
+      "department": "Growth",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 94,
+      "qualifications": [
+        "Radical customer centricity",
+        "Ownership-driven culture",
+        "Keeping everything simple",
+        "Long-term thinking",
+        "Complete transparency",
+        "Camera Confidence: Strong, friendly, and expressive on-screen personality"
+      ],
+      "desired": [
+        "Experience: 1 - 2 years as content creator or camera facing role in any brands",
+        "Background: Anchoring, acting, journalism, mass communication, or digital content creation experience"
+      ],
+      "summary": "We are a passionate group of people focused on making financial services accessible to every Indian through a multi-product platform. Each day, we help millions of customers take charge of their financial journey. Customer obsession is in our DNA. Every product, every design, every algorithm down to the tiniest detail is executed keeping the customers’ needs",
+      "url": "https://job-boards.eu.greenhouse.io/groww/jobs/5000706101",
+      "careersUrl": "https://groww.in/careers",
+      "posted_at": "2026-12-16T16:10:34.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-groww-5059901101",
+      "externalId": 5059901101,
+      "title": "Manager - NBFC Compliance",
+      "company": "Groww",
+      "slug": "groww",
+      "location": "Bengaluru, India",
+      "department": "Compliance",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 82,
+      "qualifications": [
+        "Radical customer centricity",
+        "Ownership-driven culture",
+        "Keeping everything simple",
+        "Long-term thinking",
+        "Complete transparency"
+      ],
+      "desired": [
+        "CA, CS, LLB or relevant professional certifications",
+        "4–7 years of experience in Regulatory Compliance, preferably in a Bank, NBFC, Fintech or Digital Lending organisation.",
+        "Good working knowledge of RBI regulations, particularly Digital Lending Guidelines and NBFC regulatory requirements.",
+        "Basic knowledge of SQL and the ability to understand and analyse data from Loan Management Systems (LMS), accounting systems and related platforms to support compliance reviews and monitoring.",
+        "Experience in compliance monitoring software, regulatory reporting, compliance testing and risk assessments."
+      ],
+      "summary": "We are a passionate group of people focused on making financial services accessible to every Indian through a multi-product platform. Each day, we help millions of customers take charge of their financial journey. Customer obsession is in our DNA. Every product, every design, every algorithm down to the tiniest detail is executed keeping the customers’ needs",
+      "url": "https://job-boards.eu.greenhouse.io/groww/jobs/5059901101",
+      "careersUrl": "https://groww.in/careers",
+      "posted_at": "2026-12-16T16:10:34.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-groww-4970739101",
+      "externalId": 4970739101,
+      "title": "Assistant Manager - Internal Audit",
+      "company": "Groww",
+      "slug": "groww",
+      "location": "Bengaluru-VTP, India",
+      "department": "Internal Controls",
+      "ats": "greenhouse",
+      "type": "intern",
+      "matchScore": 74,
+      "qualifications": [
+        "Radical customer centricity",
+        "Ownership-driven culture",
+        "Keeping everything simple",
+        "Long-term thinking",
+        "Complete transparency"
+      ],
+      "desired": [
+        "See full posting for preferred qualifications and bonus skills."
+      ],
+      "summary": "We are a passionate group of people focused on making financial services accessible to every Indian through a multi-product platform. Each day, we help millions of customers take charge of their financial journey. Customer obsession is in our DNA. Every product, every design, every algorithm down to the tiniest detail is executed keeping the customers’ needs",
+      "url": "https://job-boards.eu.greenhouse.io/groww/jobs/4970739101",
+      "careersUrl": "https://groww.in/careers",
+      "posted_at": "2026-12-16T16:10:34.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-groww-5079986101",
+      "externalId": 5079986101,
+      "title": "Associate - Enterprise Risk Management",
+      "company": "Groww",
+      "slug": "groww",
+      "location": "Bengaluru, India",
+      "department": "Risk",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 62,
+      "qualifications": [
+        "Radical customer centricity",
+        "Ownership-driven culture",
+        "Keeping everything simple",
+        "Long-term thinking",
+        "Complete transparency"
+      ],
+      "desired": [
+        "See full posting for preferred qualifications and bonus skills."
+      ],
+      "summary": "We are a passionate group of people focused on making financial services accessible to every Indian through a multi-product platform. Each day, we help millions of customers take charge of their financial journey. Customer obsession is in our DNA. Every product, every design, every algorithm down to the tiniest detail is executed keeping the customers’ needs",
+      "url": "https://job-boards.eu.greenhouse.io/groww/jobs/5079986101",
+      "careersUrl": "https://groww.in/careers",
+      "posted_at": "2026-12-16T16:10:34.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-groww-4714065101",
+      "externalId": 4714065101,
+      "title": "Portfolio Specialist - Wealth",
+      "company": "Groww",
+      "slug": "groww",
+      "location": "Bengaluru-VTP, India",
+      "department": "Private Wealth ",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 62,
+      "qualifications": [
+        "Radical customer centricity",
+        "Ownership-driven culture",
+        "Keeping everything simple",
+        "Long-term thinking",
+        "Complete transparency",
+        "3+ years’ experience in wealth advisory for UHNI or Family Office clients."
+      ],
+      "desired": [
+        "See full posting for preferred qualifications and bonus skills."
+      ],
+      "summary": "We are a passionate group of people focused on making financial services accessible to every Indian through a multi-product platform. Each day, we help millions of customers take charge of their financial journey. Customer obsession is in our DNA. Every product, every design, every algorithm down to the tiniest detail is executed keeping the customers’ needs",
+      "url": "https://job-boards.eu.greenhouse.io/groww/jobs/4714065101",
+      "careersUrl": "https://groww.in/careers",
+      "posted_at": "2026-12-16T16:10:34.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-groww-4714061101",
+      "externalId": 4714061101,
+      "title": "Product Research Specialist (W from Groww)",
+      "company": "Groww",
+      "slug": "groww",
+      "location": "Bengaluru-VTP, India",
+      "department": "Private Wealth ",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 62,
+      "qualifications": [
+        "Radical customer centricity",
+        "Ownership-driven culture",
+        "Keeping everything simple",
+        "Long-term thinking",
+        "Complete transparency",
+        "2-8 years in wealth/product research."
+      ],
+      "desired": [
+        "See full posting for preferred qualifications and bonus skills."
+      ],
+      "summary": "We are a passionate group of people focused on making financial services accessible to every Indian through a multi-product platform. Each day, we help millions of customers take charge of their financial journey. Customer obsession is in our DNA. Every product, every design, every algorithm down to the tiniest detail is executed keeping the customers’ needs",
+      "url": "https://job-boards.eu.greenhouse.io/groww/jobs/4714061101",
+      "careersUrl": "https://groww.in/careers",
+      "posted_at": "2026-12-16T16:10:34.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-groww-5042260101",
+      "externalId": 5042260101,
+      "title": "Senior Manager - Underwriter (Bonds)",
+      "company": "Groww",
+      "slug": "groww",
+      "location": "Bengaluru-VTP, India",
+      "department": "Business",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 62,
+      "qualifications": [
+        "Radical customer centricity",
+        "Ownership-driven culture",
+        "Keeping everything simple",
+        "Long-term thinking",
+        "Complete transparency",
+        "CA, MBA (Finance) or equivalent; CFA or FRM is an advantage"
+      ],
+      "desired": [
+        "See full posting for preferred qualifications and bonus skills."
+      ],
+      "summary": "We are a passionate group of people focused on making financial services accessible to every Indian through a multi-product platform. Each day, we help millions of customers take charge of their financial journey. Customer obsession is in our DNA. Every product, every design, every algorithm down to the tiniest detail is executed keeping the customers’ needs",
+      "url": "https://job-boards.eu.greenhouse.io/groww/jobs/5042260101",
+      "careersUrl": "https://groww.in/careers",
+      "posted_at": "2026-12-16T16:10:34.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-cloudflare-8461146",
+      "externalId": 8461146,
+      "title": "Principal Sales Compensation & Strategy Manager",
+      "company": "Cloudflare",
+      "slug": "cloudflare",
+      "location": "Remote",
+      "department": "Sales Ops",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 62,
+      "qualifications": [
+        "6+ years of experience in sales compensation, sales planning, or GTM strategy in a fast-paced tech company or as a management consultant.",
+        "Hands-on experience with quota setting, territory design, or sales capacity planning strongly preferred.",
+        "Demonstrated fluency with AI tools and AI-augmented workflows — whether through prior comp or planning work, analytics, or strategic projects.",
+        "Strong analytical skills, including building and maintaining models for compensation and quota programs.",
+        "Exceptional communication skills, with experience preparing executive-ready materials and presenting to senior leaders, including director- and VP-level audiences.",
+        "Experience managing cross-functional processes and driving initiatives to completion across Finance, HR, IT, Product, and GTM."
+      ],
+      "desired": [
+        "Candidates will have strong stakeholder management skills, a collaborative working style, and the ability to keep multiple workstreams moving in a fast-moving, ambiguous environment.",
+        "Experience in highly dynamic, sales-oriented, and high-growth environments.",
+        "Experience working across global teams and time zones."
+      ],
+      "summary": "At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world’s largest networks that powers millions of websites and other Internet properties for customers ranging from individual bloggers to SMBs to Fortune 500 companies. Cloudflare protects and accelerates any Internet application online without adding hardwa",
+      "url": "https://boards.greenhouse.io/cloudflare/jobs/8461146?gh_jid=8461146",
+      "careersUrl": "https://www.cloudflare.com/careers",
+      "posted_at": "2026-12-16T05:02:52.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-cloudflare-8400328",
+      "externalId": 8400328,
+      "title": "Customer Engineering Manager",
+      "company": "Cloudflare",
+      "slug": "cloudflare",
+      "location": "Remote Mexico",
+      "department": "Solution Engineering",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 74,
+      "qualifications": [
+        "5+ years of relevant experience with a Bachelor’s Degree in Computer Science, Engineering, Management Information Systems or another related field or its equivalent.",
+        "3+ years of experience with internet technologies / protocols and / or cloud technologies",
+        "Minimum 1 year of team lead/team management experience",
+        "Experience managing opportunity sales cycles and identifying technical proof activities",
+        "Demonstrated operations and organization skills implementation and driving best practices with cross functional organizations.",
+        "Strong organizational and analytical skills."
+      ],
+      "desired": [
+        "See full posting for preferred qualifications and bonus skills."
+      ],
+      "summary": "At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world’s largest networks that powers millions of websites and other Internet properties for customers ranging from individual bloggers to SMBs to Fortune 500 companies. Cloudflare protects and accelerates any Internet application online without adding hardwa",
+      "url": "https://boards.greenhouse.io/cloudflare/jobs/8400328?gh_jid=8400328",
+      "careersUrl": "https://www.cloudflare.com/careers",
+      "posted_at": "2026-12-16T05:02:51.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-vercel-6293501004",
+      "externalId": 6293501004,
+      "title": "Solutions Architect Lead, Japan",
+      "company": "Vercel",
+      "slug": "vercel",
+      "location": "Remote - Japan",
+      "department": "Solution Architects",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 58,
+      "qualifications": [
+        "Hire, develop, and coach the Japan Solutions Architecture team across the pre-sales and post-sales cycle",
+        "Provide hands-on support on key accounts: discovery, proofs of concept, architecture reviews, and migration plans",
+        "Develop repeatable plays and Japanese-language demos from the trends you see across enterprise deals",
+        "Partner with the Japan Sales Lead and Vercel's Field Engineering leadership to win new business and expand accounts",
+        "Own Japan Field Engineering planning, staffing, and recruiting, and feed customer requirements back to Product and Engineering"
+      ],
+      "desired": [
+        "Built or led a pre-sales or solutions engineering team in Japan at a developer tool or cloud infrastructure company",
+        "Built hands-on with Vercel, Next.js, or similar frontend frameworks",
+        "Bring expertise in edge computing or web performance optimization"
+      ],
+      "summary": "Vercel is the agentic infrastructure company, freeing people and agents to ship what's next. For more than a decade we've helped builders move from idea to production with speed, security, and exceptional developer experience. Now we're scaling our products for both agents and people to ship and run software, built in the open and trusted by OpenAI, PayPal, ",
+      "url": "https://job-boards.greenhouse.io/vercel/jobs/6293501004",
+      "careersUrl": "https://vercel.com/careers",
+      "posted_at": "2026-12-16T03:06:25.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-vercel-6102335004",
+      "externalId": 6102335004,
+      "title": "Security Engineer, Cloud",
+      "company": "Vercel",
+      "slug": "vercel",
+      "location": "Remote - United States",
+      "department": "Security R&D",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 58,
+      "qualifications": [
+        "Design and implement scalable security controls across our cloud-native platform.",
+        "Harden infrastructure components using infrastructure-as-code, policy enforcement, and service isolation.",
+        "Build secure by default infrastructure and code CI/CD pipelines.",
+        "Collaborate with platform and infrastructure teams to integrate security best practices into architecture and workflows.",
+        "Stay ahead of cloud security trends and adopt cutting-edge technologies to enhance platform resilience."
+      ],
+      "desired": [
+        "Have built or scaled security automation pipelines.",
+        "Contributed to open-source security projects or tools.",
+        "Hold certifications such as GCP Security Engineer, AWS certifications, CISSP, or OSCP.",
+        "Hold a bachelor's or master's degree in Cybersecurity or similar disciplines."
+      ],
+      "summary": "Vercel is the agentic infrastructure company, freeing people and agents to ship what's next. For more than a decade we've helped builders move from idea to production with speed, security, and exceptional developer experience. Now we're scaling our products for both agents and people to ship and run software, built in the open and trusted by OpenAI, PayPal, ",
+      "url": "https://job-boards.greenhouse.io/vercel/jobs/6102335004",
+      "careersUrl": "https://vercel.com/careers",
+      "posted_at": "2026-12-09T17:25:01.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-vercel-6273062004",
+      "externalId": 6273062004,
+      "title": "Security Software Engineer, Detection & Response",
+      "company": "Vercel",
+      "slug": "vercel",
+      "location": "Remote - United States",
+      "department": "Security R&D",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 58,
+      "qualifications": [
+        "Write and tune detection logic in Panther, shipped through code review, automated tests, and CI/CD, and know what each detection covers, what it misses, and how to respond when it fires",
+        "Close visibility gaps across identity, cloud, endpoints, and build and deployment systems, and validate telemetry and detections with adversary emulation",
+        "Build and operate the pipelines and sensors that collect, normalize, enrich, and store security data across cloud workloads and endpoints",
+        "Build tools for investigation, enrichment, evidence collection, host isolation, and credential revocation, and help evolve Vector, Vercel's AI-powered triage system",
+        "Participate in on-call and incident response, and turn what you learn into better detections, tooling, and preventative controls"
+      ],
+      "desired": [
+        "Have experience with Go, Rust, Terraform, osquery, or eBPF",
+        "Have a background in adversary emulation or endpoint security engineering",
+        "Have built AI-driven security automation or agent-assisted security operations"
+      ],
+      "summary": "Vercel is the agentic infrastructure company, freeing people and agents to ship what's next. For more than a decade we've helped builders move from idea to production with speed, security, and exceptional developer experience. Now we're scaling our products for both agents and people to ship and run software, built in the open and trusted by OpenAI, PayPal, ",
+      "url": "https://job-boards.greenhouse.io/vercel/jobs/6273062004",
+      "careersUrl": "https://vercel.com/careers",
+      "posted_at": "2026-12-09T17:25:00.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-vercel-6230763004",
+      "externalId": 6230763004,
+      "title": "Customer Support Engineer",
+      "company": "Vercel",
+      "slug": "vercel",
+      "location": "Remote - Australia",
+      "department": "Support",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 72,
+      "qualifications": [
+        "Resolve technical cases from Vercel customers, including issues raised outside regular case channels",
+        "Build and improve internal tools alongside engineering, and complete engineering work regularly",
+        "Specialize in a product area and own it within the team",
+        "Give advice and assistance to the Vercel community",
+        "Support Customer Success Managers on Enterprise requests, and improve internal documentation and processes"
+      ],
+      "desired": [
+        "Have hands-on experience with React and Next.js",
+        "Have backend development experience, especially Node.js, or have worked with monorepos and custom CI/CD pipelines",
+        "Have set up CDNs, DNS, or cloud infrastructure, or handled incident management"
+      ],
+      "summary": "Vercel is the agentic infrastructure company, freeing people and agents to ship what's next. For more than a decade we've helped builders move from idea to production with speed, security, and exceptional developer experience. Now we're scaling our products for both agents and people to ship and run software, built in the open and trusted by OpenAI, PayPal, ",
+      "url": "https://job-boards.greenhouse.io/vercel/jobs/6230763004",
+      "careersUrl": "https://vercel.com/careers",
+      "posted_at": "2026-12-07T17:11:19.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-vercel-6231864004",
+      "externalId": 6231864004,
+      "title": "Account Executive, Commercial",
+      "company": "Vercel",
+      "slug": "vercel",
+      "location": "Remote - Germany",
+      "department": "Account Executive",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 58,
+      "qualifications": [
+        "Own a net-new revenue number by building and progressing pipeline from first meeting through close",
+        "Generate your own pipeline through outbound prospecting, multi-threading, and account research, and partner with your BDR on top-of-funnel",
+        "Run full-cycle deals with Solutions Architects and Customer Success: discovery, qualification, deal strategy, technical evaluation, stakeholder alignment, negotiation, and close",
+        "Build and execute territory and account plans that drive consistent new logo acquisition",
+        "Lead a weekly forecast, keep Salesforce stages, next steps, and close plans accurate, and track leading indicators such as meetings and pipeline creation"
+      ],
+      "desired": [
+        "Have sold into teams at Mid-Enterprise level",
+        "Have sales experience at a product-led growth (PLG) company",
+        "Have hands-on frontend development experience"
+      ],
+      "summary": "Vercel is the agentic infrastructure company, freeing people and agents to ship what's next. For more than a decade we've helped builders move from idea to production with speed, security, and exceptional developer experience. Now we're scaling our products for both agents and people to ship and run software, built in the open and trusted by OpenAI, PayPal, ",
+      "url": "https://job-boards.greenhouse.io/vercel/jobs/6231864004",
+      "careersUrl": "https://vercel.com/careers",
+      "posted_at": "2026-12-02T18:26:25.000Z",
+      "source": "live-greenhouse"
+    },
+    {
+      "id": "gh-enterpret-8215306003",
+      "externalId": 8215306003,
+      "title": "GTM Engineer, Growth",
+      "company": "Enterpret",
+      "slug": "enterpret",
+      "location": "Bengaluru",
+      "department": "GTM",
+      "ats": "greenhouse",
+      "type": "fulltime",
+      "matchScore": 74,
+      "qualifications": [
+        "Design, build, and run the systems behind outbound: account and contact sourcing, enrichment, signal detection, scoring, routing, and sequencing",
+        "Ship LLM-powered agents and automations that research accounts, draft first-touch messaging, and hand reps context they'd otherwise spend an hour collecting",
+        "Write the code. Scripts, services, integrations, and internal tools that other people depend on every day",
+        "Own deliverability. When emails land in spam, you diagnose it and fix it without calling in an outside consultant",
+        "Instrument every system so we know which ones produce meetings and which ones only produce activity",
+        "A track record of building outbound or growth systems (email, paid, LinkedIn, product-led, anything) and the numbers they moved"
+      ],
+      "desired": [
+        "Experience at a B2B SaaS company selling to US mid-market and enterprise buyers",
+        "Early-stage experience where you were the only person doing this work",
+        "Experience selling to product, CX, or insights teams",
+        "You've done outbound yourself, carrying a quota or booking your own meetings",
+        "High Impact: Own systems that are already in production and need to scale well — the core data systems, models, and pipelines where Enterpret's platform comes together."
+      ],
+      "summary": "Enterpret collects a company's customer feedback in one place, organizes it with an adaptive taxonomy, and gives that context to the people and AI agents deciding what to fix next. Customers include fast-growing AI-native companies such as Canva, ElevenLabs, Notion, Superhuman, and Zapier. Our sales team, growth lead, and founders generate a steady stream of",
+      "url": "https://job-boards.greenhouse.io/enterpret/jobs/8215306003",
+      "careersUrl": "https://www.enterpret.com/careers",
+      "posted_at": "2026-11-27T09:17:13.000Z",
+      "source": "live-greenhouse"
+    }
+  ]
+}

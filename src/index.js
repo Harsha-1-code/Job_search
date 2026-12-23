@@ -303,11 +303,19 @@ const EMAILS_DATABASE = [
   }
 ];
 
-let activeJobs = [...SEED_JOBS];
+let allJobs = [...SEED_JOBS];
+let activeJobs = [...allJobs];
 let currentJobIndex = 0;
 let currentTailoringMode = 'normal';
 let selectedContactId = 1;
 let selectedEmailId = 1;
+let chatHistory = JSON.parse(localStorage.getItem('teak_chat_history') || '[]');
+let isChatSending = false;
+let latestAIHealth = null;
+let kanbanListenersBound = false;
+let uploadedResume = null; // { resumeId, filename, pageCount, extractedText, editableBlocks, previews }
+let latestTailoredPdf = null; // { fileId, downloadUrl, downloadName, changes, editableBlocks, originalPreviews, editedPreviews }
+let latestCoverLetterText = "";
 
 // Drag and drop tracking for Swipe cards
 let isDragging = false;
@@ -344,8 +352,15 @@ PROJECTS:
 // Application Initialisation
 document.addEventListener("DOMContentLoaded", () => {
   // Set values from localStorage
-  document.getElementById("api-key-input").value = localStorage.getItem('teak_gemini_key') || '';
+  document.getElementById("mistral-key-input").value = localStorage.getItem('teak_mistral_key') || '';
+  document.getElementById("hf-key-input").value = localStorage.getItem('teak_hf_key') || '';
   document.getElementById("prof-resume").value = BASE_RESUME;
+
+  // Restore cached scraped jobs from localStorage first for instant display
+  const savedScraped = JSON.parse(localStorage.getItem('teak_scraped_jobs') || '[]');
+  if (Array.isArray(savedScraped) && savedScraped.length > 0) {
+    mergeJobs(savedScraped, false);
+  }
 
   // check active session
   const activeUser = JSON.parse(localStorage.getItem('teak_current_user'));
@@ -364,6 +379,10 @@ document.addEventListener("DOMContentLoaded", () => {
   setupEventListeners();
   updateSearchFilters();
   setupNavigation();
+  renderChatHistory();
+  refreshAIHealth();
+  loadCachedGreenhouseJobs();
+  restoreUploadedResume();
 });
 
 let isSignUpMode = false;
@@ -460,9 +479,30 @@ function handleSignOut() {
 }
 
 // Navigation Controller
+function switchToSection(sectionId) {
+  const map = {
+    'section-jobs': 'nav-jobs',
+    'section-chat': 'nav-chat',
+    'section-applications': 'nav-applications',
+    'section-outreach': 'nav-outreach',
+    'section-emails': 'nav-emails',
+    'section-profile': 'nav-profile',
+  };
+  Object.entries(map).forEach(([sec, nav]) => {
+    const navEl = document.getElementById(nav);
+    const secEl = document.getElementById(sec);
+    if (navEl) navEl.classList.toggle('active', sec === sectionId);
+    if (secEl) secEl.classList.toggle('active', sec === sectionId);
+  });
+
+  const fab = document.getElementById('fab-open-chat');
+  if (fab) fab.style.display = sectionId === 'section-chat' ? 'none' : 'inline-flex';
+}
+
 function setupNavigation() {
   const navItems = [
     { btn: 'nav-jobs', section: 'section-jobs' },
+    { btn: 'nav-chat', section: 'section-chat' },
     { btn: 'nav-applications', section: 'section-applications' },
     { btn: 'nav-outreach', section: 'section-outreach' },
     { btn: 'nav-emails', section: 'section-emails' },
@@ -473,20 +513,53 @@ function setupNavigation() {
     const el = document.getElementById(item.btn);
     if (el) {
       el.addEventListener('click', () => {
-        // Toggle Active nav state
-        navItems.forEach(n => document.getElementById(n.btn).classList.remove('active'));
-        el.classList.add('active');
-
-        // Toggle visibility of panels
-        const sections = document.querySelectorAll('.page-section');
-        sections.forEach(sec => {
-          sec.classList.remove('active');
-        });
-        document.getElementById(item.section).classList.add('active');
-        showNotification(`Switched to ${el.innerText} view`);
+        switchToSection(item.section);
+        showNotification(`Switched to ${el.innerText.trim()} view`);
+        if (item.section === 'section-chat') {
+          const input = document.getElementById('chat-input');
+          if (input) input.focus();
+        }
       });
     }
   });
+}
+
+function mergeJobs(newJobs, prioritizeNew = true) {
+  if (!Array.isArray(newJobs) || newJobs.length === 0) return 0;
+  const existingUrls = new Set(allJobs.map(j => j.url));
+  const uniqueIncoming = newJobs.filter(j => j && j.url && !existingUrls.has(j.url));
+  if (uniqueIncoming.length === 0) return 0;
+
+  allJobs = prioritizeNew ? [...uniqueIncoming, ...allJobs] : [...allJobs, ...uniqueIncoming];
+  const liveOnly = allJobs.filter(j => j.source && j.source.startsWith('live-'));
+  try {
+    localStorage.setItem('teak_scraped_jobs', JSON.stringify(liveOnly.slice(0, 150)));
+  } catch {
+    // Ignore storage quota errors
+  }
+  return uniqueIncoming.length;
+}
+
+async function loadCachedGreenhouseJobs() {
+  // Try Flask server cache first, then static data/greenhouse_jobs.json
+  const urls = [`${AI_SERVER_URL}/api/jobs/cached`, 'data/greenhouse_jobs.json'];
+  for (const url of urls) {
+    try {
+      const resp = await fetch(url);
+      if (!resp.ok) continue;
+      const payload = await resp.json();
+      if (Array.isArray(payload.jobs) && payload.jobs.length > 0) {
+        const added = mergeJobs(payload.jobs, true);
+        updateSearchFilters();
+        if (added > 0) {
+          showNotification(`Loaded ${added} live Greenhouse/ATS jobs with direct apply links!`);
+        }
+        return;
+      }
+    } catch {
+      // Try next source
+    }
+  }
 }
 
 // Render active card with stacking backdrops
@@ -510,13 +583,43 @@ function renderJobCard() {
   if (back2) back2.style.display = "block";
 
   const job = activeJobs[currentJobIndex];
+  const isLive = Boolean(job.source && job.source.startsWith('live-'));
+  const atsName = (job.ats || 'ats').toLowerCase();
+  const applyLabel = atsName === 'greenhouse'
+    ? 'Apply on Greenhouse ↗'
+    : atsName === 'lever'
+      ? 'Apply on Lever ↗'
+      : 'Apply Now ↗';
 
-  document.getElementById("company-logo-char").innerText = job.company.charAt(0);
+  document.getElementById("company-logo-char").innerText = (job.company || '?').charAt(0).toUpperCase();
   document.getElementById("job-title-display").innerText = job.title;
   document.getElementById("company-name-display").innerText = job.company;
-  document.getElementById("ats-badge").innerText = job.ats;
+  document.getElementById("ats-badge").innerText = atsName;
   document.getElementById("match-score-display").innerText = `${job.matchScore}%`;
-  document.getElementById("careers-link-btn").href = job.careersUrl || job.url;
+
+  const liveBadge = document.getElementById("job-live-badge");
+  if (liveBadge) liveBadge.style.display = isLive ? 'inline-flex' : 'none';
+
+  const metaDisplay = document.getElementById("job-meta-display");
+  if (metaDisplay) {
+    const datePart = job.posted_at ? ` • Updated ${job.posted_at.split('T')[0]}` : '';
+    const deptPart = job.department ? ` • ${job.department}` : '';
+    metaDisplay.innerText = `${job.location || 'See posting'}${deptPart}${datePart}`;
+  }
+
+  const applyBtn = document.getElementById("careers-link-btn");
+  applyBtn.href = job.url || job.careersUrl || '#';
+  applyBtn.innerText = applyLabel;
+
+  const secondaryCareers = document.getElementById("company-careers-link");
+  if (secondaryCareers) {
+    if (job.careersUrl && job.careersUrl !== job.url) {
+      secondaryCareers.href = job.careersUrl;
+      secondaryCareers.style.display = 'inline-flex';
+    } else {
+      secondaryCareers.style.display = 'none';
+    }
+  }
 
   // Render Required Qualifications
   const reqContainer = document.getElementById("required-qualifications-list");
@@ -663,11 +766,19 @@ function renderKanban() {
       card.dataset.id = job.id;
       card.dataset.lane = lane;
 
+      const atsName = (job.ats || 'ats').toLowerCase();
+      const applyLabel = atsName === 'greenhouse'
+        ? 'Apply on Greenhouse ↗'
+        : atsName === 'lever'
+          ? 'Apply on Lever ↗'
+          : 'Apply Now ↗';
+      const applyHref = job.url || job.careersUrl || '#';
+
       card.innerHTML = `
         <div class="kanban-card-title">${escapeHTML(job.title)}</div>
-        <div class="kanban-card-company">${escapeHTML(job.company)} • <span style="font-size: 11px; text-transform: uppercase;">${escapeHTML(job.ats)}</span></div>
+        <div class="kanban-card-company">${escapeHTML(job.company)} • <span style="font-size: 11px; text-transform: uppercase;">${escapeHTML(job.ats)}</span>${job.source && job.source.startsWith('live-') ? ' • <span style="color: var(--color-accent); font-size: 10px; font-weight: 700;">LIVE</span>' : ''}</div>
         <div style="margin-top: 4px; margin-bottom: 8px;">
-          <a href="${escapeHTML(job.careersUrl || job.url)}" target="_blank" style="font-size: 11.5px; color: var(--color-accent); text-decoration: none; font-weight: 500;">Apply on Careers Page ↗</a>
+          <a href="${escapeHTML(applyHref)}" target="_blank" rel="noopener noreferrer" style="font-size: 11.5px; color: var(--color-accent); text-decoration: none; font-weight: 500;">${applyLabel}</a>
         </div>
         <div class="kanban-card-footer">
           <span style="font-size: 11px; color: var(--color-orange); font-weight:600;">${escapeHTML(job.matchScore)}% Match</span>
@@ -692,38 +803,39 @@ function renderKanban() {
       container.appendChild(card);
     });
 
-    // Hook drop listener
-    const colParent = container.closest('.kanban-column');
-    colParent.addEventListener("dragover", (e) => {
-      e.preventDefault();
-    });
+    // Hook drop listener once per column
+    if (!kanbanListenersBound) {
+      const colParent = container.closest('.kanban-column');
+      colParent.addEventListener("dragover", (e) => {
+        e.preventDefault();
+      });
 
-    colParent.addEventListener("drop", (e) => {
-      e.preventDefault();
-      try {
-        const { jobId, fromLane } = JSON.parse(e.dataTransfer.getData("text/plain"));
-        const targetLane = colParent.dataset.status;
+      colParent.addEventListener("drop", (e) => {
+        e.preventDefault();
+        try {
+          const { jobId, fromLane } = JSON.parse(e.dataTransfer.getData("text/plain"));
+          const targetLane = colParent.dataset.status;
 
-        if (fromLane !== targetLane) {
-          // Move items
-          const jobIdx = pipeline[fromLane].findIndex(j => j.id == jobId);
-          if (jobIdx > -1) {
-            const [job] = pipeline[fromLane].splice(jobIdx, 1);
-            pipeline[targetLane].push(job);
-            savePipeline();
-            showNotification(`Job moved to ${targetLane.toUpperCase()}`);
+          if (fromLane !== targetLane) {
+            const jobIdx = pipeline[fromLane].findIndex(j => j.id == jobId);
+            if (jobIdx > -1) {
+              const [job] = pipeline[fromLane].splice(jobIdx, 1);
+              pipeline[targetLane].push(job);
+              savePipeline();
+              showNotification(`Job moved to ${targetLane.toUpperCase()}`);
+            }
           }
+        } catch (err) {
+          console.error(err);
         }
-      } catch (err) {
-        console.error(err);
-      }
-    });
+      });
+    }
   });
+  kanbanListenersBound = true;
 }
 
 // Trigger AI Panel from Kanban item directly
 window.triggerDirectAITailor = function (jobId) {
-  const allJobs = [...SEED_JOBS, ...(activeJobs || [])];
   const found = allJobs.find(j => j.id == jobId);
   if (found) {
     const mockIndex = activeJobs.findIndex(j => j.id == jobId);
@@ -821,9 +933,9 @@ function updateSearchFilters() {
   const scoreF = parseInt(document.getElementById("filter-match-score").value);
   const locTypeF = document.getElementById("filter-location-type").value;
 
-  activeJobs = SEED_JOBS.filter(job => {
-    const matchesTitle = job.title.toLowerCase().includes(titleQuery);
-    const matchesLocation = job.location.toLowerCase().includes(locQuery);
+  activeJobs = allJobs.filter(job => {
+    const matchesTitle = (job.title || '').toLowerCase().includes(titleQuery) || (job.company || '').toLowerCase().includes(titleQuery);
+    const matchesLocation = (job.location || '').toLowerCase().includes(locQuery);
 
     const matchesType = typeF === 'all' || job.type === typeF;
     const matchesAts = atsF === 'all' || job.ats === atsF;
@@ -831,9 +943,9 @@ function updateSearchFilters() {
 
     let matchesLocType = true;
     if (locTypeF === 'remote') {
-      matchesLocType = job.location.toLowerCase().includes('remote');
+      matchesLocType = (job.location || '').toLowerCase().includes('remote');
     } else if (locTypeF === 'bengaluru') {
-      matchesLocType = job.location.toLowerCase().includes('bengaluru');
+      matchesLocType = (job.location || '').toLowerCase().includes('bengaluru') || (job.location || '').toLowerCase().includes('bangalore');
     }
 
     return matchesTitle && matchesLocation && matchesType && matchesAts && matchesScore && matchesLocType;
@@ -852,169 +964,408 @@ function updateSearchFilters() {
   document.getElementById("filter-badge-count").innerText = count;
 }
 
-// Scraper simulation grid loader
-function runManualScraper() {
+// Live Greenhouse & Lever Scraper Modal
+function openScraperModal() {
   const overlay = document.getElementById("scraper-log-overlay");
   const logBody = document.getElementById("scraper-log-body");
-
   overlay.style.display = "flex";
-  logBody.innerHTML = "";
+  if (!logBody.innerHTML.trim()) {
+    logBody.innerHTML = `<p class="terminal-line system">Choose your filters above and click "Start Live Scrape" to fetch real Greenhouse job postings with direct apply URLs.</p>`;
+  }
+}
 
-  const addLine = (text, type = "info") => {
+async function runLiveScraper() {
+  const logBody = document.getElementById("scraper-log-body");
+  const btn = document.getElementById("run-live-scrape-btn");
+  const ats = document.getElementById("scrape-ats-select").value;
+  const location = document.getElementById("scrape-location-select").value;
+  const days = parseInt(document.getElementById("scrape-days-select").value, 10);
+  const role = document.getElementById("scrape-role-input").value.trim();
+
+  logBody.innerHTML = "";
+  const addLine = (text, type = "info", linkUrl = null, linkLabel = null) => {
     const p = document.createElement("p");
     p.className = `terminal-line ${type}`;
     p.innerText = `[${new Date().toLocaleTimeString()}] ${text}`;
+    if (linkUrl) {
+      const a = document.createElement("a");
+      a.href = linkUrl;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.className = "terminal-link";
+      a.innerText = ` ${linkLabel || linkUrl}`;
+      p.appendChild(a);
+    }
     logBody.appendChild(p);
     logBody.scrollTop = logBody.scrollHeight;
   };
 
-  addLine("Initializing Bulk Scraper Core...", "system");
-  addLine("Scanning 40 companies from seed database (30-day window)...", "info");
+  btn.disabled = true;
+  btn.innerText = "Scraping...";
+  addLine(`Connecting to live ${ats.toUpperCase()} APIs via ${AI_SERVER_URL}/api/scrape...`, "system");
+  addLine(`Filters -> location: ${location}, days: ${days === 0 ? 'any' : days}${role ? `, role: "${role}"` : ''}`, "info");
 
-  const targetCompanies = [
-    { name: "Canva", ats: "greenhouse", slug: "canva", careersUrl: "https://www.canva.com/careers" },
-    { name: "Atlassian", ats: "greenhouse", slug: "atlassian", careersUrl: "https://www.atlassian.com/company/careers" },
-    { name: "Shopify", ats: "greenhouse", slug: "shopify", careersUrl: "https://www.shopify.com/careers" },
-    { name: "Cloudflare", ats: "greenhouse", slug: "cloudflare", careersUrl: "https://www.cloudflare.com/careers" },
-    { name: "MongoDB", ats: "greenhouse", slug: "mongodb", careersUrl: "https://www.mongodb.com/company/careers" },
-    { name: "Supabase", ats: "greenhouse", slug: "supabase", careersUrl: "https://supabase.com/careers" },
-    { name: "GitLab", ats: "greenhouse", slug: "gitlab", careersUrl: "https://about.gitlab.com/jobs" },
-    { name: "Rippling", ats: "greenhouse", slug: "rippling", careersUrl: "https://www.rippling.com/careers" },
-    { name: "Datadog", ats: "greenhouse", slug: "datadoghq", careersUrl: "https://careers.datadoghq.com" },
-    { name: "Rubrik", ats: "greenhouse", slug: "rubrik", careersUrl: "https://www.rubrik.com/company/careers" }
-  ];
+  try {
+    const resp = await fetch(`${AI_SERVER_URL}/api/scrape`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        ats,
+        location,
+        days,
+        role,
+        limit_per_company: 6,
+        max_companies: 25,
+        resume: BASE_RESUME,
+        save: true,
+      }),
+    });
 
-  let i = 0;
-  const interval = setInterval(() => {
-    if (i < targetCompanies.length) {
-      const c = targetCompanies[i];
-      addLine(`Accessing ${c.name} endpoints via ${c.ats.toUpperCase()} parser...`, "info");
-      const found = Math.floor(Math.random() * 3) + 1;
-      addLine(`-> Found ${found} tech roles posted within 30 days.`, "system");
-      i++;
-    } else {
-      clearInterval(interval);
-      addLine("========================================", "system");
-      addLine(`Scraper batch complete! Filtered 8 matching roles from ${targetCompanies.length} companies.`, "system");
-
-      const newJobs = [
-        {
-          id: 101,
-          title: "Product Engineer",
-          company: "Canva",
-          location: "Bengaluru, India",
-          ats: "greenhouse",
-          matchScore: 90,
-          type: "fulltime",
-          qualifications: ["Proficient in frontend systems and design patterns", "Strong React/TypeScript experience"],
-          desired: ["Great graphics and design tool experience", "WebGL or Canvas API knowledge"],
-          url: "https://boards.greenhouse.io/canva",
-          careersUrl: "https://www.canva.com/careers"
-        },
-        {
-          id: 102,
-          title: "Senior Site Reliability Engineer",
-          company: "Atlassian",
-          location: "Bengaluru, India",
-          ats: "greenhouse",
-          matchScore: 88,
-          type: "fulltime",
-          qualifications: ["5+ years in SRE or infrastructure roles", "Expert-level Kubernetes and Terraform"],
-          desired: ["Experience with Jira/Confluence platform internals"],
-          url: "https://boards.greenhouse.io/atlassian",
-          careersUrl: "https://www.atlassian.com/company/careers"
-        },
-        {
-          id: 103,
-          title: "Full Stack Developer Intern",
-          company: "Shopify",
-          location: "Remote",
-          ats: "greenhouse",
-          matchScore: 91,
-          type: "intern",
-          qualifications: ["Pursuing CS degree", "Familiarity with Ruby on Rails and React"],
-          desired: ["Interest in e-commerce and merchant tools"],
-          url: "https://boards.greenhouse.io/shopify",
-          careersUrl: "https://www.shopify.com/careers"
-        },
-        {
-          id: 104,
-          title: "Systems Engineer",
-          company: "Cloudflare",
-          location: "Remote, India",
-          ats: "greenhouse",
-          matchScore: 93,
-          type: "fulltime",
-          qualifications: ["Strong C/C++ or Rust for systems programming", "Networking and HTTP protocol expertise"],
-          desired: ["Experience with edge computing or CDN systems"],
-          url: "https://boards.greenhouse.io/cloudflare",
-          careersUrl: "https://www.cloudflare.com/careers"
-        },
-        {
-          id: 105,
-          title: "Database Engineer",
-          company: "MongoDB",
-          location: "Bengaluru, India",
-          ats: "greenhouse",
-          matchScore: 87,
-          type: "fulltime",
-          qualifications: ["Deep expertise in database internals and storage engines", "C++ or Go proficiency"],
-          desired: ["Experience with distributed consensus algorithms (Raft, Paxos)"],
-          url: "https://boards.greenhouse.io/mongodb",
-          careersUrl: "https://www.mongodb.com/company/careers"
-        },
-        {
-          id: 106,
-          title: "Backend Developer",
-          company: "Supabase",
-          location: "Remote",
-          ats: "greenhouse",
-          matchScore: 94,
-          type: "fulltime",
-          qualifications: ["Strong PostgreSQL and TypeScript/Node.js skills", "Open-source contribution experience"],
-          desired: ["Experience with real-time subscriptions and auth systems"],
-          url: "https://boards.greenhouse.io/supabase",
-          careersUrl: "https://supabase.com/careers"
-        },
-        {
-          id: 107,
-          title: "Frontend Engineer",
-          company: "GitLab",
-          location: "Remote",
-          ats: "greenhouse",
-          matchScore: 89,
-          type: "fulltime",
-          qualifications: ["Vue.js or React expertise", "Experience building developer-facing tools"],
-          desired: ["Familiarity with CI/CD pipelines and DevOps workflows"],
-          url: "https://boards.greenhouse.io/gitlab",
-          careersUrl: "https://about.gitlab.com/jobs"
-        },
-        {
-          id: 108,
-          title: "Software Engineer",
-          company: "Rippling",
-          location: "Bengaluru, India",
-          ats: "greenhouse",
-          matchScore: 92,
-          type: "fulltime",
-          qualifications: ["Full-stack proficiency with Python/Django and React", "Strong system design skills"],
-          desired: ["Experience with HR/payroll SaaS products", "AWS/GCP cloud experience"],
-          url: "https://boards.greenhouse.io/rippling",
-          careersUrl: "https://www.rippling.com/careers"
-        }
-      ];
-
-      activeJobs = [...SEED_JOBS, ...newJobs];
-      currentJobIndex = 0;
-      renderJobCard();
-      updateSearchFilters();
-
-      setTimeout(() => {
-        overlay.style.display = "none";
-        showNotification(`Refreshed! Deck now has ${activeJobs.length} jobs from ${targetCompanies.length + 10} companies.`);
-      }, 1200);
+    if (!resp.ok) {
+      throw new Error(`HTTP ${resp.status}`);
     }
-  }, 400);
+
+    const data = await resp.json();
+    if (!data.success) {
+      throw new Error(data.error || 'Scrape failed');
+    }
+
+    const stats = data.stats || {};
+    (stats.perCompany || []).forEach(c => {
+      if (c.status === 'ok') {
+        addLine(`${c.company} (${c.ats}): ${c.matched}/${c.total} matched`, c.matched > 0 ? "system" : "info");
+      } else {
+        addLine(`${c.company} (${c.ats}): skipped (${c.status})`, "warn");
+      }
+    });
+
+    const jobs = data.jobs || [];
+    addLine("========================================", "system");
+    addLine(`Done! Scanned ${stats.scanned || 0} companies (${stats.succeeded || 0} OK). Matched ${jobs.length} live jobs.`, "system");
+
+    if (jobs.length > 0) {
+      const added = mergeJobs(jobs, true);
+      updateSearchFilters();
+      addLine(`Added ${added} new jobs to your deck (${allJobs.length} total available).`, "system");
+      addLine("Sample direct apply links:", "info");
+      jobs.slice(0, 5).forEach(j => {
+        addLine(`• ${j.company} — ${j.title} (${j.location})`, "info", j.url, "Apply ↗");
+      });
+      showNotification(`Scraped ${jobs.length} real Greenhouse/ATS jobs! (${added} new)`);
+    } else {
+      addLine("No jobs matched these filters. Try setting Location to 'All Locations' or Date to 'Last 90 days' / 'Any date'.", "warn");
+      showNotification("No matching jobs found. Try loosening the filters.");
+    }
+  } catch (err) {
+    addLine(`Live backend scrape unavailable: ${err.message}`, "error");
+    addLine("Trying local cached snapshot (data/greenhouse_jobs.json)...", "warn");
+    try {
+      const cachedResp = await fetch('data/greenhouse_jobs.json');
+      if (!cachedResp.ok) throw new Error('No cached file found');
+      const cached = await cachedResp.json();
+      const jobs = cached.jobs || [];
+      if (jobs.length > 0) {
+        const added = mergeJobs(jobs, true);
+        updateSearchFilters();
+        addLine(`Loaded ${jobs.length} cached real Greenhouse jobs (${added} new).`, "system");
+        showNotification(`Loaded ${jobs.length} cached Greenhouse jobs!`);
+      } else {
+        throw new Error('Cached file is empty');
+      }
+    } catch {
+      addLine("Start the AI server (`python server/ai_server.py`) for live in-app scraping, or run `npm run scrape` in your terminal to generate data/greenhouse_jobs.json.", "warn");
+      showNotification("Start server/ai_server.py or run npm run scrape");
+    }
+  } finally {
+    btn.disabled = false;
+    btn.innerText = "Start Live Scrape";
+  }
+}
+
+// ============================================================
+//  PDF Resume Upload, ATS Analysis & Format-Preserving Editor
+// ============================================================
+
+function switchComparisonTab(tabName) {
+  const tabs = {
+    opt: { btn: 'tab-opt', pane: 'tab-optimized-content' },
+    orig: { btn: 'tab-orig', pane: 'tab-original-content' },
+    diff: { btn: 'tab-diff', pane: 'tab-diff-content' },
+    edit: { btn: 'tab-edit', pane: 'tab-edit-content' },
+  };
+  Object.entries(tabs).forEach(([key, cfg]) => {
+    const b = document.getElementById(cfg.btn);
+    const p = document.getElementById(cfg.pane);
+    if (b) b.classList.toggle('active', key === tabName);
+    if (p) p.style.display = key === tabName ? 'flex' : 'none';
+  });
+}
+
+function renderPdfImages(containerId, previews, emptyText) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  if (!Array.isArray(previews) || previews.length === 0) {
+    el.innerHTML = `<div class="pdf-empty-hint">${escapeHTML(emptyText)}</div>`;
+    return;
+  }
+  el.innerHTML = previews
+    .map((src, i) => `<img src="${src}" alt="Resume page ${i + 1}" class="pdf-preview-img" />`)
+    .join('');
+}
+
+function renderDiffChanges(changes) {
+  const el = document.getElementById('tab-diff-content');
+  if (!el) return;
+  if (!Array.isArray(changes) || changes.length === 0) {
+    el.innerHTML = `<div class="pdf-empty-hint">No text blocks were changed yet. Try clicking "Optimize PDF (Keep Formatting)" or edit a block manually under "Edit Blocks".</div>`;
+    return;
+  }
+  el.innerHTML = changes
+    .map(c => `
+      <div class="pdf-diff-item">
+        <div class="pdf-diff-meta">
+          <span class="badge-ats">${escapeHTML(c.section || 'content')}</span>
+          <span>font ${escapeHTML(c.fontSizeUsed)}pt</span>
+        </div>
+        <div class="pdf-diff-before">${escapeHTML(c.before)}</div>
+        <div class="pdf-diff-after">${escapeHTML(c.after)}</div>
+      </div>
+    `)
+    .join('');
+}
+
+function renderEditableBlocks(blocks) {
+  const el = document.getElementById('tab-edit-content');
+  if (!el) return;
+  if (!Array.isArray(blocks) || blocks.length === 0) {
+    el.innerHTML = `<div class="pdf-empty-hint">Upload a text-based PDF resume to inspect and edit sections directly inside your original template.</div>`;
+    return;
+  }
+
+  const listHtml = blocks
+    .map(b => `
+      <div class="pdf-block-editor" data-block-id="${escapeHTML(b.id)}">
+        <div class="pdf-block-header">
+          <span class="badge-ats">${escapeHTML(b.section || 'body')}</span>
+          <span class="pdf-char-count" data-max="${b.maxChars}">${(b.text || '').length} / ${b.maxChars} chars</span>
+        </div>
+        <textarea class="pdf-block-textarea" data-block-id="${escapeHTML(b.id)}" rows="2">${escapeHTML(b.text || '')}</textarea>
+      </div>
+    `)
+    .join('');
+
+  el.innerHTML = `
+    <div class="pdf-blocks-toolbar">
+      <span style="font-size: 11px; color: var(--text-secondary);">Edit any content block below — template, fonts, colors &amp; lines stay identical.</span>
+      <button type="button" class="btn-utility primary" id="apply-manual-blocks-btn" style="padding: 5px 10px; font-size: 11px;">Apply &amp; Re-render PDF</button>
+    </div>
+    <div class="pdf-blocks-list">${listHtml}</div>
+  `;
+
+  el.querySelectorAll('.pdf-block-textarea').forEach(ta => {
+    ta.addEventListener('input', () => {
+      const counter = ta.closest('.pdf-block-editor').querySelector('.pdf-char-count');
+      const max = parseInt(counter.dataset.max, 10) || 120;
+      counter.innerText = `${ta.value.length} / ${max} chars`;
+      counter.classList.toggle('over-limit', ta.value.length > max);
+    });
+  });
+
+  const applyBtn = document.getElementById('apply-manual-blocks-btn');
+  if (applyBtn) {
+    applyBtn.addEventListener('click', () => {
+      const manualEdits = {};
+      el.querySelectorAll('.pdf-block-textarea').forEach(ta => {
+        manualEdits[ta.dataset.blockId] = ta.value;
+      });
+      startResumeTailoring(manualEdits);
+    });
+  }
+}
+
+function updateUploadedResumeUI() {
+  const dropzone = document.getElementById('resume-pdf-dropzone');
+  const card = document.getElementById('pdf-uploaded-card');
+  const nameEl = document.getElementById('pdf-file-name');
+  const metaEl = document.getElementById('pdf-file-meta');
+  const profStatus = document.getElementById('profile-pdf-status');
+
+  if (uploadedResume) {
+    if (dropzone) dropzone.style.display = 'none';
+    if (card) card.style.display = 'flex';
+    if (nameEl) nameEl.innerText = uploadedResume.filename;
+    if (metaEl) {
+      metaEl.innerText = `${uploadedResume.pageCount} page${uploadedResume.pageCount > 1 ? 's' : ''} • ${uploadedResume.editableCount || 0} editable blocks • template ready`;
+    }
+    if (profStatus) {
+      profStatus.innerText = `✓ ${uploadedResume.filename} (${uploadedResume.pageCount}p)`;
+    }
+    renderPdfImages('tab-original-content', uploadedResume.previews, 'Upload a PDF resume to preview your original template.');
+    renderEditableBlocks(latestTailoredPdf?.editableBlocks || uploadedResume.editableBlocks || []);
+  } else {
+    if (dropzone) dropzone.style.display = 'flex';
+    if (card) card.style.display = 'none';
+    if (profStatus) profStatus.innerText = 'No PDF uploaded yet';
+    renderPdfImages('tab-original-content', [], 'Upload a PDF resume to preview your original template here.');
+    renderEditableBlocks([]);
+  }
+}
+
+function renderAtsResults(ats, beforeScore = null) {
+  const score = ats?.score ?? 0;
+  animateATSScore(score);
+
+  const deltaEl = document.getElementById('ats-score-delta');
+  if (deltaEl) {
+    if (beforeScore !== null && score !== beforeScore) {
+      const diff = score - beforeScore;
+      const sign = diff > 0 ? '+' : '';
+      deltaEl.innerText = `Before: ${beforeScore}% → After: ${score}% (${sign}${diff}% ATS match)`;
+    } else if (ats?.totalKeywords > 0) {
+      deltaEl.innerText = `${(ats.matched || []).length}/${ats.totalKeywords} target keywords matched`;
+    } else {
+      deltaEl.innerText = 'Calculated relative to job credentials';
+    }
+  }
+
+  const wrapper = document.getElementById('keyword-gap-wrapper');
+  const chips = document.getElementById('keyword-chips-container');
+  if (!wrapper || !chips) return;
+
+  wrapper.style.display = 'flex';
+  chips.innerHTML = '';
+
+  (ats?.matched || []).slice(0, 6).forEach(kw => {
+    const chip = document.createElement('span');
+    chip.className = 'keyword-chip matched';
+    chip.innerText = `✓ ${kw}`;
+    chips.appendChild(chip);
+  });
+
+  (ats?.missing || []).slice(0, 6).forEach(kw => {
+    const chip = document.createElement('span');
+    chip.className = 'keyword-chip missing';
+    chip.innerText = `✗ ${kw}`;
+    chips.appendChild(chip);
+  });
+}
+
+async function analyzeActiveJobATS() {
+  const job = activeJobs[currentJobIndex] || allJobs[0];
+  if (!job) return;
+  try {
+    const resp = await fetch(`${AI_SERVER_URL}/api/resume/analyze`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        resumeId: uploadedResume?.resumeId || null,
+        resumeText: uploadedResume ? '' : BASE_RESUME,
+        job: {
+          title: job.title,
+          company: job.company,
+          qualifications: job.qualifications,
+          desired: job.desired,
+          summary: job.summary || '',
+        },
+      }),
+    });
+    if (!resp.ok) throw new Error('offline');
+    const data = await resp.json();
+    if (data.success && data.ats) {
+      renderAtsResults(data.ats);
+      return;
+    }
+  } catch {
+    animateATSScore(job.matchScore || 75);
+  }
+}
+
+async function handleResumePdfUpload(file) {
+  if (!file) return;
+  if (!file.name.toLowerCase().endsWith('.pdf')) {
+    showNotification('Please select a valid .pdf resume file.');
+    return;
+  }
+
+  const dropzone = document.getElementById('resume-pdf-dropzone');
+  if (dropzone) dropzone.classList.add('uploading');
+  showNotification(`Uploading & parsing ${file.name}...`);
+
+  const formData = new FormData();
+  formData.append('file', file);
+
+  try {
+    const resp = await fetch(`${AI_SERVER_URL}/api/resume/upload`, {
+      method: 'POST',
+      body: formData,
+    });
+    const data = await resp.json();
+    if (!resp.ok || !data.success) {
+      throw new Error(data.error || `Upload failed (${resp.status})`);
+    }
+
+    uploadedResume = data;
+    latestTailoredPdf = null;
+    BASE_RESUME = data.extractedText || BASE_RESUME;
+    localStorage.setItem('teak_resume_id', data.resumeId);
+    localStorage.setItem('teak_base_resume', BASE_RESUME);
+
+    const profTextarea = document.getElementById('prof-resume');
+    if (profTextarea) profTextarea.value = BASE_RESUME;
+
+    updateUploadedResumeUI();
+    renderPdfImages('tab-optimized-content', data.previews, 'Preview will appear after optimization.');
+    renderDiffChanges([]);
+    switchComparisonTab('orig');
+    await analyzeActiveJobATS();
+    showNotification(`Uploaded ${data.filename} (${data.editableCount} editable blocks ready)!`);
+  } catch (err) {
+    showNotification(`PDF upload failed: ${err.message}`);
+  } finally {
+    if (dropzone) dropzone.classList.remove('uploading');
+  }
+}
+
+async function restoreUploadedResume() {
+  const savedId = localStorage.getItem('teak_resume_id');
+  if (!savedId) return;
+  try {
+    const resp = await fetch(`${AI_SERVER_URL}/api/resume/${encodeURIComponent(savedId)}`);
+    if (!resp.ok) {
+      localStorage.removeItem('teak_resume_id');
+      return;
+    }
+    const data = await resp.json();
+    if (data.success) {
+      uploadedResume = data;
+      BASE_RESUME = data.extractedText || BASE_RESUME;
+      updateUploadedResumeUI();
+    }
+  } catch {
+    // Backend may not be running yet; ignore quietly
+  }
+}
+
+function clearUploadedResume() {
+  uploadedResume = null;
+  latestTailoredPdf = null;
+  localStorage.removeItem('teak_resume_id');
+  updateUploadedResumeUI();
+  renderPdfImages('tab-optimized-content', [], 'Click "Optimize PDF (Keep Formatting)" to preview your edited PDF.');
+  renderDiffChanges([]);
+  showNotification('Removed uploaded PDF resume.');
+}
+
+function updateTailorModeUI() {
+  const btn = document.getElementById('trigger-tailor-btn');
+  const dlBtn = document.getElementById('download-resume-btn');
+  if (currentTailoringMode === 'heavy') {
+    if (btn) btn.innerText = 'Generate Cover Letter';
+    if (dlBtn) dlBtn.innerText = 'Download Cover Letter (.md)';
+  } else {
+    if (btn) btn.innerText = 'Optimize PDF (Keep Formatting)';
+    if (dlBtn) dlBtn.innerText = 'Download Edited Resume (.pdf)';
+  }
 }
 
 // AI Panel control matrix
@@ -1022,37 +1373,11 @@ function openAIPanel() {
   const panel = document.getElementById("ai-panel");
   panel.classList.add("open");
 
-  const job = activeJobs[currentJobIndex] || SEED_JOBS[0];
+  const job = activeJobs[currentJobIndex] || allJobs[0] || SEED_JOBS[0];
   document.getElementById("target-job-label").innerText = `${job.title} at ${job.company}`;
-  document.getElementById("base-resume-input").value = BASE_RESUME;
-
-  // Animate ATS Score index
-  animateATSScore(job.matchScore);
-
-  // Show keyword gaps
-  const keywordGapWrapper = document.getElementById("keyword-gap-wrapper");
-  const keywordChipsContainer = document.getElementById("keyword-chips-container");
-
-  keywordGapWrapper.style.display = "flex";
-  keywordChipsContainer.innerHTML = "";
-
-  // Render mock comparison chips
-  const matched = job.qualifications.map(q => q.split(' ')[0]);
-  const missing = job.desired.map(d => d.split(' ')[0]);
-
-  matched.slice(0, 3).forEach(kw => {
-    const chip = document.createElement("span");
-    chip.className = "keyword-chip matched";
-    chip.innerText = `✓ ${kw}`;
-    keywordChipsContainer.appendChild(chip);
-  });
-
-  missing.slice(0, 3).forEach(kw => {
-    const chip = document.createElement("span");
-    chip.className = "keyword-chip missing";
-    chip.innerText = `✗ ${kw}`;
-    keywordChipsContainer.appendChild(chip);
-  });
+  updateUploadedResumeUI();
+  updateTailorModeUI();
+  analyzeActiveJobATS();
 }
 
 function animateATSScore(targetScore) {
@@ -1086,17 +1411,27 @@ function closeAIPanel() {
 //  AI Backend Integration — calls Python Flask server
 // ============================================================
 
+function getSavedApiKeys() {
+  const keys = {};
+  const mistralKey = (localStorage.getItem('teak_mistral_key') || '').trim();
+  const hfKey = (localStorage.getItem('teak_hf_key') || '').trim();
+  if (mistralKey) keys.mistral = mistralKey;
+  if (hfKey) keys.huggingface = hfKey;
+  return keys;
+}
+
 /**
  * Generic helper to call the Python AI backend.
- * @param {string} endpoint - e.g. '/api/tailor'
+ * @param {string} endpoint - e.g. '/api/tailor' or '/api/chat'
  * @param {object} payload  - JSON body to send
- * @returns {Promise<{text: string, provider: string}>}
+ * @returns {Promise<{text: string, provider: string, model?: string}>}
  */
 async function callAIBackend(endpoint, payload) {
+  const enrichedPayload = { ...payload, apiKeys: getSavedApiKeys() };
   const response = await fetch(`${AI_SERVER_URL}${endpoint}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
+    body: JSON.stringify(enrichedPayload),
   });
 
   if (!response.ok) {
@@ -1115,17 +1450,351 @@ async function callAIBackend(endpoint, payload) {
 async function checkAIHealth() {
   try {
     const resp = await fetch(`${AI_SERVER_URL}/api/health`);
+    if (!resp.ok) return null;
     return await resp.json();
   } catch {
     return null;
   }
 }
 
-// Trigger tailor sequences — routes through Python AI backend
-async function startResumeTailoring() {
-  const job = activeJobs[currentJobIndex] || SEED_JOBS[0];
+async function refreshAIHealth() {
+  const chatDot = document.getElementById('chat-status-dot');
+  const chatText = document.getElementById('chat-status-text');
+  const profDot = document.getElementById('profile-status-dot');
+  const profText = document.getElementById('profile-status-text');
+
+  const health = await checkAIHealth();
+  latestAIHealth = health;
+
+  if (!health) {
+    const offlineMsg = 'AI server offline — run: python server/ai_server.py';
+    if (chatDot) { chatDot.className = 'status-dot offline'; }
+    if (chatText) { chatText.innerText = offlineMsg; }
+    if (profDot) { profDot.className = 'status-dot offline'; }
+    if (profText) { profText.innerText = offlineMsg; }
+    return;
+  }
+
+  const p = health.providers || {};
+  const m = health.models || {};
+  const parts = [];
+  if (p.mistral) parts.push(`Mistral API (${m.mistral})`);
+  if (p.huggingface) parts.push(`HF Mistral${p.hf_authenticated ? '' : ' (anon)'}`);
+  if (p.ollama) parts.push(`Ollama (${(m.ollama_installed || []).length} models)`);
+  const summary = parts.length > 0 ? `Online • ${parts.join(' · ')}` : 'Online • No providers ready';
+
+  if (chatDot) { chatDot.className = 'status-dot online'; }
+  if (chatText) { chatText.innerText = summary; }
+  if (profDot) { profDot.className = 'status-dot online'; }
+  if (profText) { profText.innerText = summary; }
+
+  populateModelOptions(health);
+}
+
+function populateModelOptions(health) {
+  const providerSelect = document.getElementById('chat-provider-select');
+  const modelSelect = document.getElementById('chat-model-select');
+  if (!providerSelect || !modelSelect || !health) return;
+
+  const provider = providerSelect.value;
+  const models = health.models || {};
+  const options = [];
+
+  if (provider === 'ollama') {
+    const installed = models.ollama_installed || [];
+    if (installed.length > 0) {
+      installed.forEach(name => options.push({ value: name, label: `Ollama: ${name}` }));
+    } else {
+      options.push({ value: models.ollama || 'mistral', label: `Ollama: ${models.ollama || 'mistral'} (start ollama)` });
+    }
+  } else if (provider === 'mistral') {
+    ['mistral-small-latest', 'mistral-medium-latest', 'mistral-large-latest', 'open-mistral-nemo'].forEach(name => {
+      options.push({ value: name, label: `Mistral API: ${name}` });
+    });
+  } else if (provider === 'huggingface') {
+    const list = new Set([...(models.huggingface_presets || []), models.huggingface].filter(Boolean));
+    list.forEach(name => options.push({ value: name, label: name.split('/').pop() }));
+  } else {
+    // Auto mode: surface Mistral + Ollama choices
+    (models.huggingface_presets || ['mistralai/NemoChonk-Nano-95B-A7B-Preview']).forEach(name => {
+      options.push({ value: name, label: `Mistral HF: ${name.split('/').pop()}` });
+    });
+    const ollamaInstalled = models.ollama_installed || [];
+    if (ollamaInstalled.length > 0) {
+      ollamaInstalled.forEach(name => options.push({ value: name, label: `Ollama: ${name}` }));
+    } else {
+      options.push({ value: 'mistral', label: 'Ollama: mistral' });
+    }
+  }
+
+  const prev = modelSelect.value;
+  modelSelect.innerHTML = options
+    .map(opt => `<option value="${escapeHTML(opt.value)}">${escapeHTML(opt.label)}</option>`)
+    .join('');
+  if (options.some(o => o.value === prev)) {
+    modelSelect.value = prev;
+  }
+}
+
+// ============================================================
+//  AI Copilot Multi-turn LLM Chatbot
+// ============================================================
+
+function formatInlineMarkdown(escapedLine) {
+  return escapedLine
+    .replace(/`([^`]+)`/g, '<code class="chat-inline-code">$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" class="chat-link">$1 ↗</a>');
+}
+
+function renderMarkdownSafe(text) {
+  const raw = String(text || '');
+  const codeBlocks = [];
+  const placeholderText = raw.replace(/```([a-zA-Z0-9_-]*)\n?([\s\S]*?)```/g, (_, lang, code) => {
+    const idx = codeBlocks.length;
+    codeBlocks.push({ lang: escapeHTML(lang || 'code'), code: escapeHTML(code.replace(/\n$/, '')) });
+    return `\u0000CODEBLOCK_${idx}\u0000`;
+  });
+
+  const escapedLines = escapeHTML(placeholderText).split('\n');
+  const htmlParts = [];
+  let inList = false;
+
+  for (const line of escapedLines) {
+    const trimmed = line.trim();
+    const blockMatch = trimmed.match(/^\u0000CODEBLOCK_(\d+)\u0000$/);
+    if (blockMatch) {
+      if (inList) { htmlParts.push('</ul>'); inList = false; }
+      const blk = codeBlocks[parseInt(blockMatch[1], 10)];
+      htmlParts.push(
+        `<div class="chat-code-block"><div class="chat-code-header"><span>${blk.lang}</span></div><pre><code>${blk.code}</code></pre></div>`
+      );
+      continue;
+    }
+
+    if (/^[-*•]\s+/.test(trimmed)) {
+      if (!inList) { htmlParts.push('<ul class="chat-list">'); inList = true; }
+      htmlParts.push(`<li>${formatInlineMarkdown(trimmed.replace(/^[-*•]\s+/, ''))}</li>`);
+      continue;
+    }
+
+    if (inList) { htmlParts.push('</ul>'); inList = false; }
+
+    if (/^###\s+/.test(trimmed)) {
+      htmlParts.push(`<h4 class="chat-h4">${formatInlineMarkdown(trimmed.replace(/^###\s+/, ''))}</h4>`);
+    } else if (/^##\s+/.test(trimmed)) {
+      htmlParts.push(`<h3 class="chat-h3">${formatInlineMarkdown(trimmed.replace(/^##\s+/, ''))}</h3>`);
+    } else if (/^#\s+/.test(trimmed)) {
+      htmlParts.push(`<h3 class="chat-h3">${formatInlineMarkdown(trimmed.replace(/^#\s+/, ''))}</h3>`);
+    } else if (trimmed === '') {
+      htmlParts.push('<div class="chat-spacer"></div>');
+    } else {
+      htmlParts.push(`<p>${formatInlineMarkdown(line)}</p>`);
+    }
+  }
+  if (inList) htmlParts.push('</ul>');
+  return htmlParts.join('');
+}
+
+function saveChatHistory() {
+  try {
+    localStorage.setItem('teak_chat_history', JSON.stringify(chatHistory.slice(-40)));
+  } catch {
+    // Ignore storage quota issues
+  }
+}
+
+function renderChatHistory() {
+  const container = document.getElementById('chat-messages');
+  if (!container) return;
+
+  container.innerHTML = '';
+  if (chatHistory.length === 0) {
+    const welcome = document.createElement('div');
+    welcome.className = 'chat-welcome';
+    welcome.innerHTML = `
+      <div class="chat-welcome-icon">✦</div>
+      <h3>Meet Teak AI Copilot</h3>
+      <p>A full multi-turn LLM assistant powered by <strong>Mistral</strong> and <strong>Ollama</strong>. Not a canned Q&amp;A bot — ask follow-ups, brainstorm, debug code, practice mock interviews, review your resume against live Greenhouse jobs, or explore any topic.</p>
+    `;
+    container.appendChild(welcome);
+    return;
+  }
+
+  chatHistory.forEach((msg, index) => {
+    const row = document.createElement('div');
+    row.className = `chat-bubble-row ${msg.role}`;
+
+    const avatar = document.createElement('div');
+    avatar.className = `chat-msg-avatar ${msg.role}`;
+    avatar.innerText = msg.role === 'user' ? 'HV' : '✦';
+
+    const bubbleWrap = document.createElement('div');
+    bubbleWrap.className = 'chat-bubble-wrap';
+
+    const bubble = document.createElement('div');
+    bubble.className = `chat-bubble ${msg.role}${msg.isError ? ' error' : ''}`;
+    if (msg.role === 'assistant' && !msg.isError) {
+      bubble.innerHTML = renderMarkdownSafe(msg.content);
+    } else {
+      bubble.innerText = msg.content;
+    }
+
+    bubbleWrap.appendChild(bubble);
+
+    if (msg.role === 'assistant') {
+      const meta = document.createElement('div');
+      meta.className = 'chat-msg-meta';
+      const label = msg.isError
+        ? 'Error'
+        : `${msg.provider || 'llm'}${msg.model ? ` · ${msg.model}` : ''}${msg.fallbackUsed ? ' (fallback)' : ''}`;
+      meta.innerHTML = `<span>${escapeHTML(label)}</span>`;
+
+      if (!msg.isError) {
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'chat-copy-btn';
+        copyBtn.innerText = 'Copy';
+        copyBtn.addEventListener('click', () => {
+          navigator.clipboard.writeText(msg.content);
+          showNotification('Response copied!');
+        });
+        meta.appendChild(copyBtn);
+      } else if (index === chatHistory.length - 1) {
+        const retryBtn = document.createElement('button');
+        retryBtn.type = 'button';
+        retryBtn.className = 'chat-copy-btn';
+        retryBtn.innerText = 'Retry';
+        retryBtn.addEventListener('click', () => {
+          chatHistory.pop();
+          const lastUser = chatHistory.pop();
+          if (lastUser) sendChatMessage(lastUser.content);
+        });
+        meta.appendChild(retryBtn);
+      }
+      bubbleWrap.appendChild(meta);
+    }
+
+    row.appendChild(avatar);
+    row.appendChild(bubbleWrap);
+    container.appendChild(row);
+  });
+
+  container.scrollTop = container.scrollHeight;
+}
+
+function buildWorkspaceContext() {
+  const includeToggle = document.getElementById('chat-include-context');
+  if (!includeToggle || !includeToggle.checked) return null;
+
+  const job = activeJobs[currentJobIndex] || allJobs[0];
+  return {
+    activeJob: job ? {
+      title: job.title,
+      company: job.company,
+      location: job.location,
+      ats: job.ats,
+      url: job.url,
+      matchScore: job.matchScore,
+      qualifications: job.qualifications,
+      desired: job.desired,
+    } : null,
+    baseResume: BASE_RESUME,
+    pipelineSummary: {
+      saved: (pipeline.saved || []).length,
+      applied: (pipeline.applied || []).length,
+      interviewing: (pipeline.interviewing || []).length,
+      offer: (pipeline.offer || []).length,
+    },
+  };
+}
+
+async function sendChatMessage(rawText) {
+  const text = String(rawText || '').trim();
+  if (!text || isChatSending) return;
+
+  const input = document.getElementById('chat-input');
+  const sendBtn = document.getElementById('chat-send-btn');
+  const providerSelect = document.getElementById('chat-provider-select');
+  const modelSelect = document.getElementById('chat-model-select');
+
+  isChatSending = true;
+  if (input) {
+    input.value = '';
+    input.style.height = 'auto';
+  }
+  if (sendBtn) sendBtn.disabled = true;
+
+  chatHistory.push({ role: 'user', content: text });
+  saveChatHistory();
+  renderChatHistory();
+
+  // Append typing indicator
+  const container = document.getElementById('chat-messages');
+  const typingRow = document.createElement('div');
+  typingRow.className = 'chat-bubble-row assistant typing-row';
+  typingRow.innerHTML = `
+    <div class="chat-msg-avatar assistant">✦</div>
+    <div class="chat-bubble assistant"><span class="typing-dots"><span></span><span></span><span></span></span></div>
+  `;
+  container.appendChild(typingRow);
+  container.scrollTop = container.scrollHeight;
+
+  const provider = providerSelect ? providerSelect.value : 'auto';
+  const model = modelSelect ? modelSelect.value : '';
+  const outboundMessages = chatHistory
+    .filter(m => !m.isError && (m.role === 'user' || m.role === 'assistant'))
+    .map(m => ({ role: m.role, content: m.content }));
+
+  try {
+    const result = await callAIBackend('/api/chat', {
+      messages: outboundMessages,
+      provider,
+      model,
+      context: buildWorkspaceContext(),
+      allowFallback: provider === 'auto',
+    });
+
+    chatHistory.push({
+      role: 'assistant',
+      content: result.text,
+      provider: result.provider,
+      model: result.model,
+      fallbackUsed: result.fallbackUsed,
+    });
+  } catch (err) {
+    chatHistory.push({
+      role: 'assistant',
+      isError: true,
+      content: `Could not reach Mistral/Ollama LLM: ${err.message}\n\nTips:\n• Start the Python backend: python server/ai_server.py\n• For local Ollama: run \`ollama serve\` and \`ollama pull mistral\`\n• For Mistral via Hugging Face or Mistral API: add your token in Profile & Keys or .env/secrets.env`,
+    });
+  } finally {
+    typingRow.remove();
+    isChatSending = false;
+    if (sendBtn) sendBtn.disabled = false;
+    saveChatHistory();
+    renderChatHistory();
+  }
+}
+
+function askAIAboutActiveJob() {
+  const job = activeJobs[currentJobIndex] || allJobs[0];
+  switchToSection('section-chat');
+  const ctxToggle = document.getElementById('chat-include-context');
+  if (ctxToggle) ctxToggle.checked = true;
+  if (job) {
+    const input = document.getElementById('chat-input');
+    input.value = `Analyze the "${job.title}" role at ${job.company} (${job.location}). Tell me how well my resume fits, what I should highlight, and give me 3 interview questions to prepare.`;
+    input.focus();
+  }
+}
+
+// Trigger tailor sequences — preserves uploaded PDF template in-place
+async function startResumeTailoring(manualEdits = null) {
+  const job = activeJobs[currentJobIndex] || allJobs[0] || SEED_JOBS[0];
   const consoleEl = document.getElementById("ai-console");
-  const baseResume = document.getElementById("base-resume-input").value;
+  const triggerBtn = document.getElementById("trigger-tailor-btn");
 
   consoleEl.innerHTML = "";
   const addConsoleLine = (text, type = "system") => {
@@ -1136,99 +1805,141 @@ async function startResumeTailoring() {
     consoleEl.scrollTop = consoleEl.scrollHeight;
   };
 
-  addConsoleLine("Initializing AI backend connection...", "system");
+  const isCoverLetter = currentTailoringMode === 'heavy' && !manualEdits;
 
-  const isCoverLetter = currentTailoringMode === 'heavy';
-  const mode = isCoverLetter ? 'cover_letter' : 'resume';
+  if (isCoverLetter) {
+    addConsoleLine(`Generating tailored cover letter for ${job.title} at ${job.company}...`, "system");
+    triggerBtn.disabled = true;
+    try {
+      const result = await callAIBackend('/api/tailor', {
+        job: {
+          title: job.title,
+          company: job.company,
+          qualifications: job.qualifications,
+          desired: job.desired,
+        },
+        resumeId: uploadedResume?.resumeId || null,
+        baseResume: BASE_RESUME,
+        mode: 'cover_letter',
+      });
+      latestCoverLetterText = result.text;
+      addConsoleLine(`✅ Cover letter ready via ${result.provider.toUpperCase()} (${result.model || ''})`, "system");
+      const optPane = document.getElementById('tab-optimized-content');
+      optPane.innerHTML = `<pre class="cover-letter-pre">${escapeHTML(result.text)}</pre>`;
+      switchComparisonTab('opt');
+      showNotification(`Cover letter generated via ${result.provider}!`);
+    } catch (err) {
+      addConsoleLine(`❌ ${err.message}`, "error");
+      showNotification(`Cover letter generation failed: ${err.message}`);
+    } finally {
+      triggerBtn.disabled = false;
+    }
+    return;
+  }
 
-  addConsoleLine(`Sending ${mode} tailoring request for ${job.title} at ${job.company}...`, "system");
-  addConsoleLine("Provider cascade: Gemini → HuggingFace → Ollama → Simulator", "system");
+  // PDF Resume Optimization (Template Preserved)
+  if (!uploadedResume || !uploadedResume.resumeId) {
+    addConsoleLine("Please upload your PDF resume first using the upload box above.", "warn");
+    showNotification("Upload a PDF resume first!");
+    document.getElementById('resume-pdf-input').click();
+    return;
+  }
+
+  triggerBtn.disabled = true;
+  triggerBtn.innerText = manualEdits ? "Re-rendering PDF..." : "Optimizing PDF...";
+  addConsoleLine(
+    manualEdits
+      ? `Applying your manual block edits inside "${uploadedResume.filename}" template...`
+      : `Analyzing "${uploadedResume.filename}" against ${job.title} at ${job.company}...`,
+    "system"
+  );
+  addConsoleLine("Preserving original PDF layout, fonts, colors, divider lines & graphics...", "info");
 
   try {
-    const result = await callAIBackend('/api/tailor', {
+    const result = await callAIBackend('/api/resume/tailor-pdf', {
+      resumeId: uploadedResume.resumeId,
       job: {
         title: job.title,
         company: job.company,
         qualifications: job.qualifications,
         desired: job.desired,
+        summary: job.summary || '',
       },
-      baseResume,
-      mode,
+      manualEdits: manualEdits || undefined,
     });
 
-    addConsoleLine(`✅ Generation complete via ${result.provider.toUpperCase()}!`, "system");
-    document.getElementById("tab-original-content").innerText = baseResume;
-    document.getElementById("tab-optimized-content").innerText = result.text;
-    showNotification(`Tailoring succeeded via ${result.provider}! 🚀`);
+    latestTailoredPdf = result;
+
+    if (result.llmWarning) {
+      addConsoleLine(result.llmWarning, "warn");
+    }
+    addConsoleLine(
+      `✅ Edited PDF ready via ${result.provider.toUpperCase()} (${result.changes.length} block${result.changes.length === 1 ? '' : 's'} updated).`,
+      "system"
+    );
+    addConsoleLine(
+      `ATS Score: ${result.atsBefore.score}% → ${result.atsAfter.score}%`,
+      "system"
+    );
+
+    renderAtsResults(result.atsAfter, result.atsBefore.score);
+    renderPdfImages('tab-original-content', result.originalPreviews, 'No original preview.');
+    renderPdfImages('tab-optimized-content', result.editedPreviews, 'No edited preview.');
+    renderDiffChanges(result.changes);
+    renderEditableBlocks(result.editableBlocks);
+    switchComparisonTab('opt');
+    showNotification(`Template-preserved PDF ready! (${result.atsBefore.score}% → ${result.atsAfter.score}%)`);
   } catch (err) {
-    addConsoleLine(`Backend error: ${err.message}`, "system");
-    addConsoleLine("All AI providers failed. Falling back to local simulator...", "system");
-    runSimulatorFallback(job, baseResume, isCoverLetter, addConsoleLine);
+    addConsoleLine(`❌ PDF tailoring failed: ${err.message}`, "error");
+    showNotification(`PDF tailoring failed: ${err.message}`);
+  } finally {
+    triggerBtn.disabled = false;
+    updateTailorModeUI();
   }
 }
 
-function runSimulatorFallback(job, baseResume, isCoverLetter, addConsoleLine) {
-  setTimeout(() => {
-    addConsoleLine(`Extracting coordinates matching target ATS: ${job.ats}...`, "system");
-    setTimeout(() => {
-      addConsoleLine(`Normalizing keyword density filters...`, "system");
-      setTimeout(() => {
-        addConsoleLine(`Finalizing document formatting matrices...`, "system");
+// Download edited PDF (or Cover Letter markdown)
+async function downloadOptimizedResume() {
+  if (currentTailoringMode === 'heavy') {
+    if (!latestCoverLetterText) {
+      showNotification("Generate a cover letter first!");
+      return;
+    }
+    const blob = new Blob([latestCoverLetterText], { type: 'text/markdown' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'cover-letter.md';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showNotification("Cover letter downloaded!");
+    return;
+  }
 
-        let output = "";
-        if (isCoverLetter) {
-          output = `Dear Hiring Manager at ${job.company},
+  if (!latestTailoredPdf || !latestTailoredPdf.downloadUrl) {
+    showNotification('Click "Optimize PDF (Keep Formatting)" first to create your edited PDF.');
+    return;
+  }
 
-I am writing to express my strong interest in the ${job.title} position at your esteemed organization. With my background pursuing a BE in Computer Science and my skills in JavaScript, React, and Node.js, I am highly confident in my capacity to contribute value immediately.
-
-I have engineered responsive web dashboards and built automated scanners that align well with your tech stack. I look forward to the prospect of meeting with your engineering team.
-
-Sincerely,
-Harsha Vardhan`;
-        } else {
-          output = `HARSHA VARDHAN
-Bengaluru, India | harsh.v9019@gmail.com
-
-EDUCATION:
-BE in Computer Science, NHCE (CGPA: 8.9/10) | Expected 2027
-
-SKILLSMatrix (Optimized for ${job.company}):
-- Languages: JavaScript (ES6+), Python, C++, SQL
-- Technologies: React.js, Node.js, Express, MongoDB, Git, Tailwind CSS, REST APIs, AWS Cloud basics
-- Methodologies: Pair Programming, Agile Development, SDLC
-
-EXPERIENCE & SELECTED PROJECTS:
-1. High-Performance Job Board Dashboard (${job.company} Target Optimized)
-- Engineered scalable backend routes in Node.js and interactive client grids using React.
-- Designed schema layouts to handle user sessions safely.
-2. AI-Powered OCR Scanner
-- Programmed high-fidelity Python parsing scripts using OCR classifiers to catalog credentials.`;
-        }
-
-        document.getElementById("tab-original-content").innerText = baseResume;
-        document.getElementById("tab-optimized-content").innerText = output;
-        showNotification("Simulator tailoring completed successfully! ⚡");
-      }, 600);
-    }, 600);
-  }, 600);
-}
-
-// Download tailored file
-function downloadOptimizedResume() {
-  const content = document.getElementById("tab-optimized-content").innerText;
-  const fileName = currentTailoringMode === 'heavy' ? 'cover-letter.md' : 'tailored-resume.md';
-
-  const blob = new Blob([content], { type: 'text/markdown' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = fileName;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
-
-  showNotification("Tailored artifact downloaded successfully!");
+  const downloadHref = `${AI_SERVER_URL}${latestTailoredPdf.downloadUrl}?name=${encodeURIComponent(latestTailoredPdf.downloadName || 'tailored-resume.pdf')}`;
+  try {
+    const resp = await fetch(downloadHref);
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    const blob = await resp.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = latestTailoredPdf.downloadName || 'tailored-resume.pdf';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showNotification(`Downloaded ${a.download}!`);
+  } catch (err) {
+    showNotification(`Download failed: ${err.message}`);
+  }
 }
 
 // Setup Event listeners
@@ -1243,9 +1954,71 @@ function setupEventListeners() {
   document.getElementById("search-location-input").addEventListener("input", updateSearchFilters);
 
   // Scraper manual control
-  document.getElementById("trigger-scraper-btn").addEventListener("click", runManualScraper);
+  document.getElementById("trigger-scraper-btn").addEventListener("click", openScraperModal);
+  document.getElementById("run-live-scrape-btn").addEventListener("click", runLiveScraper);
   document.getElementById("close-scraper-btn").addEventListener("click", () => {
     document.getElementById("scraper-log-overlay").style.display = "none";
+  });
+
+  // Quick Apply top button opens current job's direct Greenhouse / ATS URL
+  document.getElementById("quick-apply-top").addEventListener("click", () => {
+    const job = activeJobs[currentJobIndex];
+    if (!job) {
+      showNotification("No active job selected.");
+      return;
+    }
+    const targetUrl = job.url || job.careersUrl;
+    if (targetUrl) {
+      window.open(targetUrl, '_blank', 'noopener,noreferrer');
+      showNotification(`Opened ${job.ats.toUpperCase()} apply page for ${job.company}!`);
+    }
+  });
+
+  // Ask AI Copilot button on job card
+  document.getElementById("ask-ai-job-btn").addEventListener("click", askAIAboutActiveJob);
+  document.getElementById("fab-open-chat").addEventListener("click", () => switchToSection('section-chat'));
+
+  // AI Copilot Chatbot listeners
+  const chatForm = document.getElementById("chat-form");
+  const chatInput = document.getElementById("chat-input");
+  chatForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    sendChatMessage(chatInput.value);
+  });
+
+  chatInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      sendChatMessage(chatInput.value);
+    }
+  });
+
+  chatInput.addEventListener("input", () => {
+    chatInput.style.height = "auto";
+    chatInput.style.height = `${Math.min(chatInput.scrollHeight, 140)}px`;
+  });
+
+  document.getElementById("chat-clear-btn").addEventListener("click", () => {
+    chatHistory = [];
+    saveChatHistory();
+    renderChatHistory();
+    showNotification("Started a new conversation.");
+  });
+
+  document.getElementById("chat-provider-select").addEventListener("change", () => {
+    if (latestAIHealth) populateModelOptions(latestAIHealth);
+  });
+
+  document.querySelectorAll(".chat-chip").forEach(chip => {
+    chip.addEventListener("click", () => {
+      const prompt = chip.getAttribute("data-prompt");
+      if (prompt) sendChatMessage(prompt);
+    });
+  });
+
+  document.getElementById("btn-check-ai-health").addEventListener("click", async () => {
+    await refreshAIHealth();
+    showNotification(latestAIHealth ? "AI server connected!" : "AI server is offline.");
   });
 
   // AI Panel tabs & control triggers
@@ -1254,29 +2027,60 @@ function setupEventListeners() {
     currentTailoringMode = 'normal';
     document.getElementById("mode-normal").classList.add("active");
     document.getElementById("mode-heavy").classList.remove("active");
+    updateTailorModeUI();
   });
 
   document.getElementById("mode-heavy").addEventListener("click", () => {
     currentTailoringMode = 'heavy';
     document.getElementById("mode-heavy").classList.add("active");
     document.getElementById("mode-normal").classList.remove("active");
+    updateTailorModeUI();
   });
 
-  document.getElementById("trigger-tailor-btn").addEventListener("click", startResumeTailoring);
+  document.getElementById("trigger-tailor-btn").addEventListener("click", () => startResumeTailoring(null));
   document.getElementById("download-resume-btn").addEventListener("click", downloadOptimizedResume);
 
-  document.getElementById("tab-orig").addEventListener("click", () => {
-    document.getElementById("tab-orig").classList.add("active");
-    document.getElementById("tab-opt").classList.remove("active");
-    document.getElementById("tab-original-content").style.display = "block";
-    document.getElementById("tab-optimized-content").style.display = "none";
-  });
+  document.getElementById("tab-opt").addEventListener("click", () => switchComparisonTab('opt'));
+  document.getElementById("tab-orig").addEventListener("click", () => switchComparisonTab('orig'));
+  document.getElementById("tab-diff").addEventListener("click", () => switchComparisonTab('diff'));
+  document.getElementById("tab-edit").addEventListener("click", () => switchComparisonTab('edit'));
 
-  document.getElementById("tab-opt").addEventListener("click", () => {
-    document.getElementById("tab-opt").classList.add("active");
-    document.getElementById("tab-orig").classList.remove("active");
-    document.getElementById("tab-original-content").style.display = "none";
-    document.getElementById("tab-optimized-content").style.display = "block";
+  // PDF Resume upload (AI Panel dropzone + replace/remove)
+  const pdfInput = document.getElementById("resume-pdf-input");
+  const pdfDropzone = document.getElementById("resume-pdf-dropzone");
+  pdfDropzone.addEventListener("click", () => pdfInput.click());
+  pdfDropzone.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      pdfInput.click();
+    }
+  });
+  pdfDropzone.addEventListener("dragover", (e) => {
+    e.preventDefault();
+    pdfDropzone.classList.add("drag-over");
+  });
+  pdfDropzone.addEventListener("dragleave", () => pdfDropzone.classList.remove("drag-over"));
+  pdfDropzone.addEventListener("drop", (e) => {
+    e.preventDefault();
+    pdfDropzone.classList.remove("drag-over");
+    const file = e.dataTransfer?.files?.[0];
+    if (file) handleResumePdfUpload(file);
+  });
+  pdfInput.addEventListener("change", (e) => {
+    const file = e.target.files?.[0];
+    if (file) handleResumePdfUpload(file);
+    e.target.value = "";
+  });
+  document.getElementById("pdf-replace-btn").addEventListener("click", () => pdfInput.click());
+  document.getElementById("pdf-remove-btn").addEventListener("click", clearUploadedResume);
+
+  // Synced PDF Resume upload inside Profile & Keys
+  const profPdfInput = document.getElementById("profile-pdf-input");
+  document.getElementById("profile-pdf-upload-btn").addEventListener("click", () => profPdfInput.click());
+  profPdfInput.addEventListener("change", (e) => {
+    const file = e.target.files?.[0];
+    if (file) handleResumePdfUpload(file);
+    e.target.value = "";
   });
 
   // Profiles settings
@@ -1291,17 +2095,23 @@ function setupEventListeners() {
     showNotification("Profile database cached! 🌱");
   });
 
-  // API settings
+  // API settings (Mistral & Hugging Face)
   document.getElementById("btn-save-api-key").addEventListener("click", () => {
-    const key = document.getElementById("api-key-input").value.trim();
-    localStorage.setItem('teak_gemini_key', key);
-    showNotification("Gemini API key configured successfully!");
+    const mistralKey = document.getElementById("mistral-key-input").value.trim();
+    const hfKey = document.getElementById("hf-key-input").value.trim();
+    if (mistralKey) localStorage.setItem('teak_mistral_key', mistralKey);
+    else localStorage.removeItem('teak_mistral_key');
+    if (hfKey) localStorage.setItem('teak_hf_key', hfKey);
+    else localStorage.removeItem('teak_hf_key');
+    showNotification("Mistral / Hugging Face keys saved locally!");
   });
 
   document.getElementById("btn-clear-api-key").addEventListener("click", () => {
-    localStorage.removeItem('teak_gemini_key');
-    document.getElementById("api-key-input").value = "";
-    showNotification("API key cleared.");
+    localStorage.removeItem('teak_mistral_key');
+    localStorage.removeItem('teak_hf_key');
+    document.getElementById("mistral-key-input").value = "";
+    document.getElementById("hf-key-input").value = "";
+    showNotification("API keys cleared.");
   });
 
   // Filter Modal Controls
@@ -1335,9 +2145,11 @@ function setupEventListeners() {
 
   // Keyboard triggers
   document.addEventListener("keydown", (e) => {
-    if (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA') {
+    if (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA' || document.activeElement.tagName === 'SELECT') {
       return;
     }
+    const jobsSectionActive = document.getElementById("section-jobs").classList.contains("active");
+    if (!jobsSectionActive) return;
 
     if (e.key === "ArrowLeft") {
       performSwipe("pass");
@@ -1346,6 +2158,8 @@ function setupEventListeners() {
     } else if (e.key === " ") {
       e.preventDefault();
       performSwipe("collapse");
+    } else if (e.key === "c" || e.key === "C") {
+      askAIAboutActiveJob();
     }
   });
 

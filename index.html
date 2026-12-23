@@ -27,6 +27,13 @@
         </svg>
         <span>Jobs</span>
       </div>
+
+      <div class="nav-item" id="nav-chat">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+        </svg>
+        <span>AI Copilot</span>
+      </div>
       
       <div class="nav-item" id="nav-applications">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -120,7 +127,7 @@
             <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 7.89H18.243" />
             </svg>
-            Import Job (Bulk Scrape)
+            Scrape Greenhouse
           </button>
           <button class="btn-utility primary" id="quick-apply-top">Quick Apply</button>
           
@@ -153,14 +160,19 @@
                       <div class="company-name">
                         <span id="company-name-display">Enterpret</span>
                         <span class="badge-ats" id="ats-badge">greenhouse</span>
+                        <span class="job-live-badge" id="job-live-badge" style="display: none;">LIVE</span>
                       </div>
+                      <div class="job-meta-row" id="job-meta-display">Bengaluru, India</div>
                     </div>
                   </div>
                   
                   <!-- Match Score Display -->
                   <div class="action-icons">
-                    <a id="careers-link-btn" class="btn-utility" style="padding: 4px 8px; font-size: 11px; text-decoration: none;" target="_blank" href="#">
-                      Apply on Careers Page ↗
+                    <a id="careers-link-btn" class="btn-utility apply-ats-btn" target="_blank" rel="noopener noreferrer" href="#">
+                      Apply on Greenhouse ↗
+                    </a>
+                    <a id="company-careers-link" class="btn-utility careers-secondary-btn" target="_blank" rel="noopener noreferrer" href="#" style="display: none;" title="Company Careers Page">
+                      Careers
                     </a>
                     <div class="match-score">
                       <svg width="12" height="12" fill="currentColor" viewBox="0 0 20 20">
@@ -212,8 +224,69 @@
           <div class="swipe-control-row">
             <button class="btn-swipe" id="swipe-pass">Pass <span>←</span></button>
             <button class="btn-swipe" id="swipe-collapse">Tailor Resume <span>Space</span></button>
+            <button class="btn-swipe" id="ask-ai-job-btn">Ask AI Copilot <span>C</span></button>
             <button class="btn-swipe" id="swipe-apply">Apply <span>→</span></button>
           </div>
+        </div>
+      </section>
+
+      <!-- AI Copilot / LLM Chatbot Section -->
+      <section class="page-section" id="section-chat">
+        <div class="chat-shell">
+          <div class="chat-header">
+            <div class="chat-header-left">
+              <div class="chat-brand-icon">✦</div>
+              <div>
+                <h2 class="chat-title">Teak AI Copilot</h2>
+                <div class="chat-status-row">
+                  <span class="status-dot" id="chat-status-dot"></span>
+                  <span id="chat-status-text">Checking Mistral / Ollama backend...</span>
+                </div>
+              </div>
+            </div>
+            <div class="chat-controls">
+              <label class="chat-context-toggle" title="Attach the currently selected job card and your base resume to the system prompt">
+                <input type="checkbox" id="chat-include-context" checked>
+                <span>Job &amp; Resume Context</span>
+              </label>
+              <select id="chat-provider-select" class="chat-select" title="Choose LLM provider">
+                <option value="auto">Auto (Mistral → Ollama)</option>
+                <option value="huggingface">Mistral (Hugging Face)</option>
+                <option value="mistral">Mistral API</option>
+                <option value="ollama">Ollama (Local)</option>
+              </select>
+              <select id="chat-model-select" class="chat-select" title="Choose model">
+                <option value="mistralai/NemoChonk-Nano-95B-A7B-Preview">NemoChonk-Nano-95B (Mistral HF)</option>
+                <option value="mistralai/NemoChonk-Flash-422B-A24B-Preview">NemoChonk-Flash-422B (Mistral HF)</option>
+                <option value="mistralai/Mistral-Large-4-1T-A52B">Mistral-Large-4 (Mistral HF)</option>
+                <option value="dphn/Dolphin-Mistral-24B-Venice-Edition">Dolphin-Mistral-24B (HF)</option>
+                <option value="mistral">Ollama: mistral</option>
+              </select>
+              <button class="btn-utility" id="chat-clear-btn" title="Clear conversation">New Chat</button>
+            </div>
+          </div>
+
+          <div class="chat-messages" id="chat-messages">
+            <!-- Populated dynamically by src/index.js -->
+          </div>
+
+          <div class="chat-quick-prompts" id="chat-quick-prompts">
+            <button type="button" class="chat-chip" data-prompt="Review my base resume against the active job and point out specific gaps I should fix.">Review resume vs job</button>
+            <button type="button" class="chat-chip" data-prompt="Run a mock technical interview for the active role. Ask me one question at a time and critique my answers.">Mock interview</button>
+            <button type="button" class="chat-chip" data-prompt="Write a crisp, authentic cold DM I can send to an engineering recruiter on LinkedIn for this role.">Cold DM draft</button>
+            <button type="button" class="chat-chip" data-prompt="Explain consistent hashing simply with a real-world backend example and trade-offs.">Explain system design</button>
+            <button type="button" class="chat-chip" data-prompt="Give me 3 strong STAR-format project stories based on my resume for behavioral rounds.">STAR stories</button>
+          </div>
+
+          <form class="chat-composer" id="chat-form">
+            <textarea id="chat-input" rows="1" placeholder="Ask anything — resume feedback, mock interviews, coding, system design, career advice... (Enter to send, Shift+Enter for new line)"></textarea>
+            <button type="submit" class="btn-utility primary chat-send-btn" id="chat-send-btn">
+              <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+              <span>Send</span>
+            </button>
+          </form>
         </div>
       </section>
 
@@ -280,7 +353,7 @@
             <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 12px;">
               <div style="display: flex; justify-content: space-between; align-items: center;">
                 <label style="font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase;">Generated Outreach Message</label>
-                <button class="btn-utility" id="btn-generate-outreach" style="padding: 4px 10px; font-size: 11.5px;">Generate via Gemini</button>
+                <button class="btn-utility" id="btn-generate-outreach" style="padding: 4px 10px; font-size: 11.5px;">Generate with AI</button>
               </div>
               <textarea class="resume-textarea" id="outreach-message-text" style="flex-grow: 1; min-height: 180px; font-family: var(--font-sans); line-height: 1.5; font-size: 13px;" placeholder="Select a recruiter target and generate a customized outreach message..."></textarea>
             </div>
@@ -296,7 +369,7 @@
       <!-- Emails Section -->
       <section class="page-section" id="section-emails">
         <h2 style="font-family: var(--font-title); font-size: 24px; font-weight: 600; margin-bottom: 4px;">Follow-up Communications</h2>
-        <p style="color: var(--text-secondary); font-size: 13px; margin-bottom: 20px;">Manage post-application threads and draft tailored follow-up templates using Gemini.</p>
+        <p style="color: var(--text-secondary); font-size: 13px; margin-bottom: 20px;">Manage post-application threads and draft tailored follow-up replies using Mistral or Ollama.</p>
         
         <div class="emails-container">
           <div class="email-inbox" id="email-inbox-container">
@@ -370,8 +443,18 @@
             </div>
 
             <div class="profile-settings-group">
-              <label for="prof-resume">Raw Base Resume Text</label>
-              <textarea id="prof-resume" style="min-height: 180px; font-family: monospace; font-size: 12px;"></textarea>
+              <label for="profile-pdf-input">Base Resume PDF (Template Preserved)</label>
+              <div class="pdf-upload-inline">
+                <input type="file" id="profile-pdf-input" accept="application/pdf,.pdf" style="display: none;">
+                <button type="button" class="btn-utility" id="profile-pdf-upload-btn">Upload Resume PDF</button>
+                <span id="profile-pdf-status" style="font-size: 12px; color: var(--text-secondary);">No PDF uploaded yet</span>
+              </div>
+              <p style="font-size: 10.5px; color: var(--text-muted); margin-top: 4px; line-height: 1.4;">Upload your formatted PDF resume once. Teak preserves your exact layout, fonts, colors, and sections when tailoring it for each job.</p>
+            </div>
+
+            <div class="profile-settings-group">
+              <label for="prof-resume">Extracted / Fallback Resume Text</label>
+              <textarea id="prof-resume" style="min-height: 150px; font-family: monospace; font-size: 12px;" placeholder="Auto-populated when you upload a PDF resume..."></textarea>
             </div>
             
             <div style="display: flex; justify-content: flex-end;">
@@ -380,17 +463,30 @@
           </div>
           
           <div class="profile-card" style="align-self: start;">
-            <h3 style="font-family: var(--font-title); font-size: 16px; font-weight: 600; padding-bottom: 12px; border-bottom: 1px solid var(--border-color);">Gemini Orchestrator</h3>
-            <p style="font-size: 12px; color: var(--text-secondary); line-height: 1.5;">Teak utilizes Gemini for resume tailoring, InMail outreach, and reply generation.</p>
+            <h3 style="font-family: var(--font-title); font-size: 16px; font-weight: 600; padding-bottom: 12px; border-bottom: 1px solid var(--border-color);">Mistral / Ollama AI Engine</h3>
+            <p style="font-size: 12px; color: var(--text-secondary); line-height: 1.5;">Teak routes AI Copilot chat, resume tailoring, outreach, and email replies through your Python server using Mistral (official API or Hugging Face Router) and local Ollama models.</p>
+
+            <div class="ai-health-box" id="profile-health-box">
+              <div class="chat-status-row">
+                <span class="status-dot" id="profile-status-dot"></span>
+                <span id="profile-status-text">Checking server status...</span>
+              </div>
+              <button class="btn-utility" id="btn-check-ai-health" style="padding: 5px 10px; font-size: 11.5px; margin-top: 8px;">Refresh Status</button>
+            </div>
             
             <div class="profile-settings-group" style="margin-top: 8px;">
-              <label for="api-key-input">Gemini API Key</label>
-              <input type="password" id="api-key-input" placeholder="AIzaSy...">
-              <p style="font-size: 10.5px; color: var(--text-muted); margin-top: 4px; line-height: 1.4;">Stored locally on your browser. Leaving this blank routes queries to the internal fast simulator engine.</p>
+              <label for="mistral-key-input">Mistral API Key (optional)</label>
+              <input type="password" id="mistral-key-input" placeholder="From console.mistral.ai">
+            </div>
+
+            <div class="profile-settings-group">
+              <label for="hf-key-input">Hugging Face Token (optional)</label>
+              <input type="password" id="hf-key-input" placeholder="hf_...">
+              <p style="font-size: 10.5px; color: var(--text-muted); margin-top: 4px; line-height: 1.4;">Stored locally in your browser and sent to your local Flask server. Keys in <code>.env</code> or <code>secrets.env</code> are also auto-loaded by the server.</p>
             </div>
             
             <div style="display: flex; gap: 8px; margin-top: 8px;">
-              <button class="btn-utility" id="btn-save-api-key" style="flex-grow: 1; justify-content: center;">Save Key</button>
+              <button class="btn-utility" id="btn-save-api-key" style="flex-grow: 1; justify-content: center;">Save Keys</button>
               <button class="btn-utility" id="btn-clear-api-key" style="color: var(--color-red);">Clear</button>
             </div>
           </div>
@@ -429,7 +525,7 @@
         </div>
         <div class="ats-metrics-info">
           <span style="font-size: 13.5px; font-weight: 600; color: white;">ATS Compatibility Index</span>
-          <span style="font-size: 11.5px; color: var(--text-secondary);">Calculated relative to job credentials</span>
+          <span id="ats-score-delta" style="font-size: 11.5px; color: var(--text-secondary);">Upload your PDF resume to run a real keyword analysis</span>
         </div>
       </div>
       
@@ -442,53 +538,115 @@
       </div>
       
       <div class="mode-selector">
-        <div class="mode-option active normal" id="mode-normal">Resume Optimization</div>
+        <div class="mode-option active normal" id="mode-normal">PDF Resume (Keep Template)</div>
         <div class="mode-option heavy" id="mode-heavy">Cover Letter Mode</div>
       </div>
       
       <div class="resume-input-wrapper">
-        <label style="font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase;">Base Document</label>
-        <textarea class="resume-textarea" id="base-resume-input" style="min-height: 80px;"></textarea>
+        <label style="font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase;">Resume PDF Upload</label>
+        <input type="file" id="resume-pdf-input" accept="application/pdf,.pdf" style="display: none;">
+
+        <div class="pdf-dropzone" id="resume-pdf-dropzone" role="button" tabindex="0">
+          <div class="pdf-dropzone-icon">
+            <svg width="26" height="26" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+            </svg>
+          </div>
+          <div class="pdf-dropzone-text">
+            <strong>Click to upload</strong> or drag &amp; drop your resume PDF
+          </div>
+          <div class="pdf-dropzone-sub">Formatting, colors, lines &amp; template stay preserved — only content is optimized</div>
+        </div>
+
+        <div class="pdf-uploaded-card" id="pdf-uploaded-card" style="display: none;">
+          <div class="pdf-file-info">
+            <span class="pdf-badge">PDF</span>
+            <div style="min-width: 0;">
+              <div class="pdf-file-name" id="pdf-file-name">resume.pdf</div>
+              <div class="pdf-file-meta" id="pdf-file-meta">1 page • ready for template-safe edits</div>
+            </div>
+          </div>
+          <div style="display: flex; gap: 6px; flex-shrink: 0;">
+            <button type="button" class="btn-utility" id="pdf-replace-btn" style="padding: 4px 8px; font-size: 11px;">Replace</button>
+            <button type="button" class="btn-utility" id="pdf-remove-btn" style="padding: 4px 8px; font-size: 11px; color: var(--color-red);">Remove</button>
+          </div>
+        </div>
       </div>
       
       <button class="btn-utility primary" style="justify-content: center;" id="trigger-tailor-btn">
-        Generate Optimized Output
+        Optimize PDF (Keep Formatting)
       </button>
       
       <div class="resume-input-wrapper">
-        <label style="font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase;">LLM Runner Execution Console</label>
+        <label style="font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase;">Resume Editor Console</label>
         <div class="terminal-console" id="ai-console">
-          <p class="terminal-line system">Ready for tailoring sequence...</p>
+          <p class="terminal-line system">Upload a PDF resume to analyze ATS score and edit content in-place...</p>
         </div>
       </div>
       
       <div class="comparison-box">
-        <div class="comparison-tab-header">
-          <div class="comparison-tab" id="tab-orig">Base Input</div>
-          <div class="comparison-tab active" id="tab-opt">Optimized Document</div>
+        <div class="comparison-tab-header comparison-tabs-4">
+          <div class="comparison-tab active" id="tab-opt">Edited PDF</div>
+          <div class="comparison-tab" id="tab-orig">Original PDF</div>
+          <div class="comparison-tab" id="tab-diff">Changes Diff</div>
+          <div class="comparison-tab" id="tab-edit">Edit Blocks</div>
         </div>
-        <div class="comparison-content">
-          <pre id="tab-original-content" style="display: none; white-space: pre-wrap; font-family: monospace; font-size: 11.5px;"></pre>
-          <pre id="tab-optimized-content" style="white-space: pre-wrap; font-family: monospace; font-size: 11.5px; line-height: 1.4;">Click generate to see LLM optimization here...</pre>
+        <div class="comparison-content pdf-comparison-content">
+          <div id="tab-optimized-content" class="pdf-preview-pane">
+            <div class="pdf-empty-hint">Click "Optimize PDF (Keep Formatting)" to preview your edited PDF with the original template preserved.</div>
+          </div>
+          <div id="tab-original-content" class="pdf-preview-pane" style="display: none;">
+            <div class="pdf-empty-hint">Upload a PDF resume to preview your original template here.</div>
+          </div>
+          <div id="tab-diff-content" class="pdf-diff-pane" style="display: none;">
+            <div class="pdf-empty-hint">Text changes applied to your resume will appear here after optimization.</div>
+          </div>
+          <div id="tab-edit-content" class="pdf-blocks-pane" style="display: none;">
+            <div class="pdf-empty-hint">Upload a PDF resume to inspect and fine-tune individual text blocks directly inside your template.</div>
+          </div>
         </div>
       </div>
       
-      <button class="btn-utility" style="justify-content: center; background-color: var(--bg-card); border-color: var(--color-accent);" id="download-resume-btn">
-        Download Result (.md)
+      <button class="btn-utility primary" style="justify-content: center;" id="download-resume-btn">
+        Download Edited Resume (.pdf)
       </button>
     </div>
   </div>
 
-  <!-- Manual Scraper Modal logs -->
+  <!-- Live Greenhouse / Lever Scraper Modal -->
   <div class="scraper-overlay" id="scraper-log-overlay">
     <div class="scraper-modal">
       <div class="scraper-header">
-        <h3 style="font-family: var(--font-title); font-size: 16px; font-weight: 600;">Bulk-Seed Scraper Terminal</h3>
+        <div>
+          <h3 style="font-family: var(--font-title); font-size: 16px; font-weight: 600;">Live Greenhouse &amp; Lever Job Scraper</h3>
+          <p style="font-size: 11.5px; color: var(--text-secondary); margin-top: 2px;">Fetches real postings and direct Greenhouse application URLs from public ATS APIs.</p>
+        </div>
         <button class="action-icon-btn" id="close-scraper-btn">
           <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
+      </div>
+      <div class="scraper-controls">
+        <select id="scrape-ats-select" class="chat-select">
+          <option value="greenhouse">Greenhouse Only</option>
+          <option value="all">Greenhouse + Lever</option>
+          <option value="lever">Lever Only</option>
+        </select>
+        <select id="scrape-location-select" class="chat-select">
+          <option value="bengaluru_remote">Bengaluru / India / Remote</option>
+          <option value="remote">Remote Only</option>
+          <option value="bengaluru">Bengaluru Only</option>
+          <option value="india">India Only</option>
+          <option value="all">All Locations</option>
+        </select>
+        <select id="scrape-days-select" class="chat-select">
+          <option value="30">Last 30 days</option>
+          <option value="90">Last 90 days</option>
+          <option value="0">Any date</option>
+        </select>
+        <input type="text" id="scrape-role-input" class="scraper-role-input" placeholder="Role filter (optional, e.g. engineer)">
+        <button class="btn-utility primary" id="run-live-scrape-btn">Start Live Scrape</button>
       </div>
       <div class="scraper-log-body" id="scraper-log-body">
         <!-- Log lines dynamically appended here -->
@@ -549,6 +707,12 @@
       </div>
     </div>
   </div>
+
+  <!-- Floating AI Copilot Quick-Launch Button -->
+  <button class="fab-chat-btn" id="fab-open-chat" title="Open Teak AI Copilot">
+    <span class="fab-icon">✦</span>
+    <span>AI Copilot</span>
+  </button>
 
   <!-- Dynamic Global Toast Notifications -->
   <div class="notification" id="toast-notification">Notification text</div>

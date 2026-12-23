@@ -3,6 +3,13 @@ node_modules/
 
 # Environment secrets
 .env
+secrets.env
+
+# Uploaded & generated personal resumes
+data/resumes/
+
+# Scraped cache (optional — keep if you want committed snapshots)
+# data/greenhouse_jobs.json
 
 # Python
 __pycache__/
