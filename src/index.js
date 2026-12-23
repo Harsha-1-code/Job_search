@@ -2,11 +2,12 @@
  * Teak Job Search & AI Resume Tailor Console - Client Application Logic
  */
 
-// Auto-detect backend URL: same-origin `/api/*` on Vercel, localhost:5000 when running locally via browser-sync
+// Separate Vercel backend URL (override with window.TEAK_AI_SERVER_URL if needed)
+const PROD_BACKEND_URL = 'https://teak-ai-backend.vercel.app';
 const _isLocalHost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
 const AI_SERVER_URL = (typeof window.TEAK_AI_SERVER_URL === 'string')
   ? window.TEAK_AI_SERVER_URL
-  : (_isLocalHost && window.location.port !== '5000' ? 'http://localhost:5000' : '');
+  : (_isLocalHost ? 'http://localhost:5000' : PROD_BACKEND_URL);
 
 function escapeHTML(str) {
   if (str === null || str === undefined) return '';

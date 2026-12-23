@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "functions": {
+    "api/index.py": {
+      "maxDuration": 60,
+      "includeFiles": "{ai_server.py,resume_pdf.py,companies.json,data/greenhouse_jobs.json}"
+    }
+  }
+}

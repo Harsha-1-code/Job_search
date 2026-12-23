@@ -62,8 +62,13 @@ HF_MODEL = HF_ENV_MODEL if HF_ENV_MODEL else HF_DEFAULT_MISTRAL_MODELS[0]
 OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434").rstrip("/")
 OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "mistral").strip()
 
-COMPANIES_FILE = os.path.join(BASE_DIR, "companies.json")
-CACHED_JOBS_FILE = os.path.join(BASE_DIR, "data", "greenhouse_jobs.json")
+_COMPANIES_LOCAL = os.path.join(_THIS_DIR, "companies.json")
+_COMPANIES_ROOT = os.path.join(BASE_DIR, "companies.json")
+COMPANIES_FILE = _COMPANIES_LOCAL if os.path.exists(_COMPANIES_LOCAL) else _COMPANIES_ROOT
+
+_CACHED_LOCAL = os.path.join(_THIS_DIR, "data", "greenhouse_jobs.json")
+_CACHED_ROOT = os.path.join(BASE_DIR, "data", "greenhouse_jobs.json")
+CACHED_JOBS_FILE = _CACHED_LOCAL if os.path.exists(_CACHED_LOCAL) else _CACHED_ROOT
 RUNTIME_CACHED_JOBS_FILE = os.path.join(tempfile.gettempdir(), "greenhouse_jobs.json") if IS_VERCEL else CACHED_JOBS_FILE
 
 USER_AGENT = "TeakJobBoard/1.0 (+https://github.com)"
@@ -824,6 +829,29 @@ def _resolve_cached_jobs_file() -> str | None:
 # ===================================================================
 #  API Endpoints
 # ===================================================================
+
+
+@app.route("/", methods=["GET"])
+def root_info():
+    """Root info endpoint for standalone backend deployments."""
+    return jsonify({
+        "service": "Teak AI & Live ATS Backend",
+        "status": "ok",
+        "environment": "vercel" if IS_VERCEL else "local",
+        "endpoints": [
+            "GET  /api/health",
+            "POST /api/chat",
+            "POST /api/scrape",
+            "GET  /api/jobs/cached",
+            "POST /api/resume/upload",
+            "POST /api/resume/analyze",
+            "POST /api/resume/tailor-pdf",
+            "GET  /api/resume/download/<file_id>",
+            "POST /api/tailor",
+            "POST /api/outreach",
+            "POST /api/email-reply",
+        ],
+    })
 
 
 @app.route("/api/health", methods=["GET"])

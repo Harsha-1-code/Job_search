@@ -1,0 +1,11 @@
+server/
+api/
+node_modules/
+secrets.env
+.env
+.env.example
+requirements.txt
+__pycache__/
+*.pyc
+data/resumes/
+.github/
