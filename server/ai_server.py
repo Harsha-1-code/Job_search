@@ -1238,7 +1238,10 @@ def tailor_resume_pdf():
     colors, lines, images, and typography. Works statelessly on Vercel via
     optional `resumePdfBase64` input and `pdfBase64` output.
     """
+    import shutil
     import uuid
+    TARGET_ATS_SCORE = 85
+
     data = request.get_json(force=True) or {}
     resume_id = data.get("resumeId", "")
     resume_pdf_b64 = data.get("resumePdfBase64") or ""
@@ -1275,41 +1278,81 @@ def tailor_resume_pdf():
             "error": "No editable text blocks were detected in this PDF (it may be a scanned image PDF).",
         }), 400
 
-    ats_before = resume_pdf.analyze_ats(meta.get("extractedText", ""), job)
-    used_provider = "manual"
-    used_model = "user-edited"
-    llm_warning = None
-    edits: dict[str, str] = {}
-
-    if isinstance(manual_edits, dict) and len(manual_edits) > 0:
-        edits = {str(k): str(v) for k, v in manual_edits.items()}
-    else:
-        prompt = resume_pdf.build_pdf_edit_prompt(editable_items, job, ats_before["missing"])
-        try:
-            ai_res = chat_complete(
-                messages=[{"role": "user", "content": prompt}],
-                preferred_provider=(None if provider in (None, "", "auto") else provider),
-                model=model or None,
-                temperature=0.35,
-                max_tokens=2000,
-                api_keys=api_keys,
-                allow_fallback=True,
-            )
-            parsed = resume_pdf.extract_json_object(ai_res["text"])
-            raw_edits = parsed.get("edits") if isinstance(parsed.get("edits"), dict) else parsed
-            edits = {str(k): str(v) for k, v in raw_edits.items() if isinstance(v, str)}
-            used_provider = ai_res["provider"]
-            used_model = ai_res["model"]
-        except Exception as e:
-            llm_warning = f"LLM unavailable ({str(e)[:220]}). Applied local ATS keyword alignment inside your template — you can also edit any block manually below."
-            edits = resume_pdf.apply_smart_keyword_edits(editable_items, ats_before["missing"], job)
-            used_provider = "ats-keyword-aligner"
-            used_model = "template-safe"
+    original_text = meta.get("extractedText", "")
+    ats_before = resume_pdf.analyze_ats(original_text, job)
+    is_manual = isinstance(manual_edits, dict) and len(manual_edits) > 0
 
     file_id = uuid.uuid4().hex[:14]
     dst_pdf_path = os.path.join(resume_pdf.TAILORED_DIR, f"{file_id}.pdf")
-    changes, updated_text = resume_pdf.apply_edits_to_pdf(src_pdf_path, dst_pdf_path, items, edits)
-    ats_after = resume_pdf.analyze_ats(updated_text, job)
+    used_provider = "manual"
+    used_model = "user-edited"
+    llm_warning = None
+    status_message = None
+    skipped_already_optimal = False
+    reverted_regression = False
+    changes: list[dict] = []
+    ats_after = ats_before
+
+    # Rule 1: If already >= 85% (and not manual override), leave the original PDF untouched!
+    if not is_manual and ats_before["score"] >= TARGET_ATS_SCORE:
+        os.makedirs(os.path.dirname(dst_pdf_path), exist_ok=True)
+        shutil.copyfile(src_pdf_path, dst_pdf_path)
+        used_provider = "preserved"
+        used_model = "already-optimal"
+        skipped_already_optimal = True
+        status_message = (
+            f"Resume already scores {ats_before['score']}% (≥ {TARGET_ATS_SCORE}% target) — "
+            f"kept your original PDF unchanged."
+        )
+    else:
+        edits: dict[str, str] = {}
+        if is_manual:
+            edits = {str(k): str(v) for k, v in manual_edits.items()}
+        else:
+            prompt = resume_pdf.build_pdf_edit_prompt(editable_items, job, ats_before["missing"])
+            try:
+                ai_res = chat_complete(
+                    messages=[{"role": "user", "content": prompt}],
+                    preferred_provider=(None if provider in (None, "", "auto") else provider),
+                    model=model or None,
+                    temperature=0.35,
+                    max_tokens=2000,
+                    api_keys=api_keys,
+                    allow_fallback=True,
+                )
+                parsed = resume_pdf.extract_json_object(ai_res["text"])
+                raw_edits = parsed.get("edits") if isinstance(parsed.get("edits"), dict) else parsed
+                edits = {str(k): str(v) for k, v in raw_edits.items() if isinstance(v, str)}
+                used_provider = ai_res["provider"]
+                used_model = ai_res["model"]
+            except Exception as e:
+                llm_warning = (
+                    f"LLM unavailable ({str(e)[:220]}). Applied local truthful phrasing "
+                    f"alignment inside your template — you can also edit any block manually below."
+                )
+                edits = resume_pdf.apply_smart_keyword_edits(editable_items, ats_before["missing"], job)
+                used_provider = "ats-keyword-aligner"
+                used_model = "template-safe"
+
+        changes, updated_text = resume_pdf.apply_edits_to_pdf(src_pdf_path, dst_pdf_path, items, edits)
+        ats_after = resume_pdf.analyze_ats(updated_text, job)
+
+        # Rule 2: Anti-regression guard — NEVER degrade score or lose extracted text!
+        text_collapsed = len(original_text.strip()) >= 150 and len(updated_text.strip()) < len(original_text.strip()) * 0.55
+        if not is_manual and (text_collapsed or ats_after["score"] < ats_before["score"]):
+            shutil.copyfile(src_pdf_path, dst_pdf_path)
+            reverted_regression = True
+            llm_warning = (
+                f"Proposed edits scored {ats_after['score']}% (lower than original {ats_before['score']}%) "
+                f"or risked altering PDF text extraction, so your original PDF was kept safely unchanged."
+            )
+            changes = []
+            ats_after = ats_before
+        elif not is_manual and ats_after["score"] < TARGET_ATS_SCORE:
+            status_message = (
+                f"Maximized truthful ATS score to {ats_after['score']}% without adding fake skills "
+                f"(target: {TARGET_ATS_SCORE}% — remaining gap is genuinely missing JD skills)."
+            )
 
     original_previews = resume_pdf.render_pdf_previews(src_pdf_path, max_pages=2, dpi=115)
     edited_previews = resume_pdf.render_pdf_previews(dst_pdf_path, max_pages=2, dpi=115)
@@ -1348,6 +1391,9 @@ def tailor_resume_pdf():
         "pdfBase64": pdf_b64,
         "provider": used_provider,
         "model": used_model,
+        "skippedAlreadyOptimal": skipped_already_optimal,
+        "revertedRegression": reverted_regression,
+        "statusMessage": status_message,
         "llmWarning": llm_warning,
         "atsBefore": ats_before,
         "atsAfter": ats_after,

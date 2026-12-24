@@ -848,9 +848,9 @@ def apply_edits_to_pdf(
             bg_rgb = _sample_background_color(page, rect)
             prepared.append((it, new_text, rect, bg_rgb))
 
-        # 2. Add text-only redactions (keep images, logos, divider lines & shapes untouched!)
+    # 2. Add text-only redactions (keep images, logos, divider lines & shapes untouched!)
         for _, _, rect, bg_rgb in prepared:
-            redact_rect = fitz.Rect(rect.x0 - 0.8, rect.y0 - 0.5, rect.x1 + 1.0, rect.y1 + 0.8)
+            redact_rect = fitz.Rect(rect.x0 - 0.5, rect.y0 + 0.1, rect.x1 + 0.8, rect.y1 + 0.2)
             page.add_redact_annot(redact_rect, fill=bg_rgb)
 
         page.apply_redactions(
@@ -920,8 +920,14 @@ def apply_edits_to_pdf(
 
     os.makedirs(os.path.dirname(dst_pdf_path), exist_ok=True)
     doc.save(dst_pdf_path, garbage=3, deflate=True)
-    updated_text = "\n".join(page.get_text("text") for page in doc)
     doc.close()
+
+    # Re-open the saved file so we verify the actual persisted PDF text (not stale pre-GC objects)
+    verify_doc = fitz.open(dst_pdf_path)
+    try:
+        updated_text = "\n".join(page.get_text("text") for page in verify_doc)
+    finally:
+        verify_doc.close()
     return changes, updated_text
 
 

@@ -2043,14 +2043,27 @@ async function startResumeTailoring(manualEdits = null) {
     if (result.llmWarning) {
       addConsoleLine(result.llmWarning, "warn");
     }
-    addConsoleLine(
-      `✅ Edited PDF ready via ${result.provider.toUpperCase()} (${result.changes.length} block${result.changes.length === 1 ? '' : 's'} updated).`,
-      "system"
-    );
-    addConsoleLine(
-      `ATS Score: ${result.atsBefore.score}% → ${result.atsAfter.score}%`,
-      "system"
-    );
+    if (result.statusMessage) {
+      addConsoleLine(result.statusMessage, "system");
+    }
+
+    if (result.skippedAlreadyOptimal) {
+      addConsoleLine(`✅ Original PDF preserved (${result.atsBefore.score}% ≥ 85% target).`, "system");
+      showNotification(`Already ${result.atsBefore.score}% (≥ 85%) — original PDF kept unchanged!`);
+    } else if (result.revertedRegression) {
+      addConsoleLine(`🛡️ Original PDF preserved (${result.atsBefore.score}%).`, "system");
+      showNotification(`Kept original PDF (${result.atsBefore.score}%) to prevent score drop.`);
+    } else {
+      addConsoleLine(
+        `✅ Edited PDF ready via ${result.provider.toUpperCase()} (${result.changes.length} block${result.changes.length === 1 ? '' : 's'} updated).`,
+        "system"
+      );
+      addConsoleLine(
+        `ATS Score: ${result.atsBefore.score}% → ${result.atsAfter.score}%`,
+        "system"
+      );
+      showNotification(`Template-preserved PDF ready! (${result.atsBefore.score}% → ${result.atsAfter.score}%)`);
+    }
 
     renderAtsResults(result.atsAfter, result.atsBefore.score);
     renderPdfImages('tab-original-content', result.originalPreviews, 'No original preview.');
@@ -2058,7 +2071,6 @@ async function startResumeTailoring(manualEdits = null) {
     renderDiffChanges(result.changes);
     renderEditableBlocks(result.editableBlocks);
     switchComparisonTab('opt');
-    showNotification(`Template-preserved PDF ready! (${result.atsBefore.score}% → ${result.atsAfter.score}%)`);
   } catch (err) {
     addConsoleLine(`❌ PDF tailoring failed: ${err.message}`, "error");
     showNotification(`PDF tailoring failed: ${err.message}`);
