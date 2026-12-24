@@ -257,9 +257,9 @@
                 <option value="ollama">Ollama (Local)</option>
               </select>
               <select id="chat-model-select" class="chat-select" title="Choose model">
-                <option value="llama-3.3-70b-versatile">Groq: llama-3.3-70b-versatile</option>
-                <option value="llama-3.1-8b-instant">Groq: llama-3.1-8b-instant</option>
-                <option value="mixtral-8x7b-32768">Groq: mixtral-8x7b-32768</option>
+                <option value="openai/gpt-oss-120b">Groq: gpt-oss-120b</option>
+                <option value="qwen/qwen3.8-27b">Groq: qwen3.8-27b</option>
+                <option value="openai/gpt-oss-20b">Groq: gpt-oss-20b</option>
                 <option value="mistralai/NemoChonk-Nano-95B-A7B-Preview">NemoChonk-Nano-95B (Mistral HF)</option>
                 <option value="mistral">Ollama: mistral</option>
               </select>
@@ -532,6 +532,7 @@
         <div class="ats-metrics-info">
           <span style="font-size: 13.5px; font-weight: 600; color: white;">ATS Compatibility Index</span>
           <span id="ats-score-delta" style="font-size: 11.5px; color: var(--text-secondary);">Upload your PDF resume to run a real keyword analysis</span>
+          <div class="ats-breakdown-row" id="ats-breakdown-row" style="display: none;"></div>
         </div>
       </div>
       
@@ -736,14 +737,33 @@
         <label for="auth-username">Full Name</label>
         <input type="text" id="auth-username" placeholder="Harsha Vardhan">
       </div>
-      <div class="input-group">
+      <div class="input-group" id="auth-email-group">
         <label for="auth-email">Email Address</label>
         <input type="email" id="auth-email" placeholder="harsh.v9019@gmail.com">
       </div>
-      <div class="input-group">
-        <label for="auth-password">Password</label>
+      <div class="input-group" id="auth-password-group">
+        <div class="auth-label-row">
+          <label for="auth-password">Password</label>
+          <button type="button" class="auth-forgot-link" id="auth-forgot-btn">Forgot password?</button>
+        </div>
         <input type="password" id="auth-password" placeholder="••••••••">
       </div>
+
+      <!-- Forgot Password / Reset Fields -->
+      <div class="auth-reset-notice" id="auth-reset-notice" style="display: none;"></div>
+      <div class="input-group" id="auth-reset-code-group" style="display: none;">
+        <label for="auth-reset-code">Verification Code</label>
+        <input type="text" id="auth-reset-code" placeholder="Enter 6-digit code" maxlength="6" inputmode="numeric">
+      </div>
+      <div class="input-group" id="auth-new-password-group" style="display: none;">
+        <label for="auth-new-password">New Password</label>
+        <input type="password" id="auth-new-password" placeholder="Enter new password (min 6 chars)">
+      </div>
+      <div class="input-group" id="auth-confirm-password-group" style="display: none;">
+        <label for="auth-confirm-password">Confirm New Password</label>
+        <input type="password" id="auth-confirm-password" placeholder="Re-enter new password">
+      </div>
+
       <button type="button" class="auth-submit-btn" id="auth-submit-btn">Sign In</button>
       
       <div class="auth-switch">

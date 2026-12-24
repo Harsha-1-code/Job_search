@@ -45,16 +45,16 @@ CORS(app)
 # ---------------------------------------------------------------------------
 # Configuration — loaded from environment variables
 # ---------------------------------------------------------------------------
-GROQ_API_KEY = os.getenv("GROQ_API_KEY", "").strip()
+GROQ_API_KEY = os.getenv("GROQ_API_KEY", "").strip().strip('"').strip("'")
 GROQ_DEFAULT_MODELS = [
-    "llama-3.3-70b-versatile",
-    "llama-3.1-8b-instant",
-    "mixtral-8x7b-32768",
+    "openai/gpt-oss-120b",
+    "qwen/qwen3.8-27b",
+    "openai/gpt-oss-20b",
 ]
-GROQ_MODEL = os.getenv("GROQ_MODEL", GROQ_DEFAULT_MODELS[0]).strip() or GROQ_DEFAULT_MODELS[0]
+GROQ_MODEL = os.getenv("GROQ_MODEL", GROQ_DEFAULT_MODELS[0]).strip().strip('"').strip("'") or GROQ_DEFAULT_MODELS[0]
 
-MISTRAL_API_KEY = os.getenv("MISTRAL_API_KEY", "").strip()
-MISTRAL_MODEL = os.getenv("MISTRAL_MODEL", "mistral-small-latest").strip()
+MISTRAL_API_KEY = os.getenv("MISTRAL_API_KEY", "").strip().strip('"').strip("'")
+MISTRAL_MODEL = os.getenv("MISTRAL_MODEL", "mistral-small-latest").strip().strip('"').strip("'")
 
 HF_API_TOKEN = os.getenv("HF_API_TOKEN", "").strip()
 HF_DEFAULT_MISTRAL_MODELS = [
@@ -328,37 +328,63 @@ def chat_with_groq(
     temperature: float = 0.7,
     max_tokens: int = 1500,
 ) -> tuple[str, str]:
-    """Call Groq OpenAI-compatible Chat Completions API (generous free tier)."""
-    key = (api_key or GROQ_API_KEY).strip()
-    if not key:
+    """Call Groq OpenAI-compatible Chat Completions API (free tier)."""
+    browser_key = (api_key or "").strip().strip('"').strip("'")
+    server_key = (GROQ_API_KEY or "").strip().strip('"').strip("'")
+    keys_to_try = []
+    if browser_key:
+        keys_to_try.append(browser_key)
+    if server_key and server_key != browser_key:
+        keys_to_try.append(server_key)
+
+    if not keys_to_try:
         raise RuntimeError("GROQ_API_KEY not configured (get a free key at https://console.groq.com/keys)")
 
-    chosen_model = (model or GROQ_MODEL or GROQ_DEFAULT_MODELS[0]).strip()
-    # Guard against HF/Ollama model IDs being passed into Groq
-    if "/" in chosen_model or chosen_model in ("mistral", "llama3"):
-        chosen_model = GROQ_MODEL or GROQ_DEFAULT_MODELS[0]
+    requested = (model or "").strip()
+    candidates = []
+    if requested and requested in GROQ_DEFAULT_MODELS:
+        candidates.append(requested)
+    elif requested and not requested.startswith(("mistralai/", "dphn/", "Qwen/")) and requested not in ("mistral", "llama3", "llama-3.3-70b-versatile", "llama-3.1-8b-instant", "mixtral-8x7b-32768"):
+        candidates.append(requested)
+    for m in [GROQ_MODEL, *GROQ_DEFAULT_MODELS]:
+        if m and m not in candidates:
+            candidates.append(m)
 
     url = "https://api.groq.com/openai/v1/chat/completions"
-    headers = {
-        "Content-Type": "application/json",
-        "Authorization": f"Bearer {key}",
-    }
-    payload = {
-        "model": chosen_model,
-        "messages": messages,
-        "temperature": temperature,
-        "max_tokens": max_tokens,
-    }
-    resp = requests.post(url, json=payload, headers=headers, timeout=60)
-    if not resp.ok:
-        raise RuntimeError(f"Groq API {resp.status_code}: {resp.text[:300]}")
+    last_err = None
 
-    data = resp.json()
-    choices = data.get("choices") or []
-    text = choices[0].get("message", {}).get("content", "") if choices else ""
-    if not text:
-        raise RuntimeError("Groq API returned an empty response")
-    return text, chosen_model
+    for key in keys_to_try:
+        headers = {
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {key}",
+        }
+        for candidate_model in candidates:
+            payload = {
+                "model": candidate_model,
+                "messages": messages,
+                "temperature": temperature,
+                "max_tokens": max_tokens,
+            }
+            resp = requests.post(url, json=payload, headers=headers, timeout=60)
+            if resp.ok:
+                data = resp.json()
+                choices = data.get("choices") or []
+                text = choices[0].get("message", {}).get("content", "") if choices else ""
+                if text:
+                    return text, candidate_model
+                last_err = f"Groq API ({candidate_model}) returned an empty response"
+                continue
+
+            last_err = f"Groq API {resp.status_code}: {resp.text[:300]}"
+            # If the browser-provided key is invalid (401), retry using server's env key
+            if resp.status_code == 401:
+                break
+            # If this model is deprecated/unavailable, try the next active Groq model
+            if resp.status_code in (400, 404):
+                continue
+            break
+
+    raise RuntimeError(last_err or "Groq API request failed")
 
 
 # ===================================================================
@@ -375,6 +401,22 @@ PROVIDER_MAP = {
 DEFAULT_ORDER = ["groq", "mistral", "huggingface", "ollama"]
 
 
+def _model_belongs_to_provider(provider_name: str, model_name: str | None) -> bool:
+    """Prevent a model selected for one provider from leaking into fallback providers."""
+    if not model_name:
+        return False
+    m = model_name.strip()
+    if provider_name == "groq":
+        return m in GROQ_DEFAULT_MODELS or m == GROQ_MODEL or m.startswith(("openai/gpt-oss", "qwen/qwen3"))
+    if provider_name == "mistral":
+        return m.startswith(("mistral-", "open-mistral-", "codestral-", "ministral-"))
+    if provider_name == "huggingface":
+        return m in HF_DEFAULT_MISTRAL_MODELS or m == HF_MODEL or m.startswith(("mistralai/", "dphn/", "Qwen/"))
+    if provider_name == "ollama":
+        return "/" not in m and not m.startswith(("mistral-", "open-mistral-", "llama-3."))
+    return False
+
+
 def chat_complete(
     messages: list[dict],
     preferred_provider: str | None = None,
@@ -385,7 +427,7 @@ def chat_complete(
     allow_fallback: bool = True,
 ) -> dict:
     """
-    Execute a multi-turn LLM chat completion across Mistral, HuggingFace (Mistral), and Ollama.
+    Execute a multi-turn LLM chat completion across Groq, Mistral, HuggingFace (Mistral), and Ollama.
     """
     api_keys = api_keys or {}
     errors = {}
@@ -399,7 +441,13 @@ def chat_complete(
 
     for idx, name in enumerate(order):
         fn = PROVIDER_MAP[name]
-        req_model = model if (idx == 0 or not preferred_provider) else None
+        # Only pass `model` when it belongs to this provider (never leak Groq model IDs into Mistral/Ollama!)
+        if preferred_provider and idx == 0:
+            req_model = model
+        elif _model_belongs_to_provider(name, model):
+            req_model = model
+        else:
+            req_model = None
         req_key = api_keys.get(name) or None
 
         # Skip API providers quickly if no key is available unless explicitly selected

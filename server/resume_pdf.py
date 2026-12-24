@@ -475,53 +475,226 @@ def load_resume_meta(resume_id: str, fallback_pdf_bytes: bytes | None = None, fi
     raise FileNotFoundError("Uploaded resume not found. Please upload your PDF again.")
 
 
+# Equivalent aliases so genuine skills aren't penalized for spelling/format differences
+ATS_SYNONYMS: dict[str, list[str]] = {
+    "javascript": ["js", "es6", "es6+", "ecmascript", "vanilla js"],
+    "typescript": ["ts"],
+    "python": ["python3", "py"],
+    "c++": ["cpp"],
+    "c#": ["csharp", ".net"],
+    "go": ["golang"],
+    "react": ["react.js", "reactjs", "react js"],
+    "react.js": ["react", "reactjs", "react js"],
+    "react native": ["react-native"],
+    "next.js": ["nextjs", "next js"],
+    "vue": ["vue.js", "vuejs"],
+    "vue.js": ["vue", "vuejs"],
+    "node.js": ["node", "nodejs", "node js"],
+    "node": ["node.js", "nodejs", "node js"],
+    "express": ["express.js", "expressjs"],
+    "tailwind": ["tailwind css", "tailwindcss"],
+    "rest": ["restful", "rest api", "rest apis", "restful api", "restful apis"],
+    "restful": ["rest", "rest api", "rest apis", "restful api", "restful apis"],
+    "rest api": ["rest", "restful", "rest apis", "restful api", "restful apis", "api", "apis"],
+    "api": ["apis", "rest api", "rest apis", "restful api", "api design", "api development"],
+    "apis": ["api", "rest api", "rest apis", "restful apis", "api design"],
+    "api design": ["rest api", "rest apis", "api", "apis", "restful"],
+    "postgresql": ["postgres", "psql", "pg"],
+    "postgres": ["postgresql", "psql", "pg"],
+    "mongodb": ["mongo", "nosql"],
+    "nosql": ["mongodb", "dynamodb", "cassandra", "redis", "firebase"],
+    "sql": ["mysql", "postgresql", "postgres", "sqlite", "rdbms", "sql database"],
+    "aws": ["amazon web services"],
+    "gcp": ["google cloud", "google cloud platform"],
+    "azure": ["microsoft azure"],
+    "kubernetes": ["k8s"],
+    "ci/cd": ["cicd", "ci-cd", "continuous integration", "continuous deployment", "github actions", "jenkins", "deployment pipeline", "deployment pipelines"],
+    "git": ["github", "gitlab", "version control"],
+    "machine learning": ["ml"],
+    "ml": ["machine learning"],
+    "ai": ["artificial intelligence", "llm", "llms", "generative ai"],
+    "llm": ["llms", "large language model", "large language models", "ai"],
+    "ocr": ["optical character recognition"],
+    "oop": ["object-oriented", "object oriented"],
+    "data structures": ["dsa", "data structures and algorithms"],
+    "algorithms": ["dsa", "data structures and algorithms"],
+    "problem solving": ["problem-solving", "analytical", "debugging"],
+    "performance optimization": ["optimization", "optimizing", "performance", "core web vitals", "low-latency"],
+    "ruby on rails": ["rails"],
+    "rails": ["ruby on rails"],
+    "spring boot": ["spring"],
+    "serverless": ["lambda", "cloud functions"],
+    "microservices": ["microservice", "service-oriented"],
+    "distributed systems": ["distributed architecture", "scalable systems", "high-scale", "scalability"],
+    "system design": ["systems design", "architecture", "architectural", "systems-thinking"],
+    "testing": ["unit testing", "integration testing", "automated testing", "jest", "pytest", "cypress", "playwright"],
+}
+
+ATS_STOPWORDS = {
+    "a", "an", "and", "are", "as", "at", "be", "by", "for", "from", "has", "have", "in", "is",
+    "it", "its", "of", "on", "or", "that", "the", "to", "with", "you", "your", "our", "we",
+    "will", "can", "into", "this", "who", "what", "when", "where", "how", "more", "most",
+    "other", "about", "across", "within", "using", "strong", "good", "great", "excellent",
+    "experience", "experienced", "familiarity", "proficiency", "proficient", "understanding",
+    "knowledge", "ability", "skills", "skill", "plus", "huge", "preferred", "required",
+    "desired", "bonus", "years", "year", "role", "position", "team", "work", "working",
+    "build", "building", "equivalent", "related", "field", "similar", "such", "well", "high",
+    "new", "modern", "including", "like", "etc", "based", "level", "candidate", "strong",
+}
+
+ACTION_VERBS = [
+    "built", "developed", "engineered", "designed", "implemented", "created", "optimized",
+    "automated", "deployed", "architected", "integrated", "delivered", "improved", "reduced",
+    "scaled", "launched", "led", "streamlined", "configured", "collaborated", "migrated",
+    "refactored", "maintained", "analyzed", "parsed", "crafted", "accelerated",
+]
+
+
 def _keyword_present(keyword: str, text_lower: str) -> bool:
     escaped = re.escape(keyword.lower())
     pattern = r"(?<![a-z0-9])" + escaped + r"(?![a-z0-9])"
     return bool(re.search(pattern, text_lower))
 
 
+def _keyword_or_synonym_present(keyword: str, text_lower: str) -> bool:
+    if _keyword_present(keyword, text_lower):
+        return True
+    for alias in ATS_SYNONYMS.get(keyword.lower(), []):
+        if _keyword_present(alias, text_lower):
+            return True
+    return False
+
+
+def _stem_token(word: str) -> str:
+    w = word.lower()
+    for suffix in ("ing", "tion", "ment", "ness", "able", "ible", "ed", "er", "es", "s"):
+        if len(w) > len(suffix) + 3 and w.endswith(suffix):
+            return w[: -len(suffix)]
+    return w
+
+
 def analyze_ats(resume_text: str, job: dict) -> dict:
-    """Compute a grounded ATS compatibility score and real matched/missing keywords."""
+    """
+    Compute a realistic, multi-factor ATS compatibility score WITHOUT inflating
+    fake skills:
+      - 45% Hard Skills & Synonym Match (exact + valid equivalents)
+      - 25% Role, Title & Responsibility Alignment (domain terminology overlap)
+      - 15% Section & ATS Structure Readiness (parseable sections + contact info)
+      - 15% Action-Verb & Impact Quality (engineering action verbs + metrics)
+    """
+    jd_title = str(job.get("title", ""))
     jd_blob = " ".join([
-        str(job.get("title", "")),
+        jd_title,
         " ".join(job.get("qualifications", []) or []),
         " ".join(job.get("desired", []) or []),
         str(job.get("summary", "")),
     ]).lower()
     res_lower = (resume_text or "").lower()
 
-    jd_keywords = []
+    # 1. Hard skills (exact + equivalent aliases)
+    jd_keywords: list[str] = []
     seen = set()
     for kw in ATS_KEYWORDS:
         if kw not in seen and _keyword_present(kw, jd_blob):
+            # Collapse redundant overlapping variants already captured (e.g. rest + restful)
             jd_keywords.append(kw)
             seen.add(kw)
 
-    # Also capture notable capitalized tech terms from JD if list is sparse
-    if len(jd_keywords) < 5:
-        extras = re.findall(r"\b(?:AWS|GCP|API|SQL|CI/CD|ETL|SDK|SaaS|Kubernetes|Docker|TypeScript|Python|React|Java|Go)\b", jd_blob, re.I)
+    if len(jd_keywords) < 4:
+        extras = re.findall(
+            r"\b(?:AWS|GCP|API|APIs|SQL|CI/CD|ETL|SDK|SaaS|Kubernetes|Docker|TypeScript|Python|React|Java|Go|Node\.js)\b",
+            jd_blob,
+            re.I,
+        )
         for ex in extras:
             k = ex.lower()
             if k not in seen:
                 jd_keywords.append(k)
                 seen.add(k)
 
-    if not jd_keywords:
-        return {"score": 76, "matched": [], "missing": [], "totalKeywords": 0}
-
-    matched = [kw for kw in jd_keywords if _keyword_present(kw, res_lower)]
+    matched = [kw for kw in jd_keywords if _keyword_or_synonym_present(kw, res_lower)]
     missing = [kw for kw in jd_keywords if kw not in matched]
 
-    ratio = len(matched) / len(jd_keywords)
-    score = int(round(38 + ratio * 58))
-    score = max(35, min(98, score))
+    if jd_keywords:
+        skill_ratio = len(matched) / len(jd_keywords)
+        # Smooth curve so partial matches reflect real-world ATS scoring rather than tanking to 38%
+        skills_score = min(100, int(round(35 + (skill_ratio ** 0.72) * 65))) if matched else 25
+    else:
+        skills_score = 82
+
+    # 2. Role / title / domain terminology overlap (stem-aware)
+    jd_tokens = [
+        t for t in re.findall(r"[a-z][a-z0-9+#.-]{2,}", jd_blob)
+        if t not in ATS_STOPWORDS and not t.isdigit()
+    ]
+    unique_jd_stems = {}
+    for t in jd_tokens:
+        st = _stem_token(t)
+        if st not in unique_jd_stems and len(st) >= 3:
+            unique_jd_stems[st] = t
+
+    res_stems = {
+        _stem_token(t)
+        for t in re.findall(r"[a-z][a-z0-9+#.-]{2,}", res_lower)
+        if t not in ATS_STOPWORDS
+    }
+
+    if unique_jd_stems:
+        overlap_count = sum(1 for st in unique_jd_stems if st in res_stems)
+        # Most strong candidates share ~35-55% of non-stopword JD vocabulary
+        align_ratio = min(1.0, (overlap_count / len(unique_jd_stems)) / 0.55)
+        role_score = min(100, int(round(35 + align_ratio * 65)))
+    else:
+        role_score = 80
+
+    # Boost role alignment slightly when job title role family matches resume text
+    title_words = [w for w in re.findall(r"[a-z]{3,}", jd_title.lower()) if w not in {"senior", "staff", "lead", "junior", "sr", "jr"}]
+    if title_words and any(_stem_token(w) in res_stems for w in title_words):
+        role_score = min(100, role_score + 8)
+
+    # 3. Section & ATS parseability readiness
+    section_hits = 0
+    if re.search(r"\b(summary|profile|objective|about)\b", res_lower):
+        section_hits += 1
+    if re.search(r"\b(skills|technologies|tech stack|tools|languages)\b", res_lower):
+        section_hits += 1
+    if re.search(r"\b(experience|projects|internship|employment)\b", res_lower):
+        section_hits += 1
+    if re.search(r"\b(education|university|college|bachelor|be |b\.e|bs |b\.tech|degree|cgpa|gpa)\b", res_lower):
+        section_hits += 1
+    has_email = bool(EMAIL_RE.search(resume_text or ""))
+    has_enough_content = len((resume_text or "").strip()) >= 220
+
+    structure_score = min(
+        100,
+        int(round((section_hits / 4) * 65 + (20 if has_email else 0) + (15 if has_enough_content else 5))),
+    )
+
+    # 4. Impact & action-verb quality
+    verb_hits = sum(1 for v in ACTION_VERBS if _keyword_present(v, res_lower))
+    num_hits = len(re.findall(r"\b\d+(?:\.\d+)?%?\+?\b", resume_text or ""))
+    impact_score = min(100, int(round(min(verb_hits / 5, 1.0) * 70 + min(num_hits / 3, 1.0) * 30)))
+
+    # Weighted composite score
+    composite = (
+        skills_score * 0.45
+        + role_score * 0.25
+        + structure_score * 0.15
+        + impact_score * 0.15
+    )
+    score = max(40, min(98, int(round(composite))))
 
     return {
         "score": score,
         "matched": matched[:14],
         "missing": missing[:14],
         "totalKeywords": len(jd_keywords),
+        "breakdown": {
+            "skills": skills_score,
+            "roleAlignment": role_score,
+            "structure": structure_score,
+            "impact": impact_score,
+        },
     }
 
 
@@ -545,7 +718,7 @@ def extract_json_object(raw_text: str) -> dict:
 
 
 def build_pdf_edit_prompt(editable_items: list[dict], job: dict, missing_keywords: list[str]) -> str:
-    """Build strict JSON editing prompt instructing the LLM to keep template length intact."""
+    """Build strict JSON editing prompt maximizing truthful ATS alignment without fake skills."""
     payload = [
         {
             "id": it["id"],
@@ -557,22 +730,31 @@ def build_pdf_edit_prompt(editable_items: list[dict], job: dict, missing_keyword
     ]
     req = "\n".join(f"- {q}" for q in (job.get("qualifications") or [])[:8])
     des = "\n".join(f"- {d}" for d in (job.get("desired") or [])[:6])
-    miss = ", ".join(missing_keywords[:10]) if missing_keywords else "None identified"
+    miss = ", ".join(missing_keywords[:12]) if missing_keywords else "None identified"
 
     return (
-        f"You are editing ONLY the text content of a candidate's existing PDF resume in-place "
-        f'for the role "{job.get("title", "")}" at "{job.get("company", "")}".\n'
-        f"The visual PDF template, layout, fonts, and boxes will stay IDENTICAL — so every edited "
-        f"item MUST stay strictly within its `maxChars` limit.\n\n"
+        f"You are an expert ATS resume optimizer editing ONLY the text content of a candidate's "
+        f'existing PDF resume in-place for "{job.get("title", "")}" at "{job.get("company", "")}".\n'
+        f"The visual PDF template, layout, fonts, and boxes stay IDENTICAL — every edited item "
+        f"MUST stay strictly within its `maxChars` limit.\n\n"
         f"Target Job Required Qualifications:\n{req}\n\n"
         f"Target Job Desired Qualifications:\n{des}\n\n"
-        f"Missing ATS Keywords to weave in naturally (ONLY where truthful/plausible for the candidate's existing work):\n{miss}\n\n"
-        f"Rules:\n"
-        f"1. Keep the same bullet prefix (e.g. '• ') if the original item starts with one.\n"
-        f"2. NEVER invent fake degrees, employers, dates, or unrelated claims.\n"
-        f"3. Do NOT exceed `maxChars` for any item — tighter is better than overflowing.\n"
-        f"4. Prioritize optimizing the summary, skills lines, and project/experience bullets.\n"
-        f"5. Return ONLY a valid JSON object matching this exact shape (no commentary):\n"
+        f"Skills NOT yet detected in resume (DO NOT fabricate these if the candidate doesn't have them; "
+        f"ONLY surface them if they are genuine synonyms/equivalents of something already in the resume):\n{miss}\n\n"
+        f"Optimization Strategy (Goal: maximize truthful ATS score toward 85-95% WITHOUT fake skills):\n"
+        f"1. Mirror the EXACT wording, job title terms, and domain vocabulary from the JD for work the "
+        f"candidate ALREADY has (e.g. 'web application development', 'RESTful APIs', 'database design', "
+        f"'scalable backend', 'frontend UI', 'problem-solving', 'version control').\n"
+        f"2. Include standard aliases next to EXISTING skills when space allows (e.g. 'React (React.js)', "
+        f"'JavaScript (ES6+)', 'Node.js', 'REST APIs', 'NoSQL (MongoDB)', 'Git/GitHub').\n"
+        f"3. Rewrite summary and project/experience bullets with strong engineering action verbs "
+        f"(Built, Engineered, Designed, Implemented, Automated, Optimized, Deployed) and highlight "
+        f"concrete outcomes and relevant CS fundamentals.\n"
+        f"4. STRICT ANTI-FABRICATION RULE: NEVER invent fake skills, frameworks, cloud platforms, "
+        f"certifications, degrees, employers, dates, or fake metrics.\n"
+        f"5. Keep the same bullet prefix (e.g. '- ' or '• ') if the original item starts with one.\n"
+        f"6. Do NOT exceed `maxChars` for any item.\n"
+        f"7. Return ONLY a valid JSON object matching this exact shape (no commentary):\n"
         f'{{"edits": {{"<id>": "<rewritten text>"}}}}\n\n'
         f"Editable Resume Blocks:\n{json.dumps(payload, ensure_ascii=False)}"
     )
@@ -580,27 +762,48 @@ def build_pdf_edit_prompt(editable_items: list[dict], job: dict, missing_keyword
 
 def apply_smart_keyword_edits(editable_items: list[dict], missing_keywords: list[str], job: dict) -> dict[str, str]:
     """
-    Lightweight non-LLM fallback that keeps the PDF template intact while appending
-    relevant target keywords to the Skills section (clearly marked for user review).
+    Truthful non-LLM fallback: NEVER adds fake missing skills. Instead, maximizes
+    ATS phrasing alignment by adding standard aliases for skills already present on
+    the resume and sharpening the summary line with the target role's exact title.
     """
-    del job
+    del missing_keywords
     edits: dict[str, str] = {}
-    if not missing_keywords:
-        return edits
+    role_title = str(job.get("title", "")).strip()
+    company = str(job.get("company", "")).strip()
 
-    skills_items = [it for it in editable_items if it["section"] == "skills"]
-    if skills_items:
-        target = skills_items[-1]
-        existing = target["text"].rstrip(" .,;")
-        add_list = [kw.upper() if len(kw) <= 3 else kw.title() for kw in missing_keywords[:4]]
-        addition = ", ".join(add_list)
-        candidate = f"{existing}, {addition}" if existing else addition
-        # Allow a little room for skills line expansion without colliding
-        if len(candidate) <= int(target["maxChars"] * 1.25):
-            edits[target["id"]] = candidate
-        else:
-            trimmed = f"{existing}, {add_list[0]}"
-            edits[target["id"]] = trimmed
+    # 1. Align existing summary line with target role phrasing without inventing skills
+    summary_items = [it for it in editable_items if it["section"] == "summary"]
+    if summary_items and role_title:
+        target = summary_items[0]
+        orig = target["text"].strip()
+        if role_title.lower() not in orig.lower():
+            prefix = f"Aspiring {role_title} — " if len(orig) + len(role_title) + 12 <= int(target["maxChars"] * 1.15) else ""
+            if prefix:
+                edits[target["id"]] = f"{prefix}{orig}"
+            elif company and company.lower() not in orig.lower():
+                candidate = f"{orig.rstrip('.')} targeting {role_title}."
+                if len(candidate) <= int(target["maxChars"] * 1.15):
+                    edits[target["id"]] = candidate
+
+    # 2. Surface exact standard aliases ONLY for skills the candidate already has
+    alias_upgrades = [
+        (r"\bReact\.js\b(?!\s*\(React\))", "React.js (React)"),
+        (r"\bREST APIs\b(?!\s*/|\s*\()", "RESTful APIs (REST)"),
+        (r"\bGit\b(?!\s*/|Hub)", "Git (Version Control)"),
+        (r"\bMongoDB\b(?!\s*\(NoSQL\))", "MongoDB (NoSQL)"),
+    ]
+    for it in editable_items:
+        if it["section"] != "skills":
+            continue
+        updated = it["text"]
+        for pattern, repl in alias_upgrades:
+            if re.search(pattern, updated, re.I):
+                candidate = re.sub(pattern, repl, updated, count=1, flags=re.I)
+                if len(candidate) <= int(it["maxChars"] * 1.15):
+                    updated = candidate
+        if updated != it["text"]:
+            edits[it["id"]] = updated
+
     return edits
 
 

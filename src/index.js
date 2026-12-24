@@ -392,35 +392,84 @@ document.addEventListener("DOMContentLoaded", () => {
   restoreUploadedResume();
 });
 
-let isSignUpMode = false;
+let authMode = 'signin'; // 'signin' | 'signup' | 'forgot-email' | 'forgot-reset'
+let pendingResetEmail = '';
+let pendingResetCode = '';
 let registeredUsers = JSON.parse(localStorage.getItem('teak_users')) || [
   { name: "Harsha Vardhan", email: "harsh.v9019@gmail.com", password: "password" }
 ];
 
-function toggleAuthMode() {
+function setAuthMode(mode) {
+  authMode = mode;
   const usernameGroup = document.getElementById("username-group");
+  const emailGroup = document.getElementById("auth-email-group");
+  const passwordGroup = document.getElementById("auth-password-group");
+  const forgotBtn = document.getElementById("auth-forgot-btn");
+  const resetNotice = document.getElementById("auth-reset-notice");
+  const resetCodeGroup = document.getElementById("auth-reset-code-group");
+  const newPassGroup = document.getElementById("auth-new-password-group");
+  const confirmPassGroup = document.getElementById("auth-confirm-password-group");
   const titleText = document.getElementById("auth-title-text");
   const subtitleText = document.getElementById("auth-subtitle-text");
   const submitBtn = document.getElementById("auth-submit-btn");
   const toggleBtn = document.getElementById("auth-toggle-btn");
   const switchText = document.getElementById("auth-switch-text");
 
-  isSignUpMode = !isSignUpMode;
+  // Reset optional groups
+  usernameGroup.style.display = "none";
+  emailGroup.style.display = "flex";
+  passwordGroup.style.display = "none";
+  forgotBtn.style.display = "none";
+  resetNotice.style.display = "none";
+  resetCodeGroup.style.display = "none";
+  newPassGroup.style.display = "none";
+  confirmPassGroup.style.display = "none";
 
-  if (isSignUpMode) {
+  if (mode === 'signup') {
     usernameGroup.style.display = "flex";
+    passwordGroup.style.display = "flex";
     titleText.innerText = "Create an account";
     subtitleText.innerText = "Start automating your job applications";
     submitBtn.innerText = "Sign Up";
-    toggleBtn.innerText = "Sign In";
     switchText.innerText = "Already have an account?";
+    toggleBtn.innerText = "Sign In";
+  } else if (mode === 'forgot-email') {
+    pendingResetEmail = '';
+    pendingResetCode = '';
+    titleText.innerText = "Reset password";
+    subtitleText.innerText = "Enter your registered email to receive a reset code";
+    submitBtn.innerText = "Send Reset Code";
+    switchText.innerText = "Remember your password?";
+    toggleBtn.innerText = "Back to Sign In";
+  } else if (mode === 'forgot-reset') {
+    emailGroup.style.display = "none";
+    resetNotice.style.display = "block";
+    resetNotice.innerText = `Reset code for ${pendingResetEmail}: ${pendingResetCode} (local demo mode — enter it below to set a new password)`;
+    resetCodeGroup.style.display = "flex";
+    newPassGroup.style.display = "flex";
+    confirmPassGroup.style.display = "flex";
+    titleText.innerText = "Set new password";
+    subtitleText.innerText = "Verify your code and choose a new password";
+    submitBtn.innerText = "Update Password";
+    switchText.innerText = "Cancel reset?";
+    toggleBtn.innerText = "Back to Sign In";
   } else {
-    usernameGroup.style.display = "none";
+    // signin
+    passwordGroup.style.display = "flex";
+    forgotBtn.style.display = "inline";
     titleText.innerText = "Welcome back";
     subtitleText.innerText = "Log in to your automated AI dashboard";
     submitBtn.innerText = "Sign In";
-    toggleBtn.innerText = "Create an account";
     switchText.innerText = "New to Teak?";
+    toggleBtn.innerText = "Create an account";
+  }
+}
+
+function toggleAuthMode() {
+  if (authMode === 'signin') {
+    setAuthMode('signup');
+  } else {
+    setAuthMode('signin');
   }
 }
 
@@ -429,13 +478,73 @@ function handleAuthSubmit() {
   const passwordInput = document.getElementById("auth-password").value.trim();
   const nameInput = document.getElementById("auth-username").value.trim() || "Harsha Vardhan";
 
+  if (authMode === 'forgot-email') {
+    if (!emailInput) {
+      showNotification("Please enter your registered email address.");
+      return;
+    }
+    const existing = registeredUsers.find(u => u.email.toLowerCase() === emailInput);
+    if (!existing) {
+      showNotification("No account found with that email address.");
+      return;
+    }
+    pendingResetEmail = existing.email;
+    pendingResetCode = String(Math.floor(100000 + Math.random() * 900000));
+    document.getElementById("auth-reset-code").value = "";
+    document.getElementById("auth-new-password").value = "";
+    document.getElementById("auth-confirm-password").value = "";
+    setAuthMode('forgot-reset');
+    showNotification(`Reset code generated: ${pendingResetCode}`);
+    return;
+  }
+
+  if (authMode === 'forgot-reset') {
+    const codeInput = document.getElementById("auth-reset-code").value.trim();
+    const newPass = document.getElementById("auth-new-password").value.trim();
+    const confirmPass = document.getElementById("auth-confirm-password").value.trim();
+
+    if (!codeInput || !newPass || !confirmPass) {
+      showNotification("Please fill in the verification code and new password.");
+      return;
+    }
+    if (codeInput !== pendingResetCode) {
+      showNotification("Invalid verification code. Please check and try again.");
+      return;
+    }
+    if (newPass.length < 6) {
+      showNotification("New password must be at least 6 characters.");
+      return;
+    }
+    if (newPass !== confirmPass) {
+      showNotification("Passwords do not match.");
+      return;
+    }
+
+    const userIdx = registeredUsers.findIndex(u => u.email.toLowerCase() === pendingResetEmail.toLowerCase());
+    if (userIdx === -1) {
+      showNotification("Account not found. Please try again.");
+      setAuthMode('forgot-email');
+      return;
+    }
+    registeredUsers[userIdx].password = newPass;
+    localStorage.setItem('teak_users', JSON.stringify(registeredUsers));
+
+    document.getElementById("auth-email").value = pendingResetEmail;
+    document.getElementById("auth-password").value = "";
+    pendingResetEmail = '';
+    pendingResetCode = '';
+    setAuthMode('signin');
+    showNotification("Password updated! Please sign in with your new password.");
+    return;
+  }
+
   if (!emailInput || !passwordInput) {
     showNotification("Please fill in all credentials!");
     return;
   }
 
-  if (isSignUpMode) {
-    if (registeredUsers.some(u => u.email === emailInput)) {
+  if (authMode === 'signup') {
+    if (registeredUsers.some(u => u.email.toLowerCase() === emailInput)) {
       showNotification("Account with this email already exists!");
       return;
     }
@@ -447,7 +556,7 @@ function handleAuthSubmit() {
     loginUser(newUser);
     showNotification("Account created successfully! 🌱");
   } else {
-    const user = registeredUsers.find(u => u.email === emailInput);
+    const user = registeredUsers.find(u => u.email.toLowerCase() === emailInput);
     if (!user || user.password !== passwordInput) {
       showNotification("Invalid email or password!");
       return;
@@ -480,7 +589,7 @@ function handleSignOut() {
   document.getElementById("auth-email").value = "";
   document.getElementById("auth-password").value = "";
   document.getElementById("auth-username").value = "";
-  if (isSignUpMode) toggleAuthMode();
+  setAuthMode('signin');
 
   showNotification("Signed out successfully.");
 }
@@ -1229,9 +1338,25 @@ function renderAtsResults(ats, beforeScore = null) {
       const sign = diff > 0 ? '+' : '';
       deltaEl.innerText = `Before: ${beforeScore}% → After: ${score}% (${sign}${diff}% ATS match)`;
     } else if (ats?.totalKeywords > 0) {
-      deltaEl.innerText = `${(ats.matched || []).length}/${ats.totalKeywords} target keywords matched`;
+      deltaEl.innerText = `${(ats.matched || []).length}/${ats.totalKeywords} target skills matched (no fake skills added)`;
     } else {
       deltaEl.innerText = 'Calculated relative to job credentials';
+    }
+  }
+
+  const breakdownEl = document.getElementById('ats-breakdown-row');
+  if (breakdownEl) {
+    const b = ats?.breakdown;
+    if (b) {
+      breakdownEl.style.display = 'flex';
+      breakdownEl.innerHTML = [
+        `Skills ${b.skills}%`,
+        `Role Fit ${b.roleAlignment}%`,
+        `Structure ${b.structure}%`,
+        `Impact ${b.impact}%`,
+      ].map(label => `<span class="ats-breakdown-pill">${escapeHTML(label)}</span>`).join('');
+    } else {
+      breakdownEl.style.display = 'none';
     }
   }
 
@@ -1535,7 +1660,7 @@ function populateModelOptions(health) {
   const options = [];
 
   if (provider === 'groq') {
-    const list = models.groq_presets || ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant', 'mixtral-8x7b-32768'];
+    const list = models.groq_presets || ['openai/gpt-oss-120b', 'qwen/qwen3.8-27b', 'openai/gpt-oss-20b'];
     list.forEach(name => options.push({ value: name, label: `Groq: ${name}` }));
   } else if (provider === 'ollama') {
     const installed = models.ollama_installed || [];
@@ -1553,7 +1678,7 @@ function populateModelOptions(health) {
     list.forEach(name => options.push({ value: name, label: name.split('/').pop() }));
   } else {
     // Auto mode: surface Groq + Mistral + Ollama choices
-    (models.groq_presets || ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant', 'mixtral-8x7b-32768']).forEach(name => {
+    (models.groq_presets || ['openai/gpt-oss-120b', 'qwen/qwen3.8-27b', 'openai/gpt-oss-20b']).forEach(name => {
       options.push({ value: name, label: `Groq: ${name}` });
     });
     (models.huggingface_presets || ['mistralai/NemoChonk-Nano-95B-A7B-Preview']).forEach(name => {
@@ -2307,6 +2432,10 @@ function setupEventListeners() {
   document.getElementById("auth-toggle-btn").addEventListener("click", (e) => {
     e.preventDefault();
     toggleAuthMode();
+  });
+  document.getElementById("auth-forgot-btn").addEventListener("click", (e) => {
+    e.preventDefault();
+    setAuthMode('forgot-email');
   });
   document.getElementById("nav-logout").addEventListener("click", handleSignOut);
 }
