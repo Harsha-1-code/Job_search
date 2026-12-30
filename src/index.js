@@ -327,6 +327,8 @@ let isDragging = false;
 let startX = 0;
 let currentX = 0;
 
+const MAX_SKIPPED_JOBS = 15;
+
 // Kanban state loaded from localStorage or seeded
 let pipeline = JSON.parse(localStorage.getItem('teak_pipeline')) || {
   saved: [SEED_JOBS[1]],
@@ -334,6 +336,9 @@ let pipeline = JSON.parse(localStorage.getItem('teak_pipeline')) || {
   interviewing: [],
   offer: []
 };
+
+// Skipped jobs list (capped at MAX_SKIPPED_JOBS most recent)
+let skippedJobs = (JSON.parse(localStorage.getItem('teak_skipped_jobs') || '[]') || []).slice(0, MAX_SKIPPED_JOBS);
 
 // Base Resume Text
 let BASE_RESUME = localStorage.getItem('teak_base_resume') || `HARSHA VARDHAN
@@ -381,6 +386,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderJobCard();
   setupDragSwipe();
   renderKanban();
+  renderSkippedJobs();
   renderOutreach();
   renderEmails();
   setupEventListeners();
@@ -817,7 +823,8 @@ function performSwipe(direction) {
   if (direction === 'pass') {
     card.style.transform = "translateX(-200px) rotate(-15deg)";
     card.style.opacity = "0";
-    showNotification("Job passed 👎");
+    addSkippedJob(currentJob);
+    showNotification(`Job skipped (${skippedJobs.length}/${MAX_SKIPPED_JOBS})`);
   } else if (direction === 'apply') {
     card.style.transform = "translateX(200px) rotate(15deg)";
     card.style.opacity = "0";
@@ -862,6 +869,108 @@ function savePipeline() {
   renderKanban();
 }
 
+function saveSkippedJobs() {
+  skippedJobs = skippedJobs.slice(0, MAX_SKIPPED_JOBS);
+  localStorage.setItem('teak_skipped_jobs', JSON.stringify(skippedJobs));
+  renderSkippedJobs();
+}
+
+function addSkippedJob(job) {
+  if (!job) return;
+  const key = job.url || job.id;
+  skippedJobs = skippedJobs.filter(j => (j.url || j.id) !== key);
+  skippedJobs.unshift({ ...job, skippedAt: new Date().toISOString() });
+  if (skippedJobs.length > MAX_SKIPPED_JOBS) {
+    skippedJobs = skippedJobs.slice(0, MAX_SKIPPED_JOBS);
+  }
+  saveSkippedJobs();
+}
+
+function removeJobFromPipeline(lane, jobId) {
+  const list = pipeline[lane];
+  if (!Array.isArray(list)) return;
+  const idx = list.findIndex(j => String(j.id) === String(jobId));
+  if (idx === -1) return;
+  const [removed] = list.splice(idx, 1);
+  savePipeline();
+  showNotification(`Removed "${removed.title}" from ${lane.toUpperCase()}`);
+}
+
+function restoreSkippedJob(jobId) {
+  const idx = skippedJobs.findIndex(j => String(j.id) === String(jobId));
+  if (idx === -1) return;
+  const [job] = skippedJobs.splice(idx, 1);
+  if (!pipeline.saved.some(j => String(j.id) === String(job.id))) {
+    pipeline.saved.push(job);
+    savePipeline();
+  }
+  saveSkippedJobs();
+  showNotification(`Restored "${job.title}" to Saved Deck!`);
+}
+
+function removeSkippedJob(jobId) {
+  const idx = skippedJobs.findIndex(j => String(j.id) === String(jobId));
+  if (idx === -1) return;
+  const [removed] = skippedJobs.splice(idx, 1);
+  saveSkippedJobs();
+  showNotification(`Deleted "${removed.title}" from skipped jobs`);
+}
+
+function renderSkippedJobs() {
+  const grid = document.getElementById('skipped-jobs-grid');
+  const badge = document.getElementById('badge-skipped');
+  const clearBtn = document.getElementById('btn-clear-skipped');
+  if (!grid || !badge) return;
+
+  badge.innerText = `${skippedJobs.length} / ${MAX_SKIPPED_JOBS}`;
+  if (clearBtn) clearBtn.style.display = skippedJobs.length > 0 ? 'inline-flex' : 'none';
+  grid.innerHTML = '';
+
+  if (skippedJobs.length === 0) {
+    grid.innerHTML = `<div class="skipped-empty">No skipped jobs yet. Jobs you pass on in the deck will appear here (max ${MAX_SKIPPED_JOBS}).</div>`;
+    return;
+  }
+
+  skippedJobs.forEach(job => {
+    const card = document.createElement('div');
+    card.className = 'kanban-card skipped-card';
+
+    const atsName = (job.ats || 'ats').toLowerCase();
+    const applyLabel = atsName === 'greenhouse'
+      ? 'Apply on Greenhouse ↗'
+      : atsName === 'lever'
+        ? 'Apply on Lever ↗'
+        : 'Apply Now ↗';
+    const applyHref = job.url || job.careersUrl || '#';
+
+    card.innerHTML = `
+      <div class="kanban-card-top-row">
+        <div class="kanban-card-title">${escapeHTML(job.title)}</div>
+        <button type="button" class="kanban-remove-btn" title="Delete from skipped list" aria-label="Remove job">×</button>
+      </div>
+      <div class="kanban-card-company">${escapeHTML(job.company)} • <span style="font-size: 11px; text-transform: uppercase;">${escapeHTML(atsName)}</span></div>
+      <div style="margin-top: 4px; margin-bottom: 8px;">
+        <a href="${escapeHTML(applyHref)}" target="_blank" rel="noopener noreferrer" style="font-size: 11.5px; color: var(--color-accent); text-decoration: none; font-weight: 500;">${applyLabel}</a>
+      </div>
+      <div class="kanban-card-footer">
+        <span style="font-size: 11px; color: var(--color-orange); font-weight:600;">${escapeHTML(job.matchScore)}% Match</span>
+        <button type="button" class="btn-utility restore-btn" style="padding: 3px 8px; font-size: 10.5px;">Restore</button>
+      </div>
+    `;
+
+    card.querySelector('.kanban-remove-btn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      removeSkippedJob(job.id);
+    });
+    card.querySelector('.restore-btn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      restoreSkippedJob(job.id);
+    });
+
+    grid.appendChild(card);
+  });
+}
+
 // Render dynamic Kanban pipeline and hook up drag-n-drop API
 function renderKanban() {
   const lanes = ['saved', 'applied', 'interviewing', 'offer'];
@@ -891,7 +1000,10 @@ function renderKanban() {
       const applyHref = job.url || job.careersUrl || '#';
 
       card.innerHTML = `
-        <div class="kanban-card-title">${escapeHTML(job.title)}</div>
+        <div class="kanban-card-top-row">
+          <div class="kanban-card-title">${escapeHTML(job.title)}</div>
+          <button type="button" class="kanban-remove-btn" title="Remove job from pipeline" aria-label="Remove job">×</button>
+        </div>
         <div class="kanban-card-company">${escapeHTML(job.company)} • <span style="font-size: 11px; text-transform: uppercase;">${escapeHTML(job.ats)}</span>${job.source && job.source.startsWith('live-') ? ' • <span style="color: var(--color-accent); font-size: 10px; font-weight: 700;">LIVE</span>' : ''}</div>
         <div style="margin-top: 4px; margin-bottom: 8px;">
           <a href="${escapeHTML(applyHref)}" target="_blank" rel="noopener noreferrer" style="font-size: 11.5px; color: var(--color-accent); text-decoration: none; font-weight: 500;">${applyLabel}</a>
@@ -901,6 +1013,11 @@ function renderKanban() {
           <button class="btn-utility tailor-btn" style="padding: 2px 6px; font-size:10.5px;">Tailor</button>
         </div>
       `;
+
+      card.querySelector('.kanban-remove-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        removeJobFromPipeline(lane, job.id);
+      });
 
       card.querySelector('.tailor-btn').addEventListener('click', () => {
         triggerDirectAITailor(job.id);
@@ -1746,7 +1863,14 @@ function renderMarkdownSafe(text) {
 
     if (inList) { htmlParts.push('</ul>'); inList = false; }
 
-    if (/^###\s+/.test(trimmed)) {
+    // Strip any dashed/horizontal divider lines so outputs stay clean with headings & subheadings
+    if (/^(?:[-_*─═=~]\s*){3,}$/.test(trimmed)) {
+      continue;
+    }
+
+    if (/^####\s+/.test(trimmed)) {
+      htmlParts.push(`<h5 class="chat-h5">${formatInlineMarkdown(trimmed.replace(/^####\s+/, ''))}</h5>`);
+    } else if (/^###\s+/.test(trimmed)) {
       htmlParts.push(`<h4 class="chat-h4">${formatInlineMarkdown(trimmed.replace(/^###\s+/, ''))}</h4>`);
     } else if (/^##\s+/.test(trimmed)) {
       htmlParts.push(`<h3 class="chat-h3">${formatInlineMarkdown(trimmed.replace(/^##\s+/, ''))}</h3>`);
@@ -2450,6 +2574,15 @@ function setupEventListeners() {
     setAuthMode('forgot-email');
   });
   document.getElementById("nav-logout").addEventListener("click", handleSignOut);
+
+  const clearSkippedBtn = document.getElementById("btn-clear-skipped");
+  if (clearSkippedBtn) {
+    clearSkippedBtn.addEventListener("click", () => {
+      skippedJobs = [];
+      saveSkippedJobs();
+      showNotification("Cleared all skipped jobs.");
+    });
+  }
 }
 
 function generateSimulatorOutreach(rec, txtArea) {
