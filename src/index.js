@@ -19,263 +19,13 @@ function escapeHTML(str) {
     .replace(/'/g, '&#39;');
 }
 
-// Initial Seed Jobs database
-// Each job includes a careersUrl pointing to the company's real careers page
-const SEED_JOBS = [
-  {
-    id: 1,
-    title: "Software Engineer Intern",
-    company: "Enterpret",
-    location: "Bengaluru, India",
-    ats: "greenhouse",
-    matchScore: 92,
-    type: "intern",
-    qualifications: [
-      "Pursuing a degree in Computer Science, Engineering, or related field from Tier 1 college",
-      "Familiarity with web application development frameworks and modern database architectures",
-      "Excellent communication skills and eagerness to pair-program with senior mentors"
-    ],
-    desired: [
-      "Experience with AWS and serverless architectures",
-      "Interest in backend systems and scalable infrastructure",
-      "Strong problem-solving and systems-thinking skills",
-      "Prior hackathon participation or active open-source contribution profile"
-    ],
-    url: "https://boards.greenhouse.io/enterpret",
-    careersUrl: "https://www.enterpret.com/careers"
-  },
-  {
-    id: 2,
-    title: "Full Stack Engineer",
-    company: "Figma",
-    location: "Remote, India",
-    ats: "greenhouse",
-    matchScore: 88,
-    type: "fulltime",
-    qualifications: [
-      "Strong experience with React, TypeScript, and high-performance Node.js services",
-      "Understanding of canvas architectures or WebGL is a huge plus",
-      "Strong product sense and ability to design complex interactive user journeys"
-    ],
-    desired: [
-      "Familiarity with collaborative multiplayer architectures (CRDTs / OT)",
-      "Excellent visual design craftsmanship and attention to detail",
-      "Experience optimizing client-side memory footprint and rendering speed"
-    ],
-    url: "https://boards.greenhouse.io/figma",
-    careersUrl: "https://www.figma.com/careers"
-  },
-  {
-    id: 3,
-    title: "Senior Frontend Developer",
-    company: "Vercel",
-    location: "Remote",
-    ats: "greenhouse",
-    matchScore: 95,
-    type: "fulltime",
-    qualifications: [
-      "Deep expertise in Next.js, React, and modern web deployment pipelines",
-      "Strong profile optimizing Core Web Vitals (LCP, FID, CLS)",
-      "5+ years of production experience scaling web applications"
-    ],
-    desired: [
-      "Experience writing Rust-based tooling (SWC, Turbopack) is an advantage",
-      "Exceptional communication skills for a globally distributed developer community",
-      "Passion for building Developer Tools and UI kits"
-    ],
-    url: "https://boards.greenhouse.io/vercel",
-    careersUrl: "https://vercel.com/careers"
-  },
-  {
-    id: 4,
-    title: "Security Analyst",
-    company: "Cred",
-    location: "Bengaluru",
-    ats: "lever",
-    matchScore: 84,
-    type: "fulltime",
-    qualifications: [
-      "Experience implementing zero-trust network frameworks and microservice boundaries",
-      "Deep understanding of OWASP Top 10 vulnerabilities and modern mitigation strategies",
-      "Familiarity with compliance structures (SOC2, ISO 27001)"
-    ],
-    desired: [
-      "Prior experience in fintech or secure payment gateway architectures",
-      "Experience conducting automated penetration testing pipelines",
-      "Strong analytical mind with quick incident-response execution"
-    ],
-    url: "https://jobs.lever.co/cred",
-    careersUrl: "https://careers.cred.club"
-  },
-  {
-    id: 5,
-    title: "Backend Engineer",
-    company: "Razorpay",
-    location: "Bengaluru, India",
-    ats: "greenhouse",
-    matchScore: 91,
-    type: "fulltime",
-    qualifications: [
-      "Proficiency in Go, Java, or Python for building high-throughput payment services",
-      "Strong understanding of distributed systems and microservice patterns",
-      "Experience with SQL/NoSQL databases at scale"
-    ],
-    desired: [
-      "Familiarity with PCI-DSS compliance and payment gateway integrations",
-      "Experience with event-driven architectures (Kafka, RabbitMQ)",
-      "Prior fintech experience is a strong plus"
-    ],
-    url: "https://boards.greenhouse.io/razorpay",
-    careersUrl: "https://razorpay.com/jobs"
-  },
-  {
-    id: 6,
-    title: "Platform Engineer",
-    company: "Stripe",
-    location: "Remote, India",
-    ats: "greenhouse",
-    matchScore: 96,
-    type: "fulltime",
-    qualifications: [
-      "Strong experience building platform tools and developer-facing APIs",
-      "Proficiency in Ruby, Go, or Java",
-      "Deep understanding of cloud-native infrastructure and CI/CD"
-    ],
-    desired: [
-      "Outstanding distributed systems design experience",
-      "Passion for developer experience and API ergonomics",
-      "Experience with financial infrastructure at scale"
-    ],
-    url: "https://boards.greenhouse.io/stripe",
-    careersUrl: "https://stripe.com/jobs"
-  },
-  {
-    id: 7,
-    title: "Frontend Engineer Intern",
-    company: "Notion",
-    location: "Remote",
-    ats: "greenhouse",
-    matchScore: 89,
-    type: "intern",
-    qualifications: [
-      "Pursuing BS/MS in Computer Science or equivalent",
-      "Strong JavaScript/TypeScript and React fundamentals",
-      "Passion for building productivity tools and knowledge management"
-    ],
-    desired: [
-      "Experience with rich text editors or block-based UIs",
-      "Interest in collaborative real-time applications",
-      "Portfolio of personal projects demonstrating product thinking"
-    ],
-    url: "https://boards.greenhouse.io/notion",
-    careersUrl: "https://www.notion.com/careers"
-  },
-  {
-    id: 8,
-    title: "Software Development Engineer",
-    company: "Freshworks",
-    location: "Bengaluru, India",
-    ats: "greenhouse",
-    matchScore: 87,
-    type: "fulltime",
-    qualifications: [
-      "2+ years experience in full-stack web development",
-      "Strong proficiency in Ruby on Rails or Node.js backend",
-      "Experience with React or Angular frontend frameworks"
-    ],
-    desired: [
-      "Experience building SaaS products at scale",
-      "Familiarity with AWS/GCP cloud services",
-      "Strong communication and collaboration skills"
-    ],
-    url: "https://boards.greenhouse.io/freshworks",
-    careersUrl: "https://www.freshworks.com/company/careers"
-  },
-  {
-    id: 9,
-    title: "Mobile Engineer",
-    company: "Swiggy",
-    location: "Bengaluru, India",
-    ats: "lever",
-    matchScore: 83,
-    type: "fulltime",
-    qualifications: [
-      "Strong experience in React Native or Flutter for cross-platform mobile apps",
-      "Deep understanding of mobile performance optimization",
-      "Experience with RESTful APIs and real-time data synchronization"
-    ],
-    desired: [
-      "Knowledge of geolocation services and map integrations",
-      "Experience with high-traffic consumer applications",
-      "Familiarity with CI/CD for mobile release pipelines"
-    ],
-    url: "https://jobs.lever.co/swiggy",
-    careersUrl: "https://careers.swiggy.com"
-  },
-  {
-    id: 10,
-    title: "DevOps Engineer",
-    company: "Postman",
-    location: "Bengaluru, India",
-    ats: "greenhouse",
-    matchScore: 86,
-    type: "fulltime",
-    qualifications: [
-      "Strong experience with Kubernetes, Docker, and container orchestration",
-      "Proficiency in Infrastructure as Code (Terraform, Pulumi)",
-      "Experience with CI/CD pipelines and GitOps workflows"
-    ],
-    desired: [
-      "Familiarity with monitoring stacks (Prometheus, Grafana, Datadog)",
-      "Experience with multi-cloud deployments (AWS, GCP)",
-      "Strong scripting skills in Python or Bash"
-    ],
-    url: "https://boards.greenhouse.io/postman",
-    careersUrl: "https://www.postman.com/company/careers"
-  },
-  {
-    id: 11,
-    title: "Data Engineer",
-    company: "PhonePe",
-    location: "Bengaluru, India",
-    ats: "greenhouse",
-    matchScore: 85,
-    type: "fulltime",
-    qualifications: [
-      "Proficiency in Python, Spark, and SQL for large-scale data processing",
-      "Experience with data warehousing and ETL pipeline design",
-      "Strong understanding of data modeling and schema design"
-    ],
-    desired: [
-      "Experience with real-time streaming (Kafka, Flink)",
-      "Familiarity with UPI/payments data infrastructure",
-      "Knowledge of data governance and quality frameworks"
-    ],
-    url: "https://boards.greenhouse.io/phonepe",
-    careersUrl: "https://www.phonepe.com/careers"
-  },
-  {
-    id: 12,
-    title: "Software Engineer",
-    company: "Coinbase",
-    location: "Remote",
-    ats: "greenhouse",
-    matchScore: 90,
-    type: "fulltime",
-    qualifications: [
-      "Strong experience in Go, Python, or Java for backend services",
-      "Understanding of blockchain fundamentals and cryptographic principles",
-      "Experience with high-availability distributed systems"
-    ],
-    desired: [
-      "Prior experience in Web3 or cryptocurrency platforms",
-      "Familiarity with smart contract development (Solidity)",
-      "Passion for decentralized finance and open financial systems"
-    ],
-    url: "https://boards.greenhouse.io/coinbase",
-    careersUrl: "https://www.coinbase.com/careers"
-  }
-];
+// Live jobs only helper — removes any mock/non-live seed postings
+function isLiveJob(job) {
+  return Boolean(job && typeof job.source === 'string' && job.source.startsWith('live-'));
+}
+
+// Initial Seed Jobs removed — only live scraped ATS jobs are displayed.
+const SEED_JOBS = [];
 
 // Recruiter contacts for Outreach panel
 const RECRUITERS = [
@@ -307,8 +57,8 @@ const EMAILS_DATABASE = [
   }
 ];
 
-let allJobs = [...SEED_JOBS];
-let activeJobs = [...allJobs];
+let allJobs = [];
+let activeJobs = [];
 let currentJobIndex = 0;
 let currentTailoringMode = 'normal';
 let selectedContactId = 1;
@@ -329,16 +79,21 @@ let currentX = 0;
 
 const MAX_SKIPPED_JOBS = 15;
 
-// Kanban state loaded from localStorage or seeded
-let pipeline = JSON.parse(localStorage.getItem('teak_pipeline')) || {
-  saved: [SEED_JOBS[1]],
-  applied: [SEED_JOBS[0]],
-  interviewing: [],
-  offer: []
+// Kanban state loaded from localStorage — live jobs only
+const _rawPipeline = JSON.parse(localStorage.getItem('teak_pipeline') || 'null');
+let pipeline = {
+  saved: Array.isArray(_rawPipeline?.saved) ? _rawPipeline.saved.filter(isLiveJob) : [],
+  applied: Array.isArray(_rawPipeline?.applied) ? _rawPipeline.applied.filter(isLiveJob) : [],
+  interviewing: Array.isArray(_rawPipeline?.interviewing) ? _rawPipeline.interviewing.filter(isLiveJob) : [],
+  offer: Array.isArray(_rawPipeline?.offer) ? _rawPipeline.offer.filter(isLiveJob) : []
 };
+localStorage.setItem('teak_pipeline', JSON.stringify(pipeline));
 
-// Skipped jobs list (capped at MAX_SKIPPED_JOBS most recent)
-let skippedJobs = (JSON.parse(localStorage.getItem('teak_skipped_jobs') || '[]') || []).slice(0, MAX_SKIPPED_JOBS);
+// Skipped jobs list (live jobs only, capped at MAX_SKIPPED_JOBS most recent)
+let skippedJobs = (JSON.parse(localStorage.getItem('teak_skipped_jobs') || '[]') || [])
+  .filter(isLiveJob)
+  .slice(0, MAX_SKIPPED_JOBS);
+localStorage.setItem('teak_skipped_jobs', JSON.stringify(skippedJobs));
 
 // Base Resume Text
 let BASE_RESUME = localStorage.getItem('teak_base_resume') || `HARSHA VARDHAN
@@ -368,11 +123,12 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("hf-key-input").value = localStorage.getItem('teak_hf_key') || '';
   document.getElementById("prof-resume").value = BASE_RESUME;
 
-  // Restore cached scraped jobs from localStorage first for instant display
-  const savedScraped = JSON.parse(localStorage.getItem('teak_scraped_jobs') || '[]');
-  if (Array.isArray(savedScraped) && savedScraped.length > 0) {
+  // Restore only live scraped jobs from localStorage for instant display
+  const savedScraped = (JSON.parse(localStorage.getItem('teak_scraped_jobs') || '[]') || []).filter(isLiveJob);
+  if (savedScraped.length > 0) {
     mergeJobs(savedScraped, false);
   }
+  localStorage.setItem('teak_scraped_jobs', JSON.stringify(savedScraped.slice(0, 150)));
 
   // check active session
   const activeUser = JSON.parse(localStorage.getItem('teak_current_user'));
@@ -649,13 +405,12 @@ function setupNavigation() {
 function mergeJobs(newJobs, prioritizeNew = true) {
   if (!Array.isArray(newJobs) || newJobs.length === 0) return 0;
   const existingUrls = new Set(allJobs.map(j => j.url));
-  const uniqueIncoming = newJobs.filter(j => j && j.url && !existingUrls.has(j.url));
+  const uniqueIncoming = newJobs.filter(j => isLiveJob(j) && j.url && !existingUrls.has(j.url));
   if (uniqueIncoming.length === 0) return 0;
 
-  allJobs = prioritizeNew ? [...uniqueIncoming, ...allJobs] : [...allJobs, ...uniqueIncoming];
-  const liveOnly = allJobs.filter(j => j.source && j.source.startsWith('live-'));
+  allJobs = (prioritizeNew ? [...uniqueIncoming, ...allJobs] : [...allJobs, ...uniqueIncoming]).filter(isLiveJob);
   try {
-    localStorage.setItem('teak_scraped_jobs', JSON.stringify(liveOnly.slice(0, 150)));
+    localStorage.setItem('teak_scraped_jobs', JSON.stringify(allJobs.slice(0, 150)));
   } catch {
     // Ignore storage quota errors
   }
@@ -1644,11 +1399,13 @@ function openAIPanel() {
   const panel = document.getElementById("ai-panel");
   panel.classList.add("open");
 
-  const job = activeJobs[currentJobIndex] || allJobs[0] || SEED_JOBS[0];
-  document.getElementById("target-job-label").innerText = `${job.title} at ${job.company}`;
+  const job = activeJobs[currentJobIndex] || allJobs[0] || null;
+  document.getElementById("target-job-label").innerText = job
+    ? `${job.title} at ${job.company}`
+    : "No live job selected — scrape Greenhouse first";
   updateUploadedResumeUI();
   updateTailorModeUI();
-  analyzeActiveJobATS();
+  if (job) analyzeActiveJobATS();
 }
 
 function animateATSScore(targetScore) {
@@ -2084,7 +1841,7 @@ function askAIAboutActiveJob() {
 
 // Trigger tailor sequences — preserves uploaded PDF template in-place
 async function startResumeTailoring(manualEdits = null) {
-  const job = activeJobs[currentJobIndex] || allJobs[0] || SEED_JOBS[0];
+  const job = activeJobs[currentJobIndex] || allJobs[0] || null;
   const consoleEl = document.getElementById("ai-console");
   const triggerBtn = document.getElementById("trigger-tailor-btn");
 
@@ -2096,6 +1853,12 @@ async function startResumeTailoring(manualEdits = null) {
     consoleEl.appendChild(p);
     consoleEl.scrollTop = consoleEl.scrollHeight;
   };
+
+  if (!job) {
+    addConsoleLine("No live job loaded yet. Click 'Scrape Greenhouse' to load live jobs first.", "warn");
+    showNotification("Scrape live jobs first!");
+    return;
+  }
 
   const isCoverLetter = currentTailoringMode === 'heavy' && !manualEdits;
 
